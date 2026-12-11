@@ -15,7 +15,11 @@ module Categories.Monad.Algebraic {o h e} {C : Category o h e} where
 open import Level using (_⊔_)
 open import Data.Fin.Base using (Fin)
 
+open import Categories.Adjoint using (_⊣_)
+open import Categories.Adjoint.Properties using (adjoint⇒monad)
 open import Categories.Category using (_[_,_])
+open import Categories.Functor using (Functor)
+import Categories.Theory.Equational.Model
 open import Categories.Category.Construction.Kleisli using (Kleisli)
 open import Categories.Monad using (Monad)
 open import Categories.Theory.Equational
@@ -60,3 +64,19 @@ record Algebraic (T : Theory) : Set (o ⊔ h ⊔ e) where
     M : Monad C
     isAlgebraic : IsAlgebraic T M
   open IsAlgebraic isAlgebraic public
+
+-- `T` presents the monad `M` of its free-model adjunction: `Free ⊣ Forget` between `C` and the category of `T`-models in `C`
+-- (`Theory.Equational.Model.Models`).  Such an `M` is algebraic for `T` (`Presents.isAlgebraic`): the operations on a kernel
+-- set `K [ X , Y ] = X ⇒ M Y` are those of the free model `Free Y`, and bind is a model morphism (`M k = Forget (Free k)`,
+-- `μ = Forget ε`).
+record Presents (T : Theory) : Set (o ⊔ h ⊔ e) where
+  private module Mod = Categories.Theory.Equational.Model C T
+  field
+    Free : Functor C Mod.Models
+    free⊣forget : Free ⊣ Mod.Forget
+
+  M : Monad C
+  M = adjoint⇒monad free⊣forget
+
+  isAlgebraic : IsAlgebraic T M
+  isAlgebraic = {!!}
