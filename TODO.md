@@ -1,7 +1,7 @@
 # TODO: qbs
 
 Open work for the library (see `README.md` for what exists). Library layout: `qbs.agda-lib`, sources in `src/QBS/`, `Makefile`.
-Plans and per-module outcomes are in `plans/`; the current ones are `plans/ExpFam.md` (plan 07) and `plans/06-future-directions.md`.
+Plans and per-module outcomes are in `plans/`; the current ones are `plans/08-for-hep.md`, `plans/ExpFam.md` (plan 07) and `plans/06-future-directions.md`.
 
 Open items come first, easiest first. Finished items are at the end, one or two lines each, with a pointer to the module or plan for detail. Skeleton modules (with holes) live at their final paths: `make progress` accepts them and `make check` does not.
 
@@ -9,6 +9,7 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 
 ## Open
 
+- [ ] Poisson processes for `agda-hep` (plan 08, `plans/08-for-hep.md`): items 67–78 are done; the close is open (a worked example, a `Guide.md` entry, a reply to `agda-hep`). Deferred there: symmetric tests determined by products `∏ g`, a central limit theorem, finitely supported measures over any commutative ring. Optional: move `IID.fⁿ` and `mapM-prodⁿ` to a lighter module (about 3 s and 440 MB per importer).
 - [ ] Small gaps noted in earlier items: `restrictM` (`Analysis/Restrict`) as a morphism of the continuous monad, like `scoreH`; Riesz for sub-probability measures (needs `μ-⊤ ≤ 1` in `BorelMeasure` and `mass` in place of `μ-⊤ ≈ 1` in `Daniell.Simple.∫-sconst`, `Ind`, `L-one`); disintegration along a continuous observation.
 - [ ] Exponential families and PAIRS (plan 07, `plans/ExpFam.md`): phase A (items 56–60) is done; items 61–66 (information geometry, Cauchy's functional equation, the PAIRS theorem, polynomial families) are not started. Left over from phase A, see "Out of reach" there: the Gaussian family at η ≠ 0, Exp(λ) for an arbitrary real rate, the N-draw results without finite statistics, the link from item 60 to `CondIID`.
 - [ ] Future directions (`plans/06-future-directions.md`, possibilities, not commitments): bias–variance decomposition and consistency; a higher-order showcase; a computable fragment; correctness of inference algorithms.
@@ -25,7 +26,7 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 
 - [ ] A small shared prelude for the import/open preamble repeated in `Inference/` and `Continuous/` (time its effect on check cost first).
 - [ ] Share `hp≤1`: near-identical copies in `Analysis/{GeometricNorm, TailFTC, Unbounded}` and `Continuous/{LebesgueInterval, UniformMomentN}`.
-- [ ] Importable entry points: `src/QBS.agda` exports nothing (qualified imports only) and reaches 143 of the 385 modules.
+- [ ] Importable entry points: `src/QBS.agda` exports nothing (qualified imports only) and reaches 143 of the 396 modules.
 
 ## The `simple` branch (future work, not the current focus)
 
@@ -36,6 +37,10 @@ Before merging: fill or drop the hole, port the discrete model, then the s-finit
 ## Finished
 
 Newest first within each group.
+
+### Poisson processes (plan 08, 2026-12-23)
+
+- [x] Items 67–78: DONE. The process and its likelihood, kernels in a parameter and Bayes' rule, Campbell's formulas, splitting, restriction, superposition and Poisson counts (`Continuous/{ListQ, ExpMeasure, Poisson*, Campbell}`, `Inference/{PoissonLikelihood, PoissonDist}`), and the rationals as an ordered ring in `Sg` (`Continuous/RationalSigned`).
 
 ### Library ergonomics (2026-12-23)
 
@@ -80,7 +85,7 @@ Newest first within each group.
 
 ## Compile time
 
-The pathologies that once made single modules take 10 to 70 minutes are fixed, and the lessons are the durable part of this section. The numbers are from 2026-10-25 to 2026-10-30 (117 modules); the library now has 385.
+The pathologies that once made single modules take 10 to 70 minutes are fixed, and the lessons are the durable part of this section. The numbers are from 2026-10-25 to 2026-10-30 (117 modules); the library now has 396.
 
 **Library-wide flag.** `qbs.agda-lib` has `flags: --lossy-unification` (sound; unification of `f a₁…aₙ =?= f b₁…bₙ` tries the arguments first). It took `SFiniteStrong` from 193 s to 5 s, `JSum` 140 s → 4 s, and made `SFiniteStat` check. One fallout: `SFiniteStrong.strength-assoc` needed an explicit implicit argument.  The library now depends on it:
 on 2026-11-06, a cold check without the flag stopped at the third module, `QBS.Limits`, with unsolved constraints

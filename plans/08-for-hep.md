@@ -4,8 +4,8 @@ Goal: fill the requests that [`agda-hep`](https://github.com/cspollard/agda-hep)
 (2026-12-23).  They want the likelihood of a parameter θ as a density between two Poisson processes, and proofs of
 what weighted simulated samples estimate.  Item numbers continue plan 07 (last: 66).  Branch: `dev/for-hep`.
 
-**Status:** planned 2026-12-23; rounds 1 and 2 (items 67–71 and 78: requests 1, 2 and 5) done 2026-12-23; round 3 has items
-76–77 (request 4) done 2026-12-23, items 72–75 open.  The prototype has been rechecked (see "What exists").
+**Status:** planned 2026-12-23; all of rounds 1–3 (items 67–78: requests 1–5) done 2026-12-23; the close (order of
+work, step 4) is open.  The prototype has been rechecked (see "What exists").
 
 ## Tracker
 
@@ -13,7 +13,7 @@ what weighted simulated samples estimate.  Item numbers continue plan 07 (last: 
 |---|---|---|---|---|---|
 | 1. Poisson process | `ListQ`, `ExpM μ = Σₙ μⁿ/n!`, `PPP`, `PPP-likelihood` | 67–69 | – | M | done |
 | 2. Kernels | `ExpM`, `PPP` as kernels in θ; `L : Θ × ListQ X ⇒ WQ` | 70–71 | 67–69 | M | done |
-| 3. Superposition, restriction | independent parts; Poisson counts | 72–75 | 67–69 | L | identity checked numerically |
+| 3. Superposition, restriction | independent parts; Poisson counts | 72–75 | 67–69 | L | done |
 | 4. Campbell's formulas | mean and covariance of `Σᵢ f(xᵢ)` | 76–77 | 67–69 | L | done |
 | 5. Rationals in `Sg` | ordered ring embedding of ℚ | 78 | – | S–M | done |
 | 6. Later | uniqueness, CLT, finite model | – | – | – | deferred (below) |
@@ -88,12 +88,13 @@ Requests 2, 3, 4 are independent of each other once 1 is in; 5 is independent of
 
 **C. Splitting (request 3)**
 
-- **72. `Analysis/ExpSplit`** – the recurrence of `Exp.Add` for any array a(i, j), over an abstract ω-semiring.  `Exp`
+- **72. `Analysis/ExpSplit`** [done] – the recurrence of `Exp.Add` for any array a(i, j), over an abstract ω-semiring.  `Exp`
   is left alone (refactoring it onto this is optional, and rebuilds a lot).
-- **73. `Continuous/PoissonSplit`** – `_⊕ᴹ_`, `part`, `ExpM-split`, `PPP-split`.
-- **74. `Continuous/PoissonRestrict`** – `SymT`; superposition `ExpM-++` for symmetric tests; for `A : X ⇒ BoolQ`, the
-  points in A and outside A are independent Poisson processes; the same for a finite partition `X ⇒ Fin k`.
-- **75. `Inference/PoissonDist`** – the law of the number of points: P(N = n) ≈ e^{−l} lⁿ/n!; counts in the cells of a
+- **73. `Continuous/PoissonSplit`** [done] – `_⊕ᴹ_`, `part`, `ExpM-split`, `PPP-split`.
+- **74. `Continuous/{PoissonRestrict, PoissonPartition, PoissonSuper}`** [done] – for `A : X ⇒ BoolQ`, the points in A and
+  outside A are independent Poisson processes; the same for a finite partition `X ⇒ FinQ k`; `SymT` and superposition
+  (`ExpM-super`, `PPP-super`) for symmetric tests.
+- **75. `Inference/PoissonDist`** [done] – the law of the number of points: P(N = n) ≈ e^{−l} lⁿ/n!; counts in the cells of a
   finite partition are independent (the binned likelihood); mean and variance l, as item 77 at f = g = 1.
 
 **D. Campbell's formulas (request 4)**
@@ -201,3 +202,22 @@ is additive and multiplicative in the cross-added form.  This tests finite value
   - Each module checked alone, dependencies built (`GHCRTS=-M4G`, time / peak memory footprint): `ExpMoments`
     2.9 s / 0.40 GB; `ExpFirst` 8.0 s / 1.17 GB; `PoissonSum` 12.3 s / 1.27 GB; `SignedCov` 7.6 s / 1.09 GB;
     `CampbellAlg` 2.5 s / 0.35 GB; `Campbell` 13.3 s / 1.19 GB.
+- 2026-12-23: **Outcome, round 3, items 72–75.**  Eleven modules check, with no holes.  What differs from the route:
+  - `ExpSplit` quantifies the recurrence over all tests, since the test changes at each step (F becomes F(x ∷ ·)).
+  - Item 73 did not reuse `ExpFirst.layer-cons`: it needs the first point taken off under a product
+    (`ExpFirstProd.layer-cons-⊗`).  Also new: `SumMeasure` (`⊕ᴹ`), `ListSplit` (`part`), `CoproductParamBin`
+    (`casesP`), and `NegExpAdd` (e^{−(x+y)} = e^{−x} e^{−y} at every x, y, so `PPP-split` has no mass hypothesis).
+  - Item 74 is three modules.  `PoissonRestrict`: the product law holds at any mass; the law of one side needs only the
+    other side of bounded mass (and some bound is needed: at infinite mass outside A, `PPP μ` is zero).
+    `PoissonPartition`: stated for a family of decidable sets that is disjoint and covers μ-almost everything, with a map
+    `X ⇒ FinQ k` as the special case (`FinQ`, the coproduct of k points, is new).  `PoissonSuper`: `SymT` is invariance
+    under swaps of adjacent entries; `ExpM-super`, `PPP-super` hold at any mass.
+  - `PoissonDist`: `ℕQ` (the coproduct of countably many points) is new.  The count law and the joint law of the counts
+    hold at any mass; `Poisson`, independence, mean and variance assume bounded mass.
+  - No truth check was run for these items apart from the one in "Checked before planning": the statements are proved.
+  - New names: see `docs/Interface.md`.
+  - Each module checked alone, dependencies built (`GHCRTS=-M4G`, time / peak memory footprint): `ExpSplit`
+    2.9 s / 0.40 GB; `NegExpAdd` 3.9 s / 0.52 GB; `CoproductParamBin` 3.2 s / 0.43 GB; `ListSplit` 8.8 s / 1.21 GB;
+    `SumMeasure` 6.0 s / 0.79 GB; `ExpFirstProd` 12.9 s / 1.64 GB; `PoissonSplit` 15.0 s / 1.48 GB; `PoissonRestrict`
+    10.3 s / 1.29 GB; `PoissonPartition` 12.1 s / 1.45 GB; `PoissonSuper` 10.6 s / 1.23 GB; `PoissonDist`
+    12.3 s / 1.31 GB.
