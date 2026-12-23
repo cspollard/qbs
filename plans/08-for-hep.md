@@ -4,17 +4,18 @@ Goal: fill the requests that [`agda-hep`](https://github.com/cspollard/agda-hep)
 (2026-12-23).  They want the likelihood of a parameter θ as a density between two Poisson processes, and proofs of
 what weighted simulated samples estimate.  Item numbers continue plan 07 (last: 66).  Branch: `dev/for-hep`.
 
-**Status:** planned 2026-12-23; round 1 (items 67–69, request 1) done 2026-12-23.  The prototype has been rechecked (see "What exists").
+**Status:** planned 2026-12-23; rounds 1 and 2 (items 67–71 and 78: requests 1, 2 and 5) done 2026-12-23.  The prototype has
+been rechecked (see "What exists").
 
 ## Tracker
 
 | Request | In short | Items | Needs | Size | State |
 |---|---|---|---|---|---|
 | 1. Poisson process | `ListQ`, `ExpM μ = Σₙ μⁿ/n!`, `PPP`, `PPP-likelihood` | 67–69 | – | M | done |
-| 2. Kernels | `ExpM`, `PPP` as kernels in θ; `L : Θ × ListQ X ⇒ WQ` | 70–71 | 67–69 | M | key pieces tested |
+| 2. Kernels | `ExpM`, `PPP` as kernels in θ; `L : Θ × ListQ X ⇒ WQ` | 70–71 | 67–69 | M | done |
 | 3. Superposition, restriction | independent parts; Poisson counts | 72–75 | 67–69 | L | identity checked numerically |
 | 4. Campbell's formulas | mean and covariance of `Σᵢ f(xᵢ)` | 76–77 | 67–69 | L | identity checked numerically |
-| 5. Rationals in `Sg` | ordered ring embedding of ℚ | 78 | – | S–M | identity checked numerically |
+| 5. Rationals in `Sg` | ordered ring embedding of ℚ | 78 | – | S–M | done |
 | 6. Later | uniqueness, CLT, finite model | – | – | – | deferred (below) |
 
 Requests 2, 3, 4 are independent of each other once 1 is in; 5 is independent of everything.
@@ -79,9 +80,9 @@ Requests 2, 3, 4 are independent of each other once 1 is in; 5 is independent of
 
 **B. Kernels (request 2)**
 
-- **70. `Continuous/PoissonKernel`** – `scaleK` with its integral, `ExpK`, `PPPK : (Θ ⇒ T X) → (Θ ⇒ T (ListQ X))`, and
+- **70. `Continuous/PoissonKernel`** [done] – `scaleK` with its integral, `ExpK`, `PPPK : (Θ ⇒ T X) → (Θ ⇒ T (ListQ X))`, and
   at each θ `ExpK K θ ≈ᴹ ExpM (K θ)`, `PPPK K θ ≈ᴹ PPP (K θ)` (from `kpow-iid` and `∫ᴹ-sumK`).
-- **71. `Inference/PoissonLikelihood`** – `LK g ρ : Θ × ListQ X ⇒ WQ` for `g : Θ × X ⇒ WQ`, equal at θ to `L (g θ) ρ`, so
+- **71. `Inference/PoissonLikelihood`** [done] – `LK g ρ : Θ × ListQ X ⇒ WQ` for `g : Θ × X ⇒ WQ`, equal at θ to `L (g θ) ρ`, so
   `PPP-likelihood` holds at each θ; then `jointM π (PPPK (g ⊙ ρ)) ≈ᴹ LK ⊙ (π ⊗ ExpM ρ)`, and `CoinPosterior.{posterior,
   bayes}` applied to `LK` at fixed data.  This last step is the use they describe, so it is the test of the interface.
 
@@ -105,7 +106,7 @@ Requests 2, 3, 4 are independent of each other once 1 is in; 5 is independent of
 
 **E. Rationals (request 5)**
 
-- **78. `Analysis/RationalSigned`** – `ratS : ℚᵘ → Sg` with `ratS-cong`, `-0`, `-1`, `-+`, `-neg`, `-*`; an order `_≤S_` on `Sg`
+- **78. `Analysis/RationalSigned`** [done] – `ratS : ℚᵘ → Sg` with `ratS-cong`, `-0`, `-1`, `-+`, `-neg`, `-*`; an order `_≤S_` on `Sg`
   (cross-added, finite witness, as `_≤∞_`); `ratS` preserves and reflects it, hence is injective.  Then the same for
   stdlib's normalised `ℚ` through `toℚᵘ`, since `agda-hep` computes in `ℚ`.
 
@@ -162,3 +163,19 @@ is additive and multiplicative in the cross-added form.  This tests finite value
   - New names: `PPP-∫`, `massP-map`, `∫-ExpM-1`, `layer-cong`, `PPPᵖ`, `∫-PPPᵖ`.
   - Each module checked alone, dependencies built (`+RTS -M3G`, time / peak memory footprint): `CoproductParam`
     3.1 s / 0.44 GB; `ListQ` 8.2 s / 1.17 GB; `ExpMeasure` 9.1 s / 1.14 GB; `PoissonProcess` 8.8 s / 1.15 GB.
+- 2026-12-23: **Outcome, round 2** (items 70, 71, 78).  Five modules check, with no holes.  What differs from the route:
+  - `scaleK` is not Poisson-specific, so it is in `Continuous/KernelScale`, together with `_⊙_`, the kernel with a density
+    (`g ⊙ ρ`, the join of θ-scaled point masses against δ_θ ⊗ ρ).  `ExpK`, `PPPK` are in `Continuous/PoissonKernel`.
+  - `LK` and `LK-at` are `abstract`: checking `PPP-likelihoodK` against the unfolded `LK` did not finish (stopped after
+    100 s); with `LK` abstract and `ProdReweight.reweight-cong` the module takes 9 s.  Users go through `LK-at`.
+  - `jointM` is that of `CondIID`; the joint law is `PPP-joint`, with `reweightPre (LK g ρ)` for `LK ⊙`.  Bayes at fixed
+    data is `likAt`, `posteriorPPP`, `bayesPPP`: the prior is a `C.Pre Θ`, and the user supplies the normaliser n with
+    `(∫ likAt dp) · n ≈ 1`.
+  - The order `_≤S_` is in `Analysis/SignedOrder`, over any ω-semiring.  `Analysis/RationalSigned` imports
+    `Continuous.LogRat.rc` (the only `Analysis` module importing from `Continuous`; moving `rc` down would fix it).
+  - New names: `scaleK`, `∫ᴹ-scaleK`, `_⊙_`, `⊙-at`, `massK`, `ExpK`, `ExpK-at`, `PPPK`, `PPPK-at`, `PPP-cong`, `LK`,
+    `LK-at`, `PPP-likelihoodK`, `PPPK-likelihood`, `PPP-joint`, `likAt`, `likAt-at`, `posteriorPPP`, `bayesPPP`, `_≤S_`
+    and its laws, `rc-⊕`, `rc-⊗`, `ratS`, `ratℚ` and their laws.
+  - Each module checked alone, dependencies built (`GHCRTS=-M3G`, time / peak memory footprint): `KernelScale`
+    5.2 s / 0.72 GB; `PoissonKernel` 8.5 s / 1.19 GB; `PoissonLikelihood` 9.0 s / 1.34 GB; `SignedOrder`
+    2.4 s / 0.35 GB; `RationalSigned` 5.5 s / 0.86 GB.
