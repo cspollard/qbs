@@ -18,8 +18,9 @@
 --   Continuous model R = Cantor space 2^ℕ; measures are Daniell functionals on the measurable functions, built up
 --                    from the Borel σ-algebra; it has the fair coin, the uniform distribution and the s-finite monad.
 --                    It assumes excluded middle (`lem`, `lem₁`) as module parameters (`docs/Classical.md`).
---   Inference        Bayesian and frequentist statistics, stated over the abstract interface or the discrete model.
---   Examples         programs in `do`-notation, Bayes' rule, conditioning.
+--   Inference        Bayesian and frequentist statistics, stated over the abstract interface or the discrete model, and
+--                    in the continuous model, likelihoods of Poisson processes.
+--   Examples         programs in `do`-notation, Bayes' rule, conditioning, a Poisson counting experiment.
 --
 -- Start with `Example.Program` for a program that runs, or with `IsStatisticalQBSLike` for the abstract statement.
 module QBS where
@@ -124,6 +125,27 @@ import QBS.Continuous.UniformCDF as UniformCDF
 import QBS.Continuous.UniformVariance as UniformVariance
 
 ------------------------------------------------------------------------
+-- Poisson processes (continuous model)
+
+-- Finite sequences, the exponential measure `ExpM μ = Σₙ μⁿ/n!`, and the Poisson process with its likelihood.
+import QBS.Continuous.ListQ as ListQ
+import QBS.Continuous.ExpMeasure as ExpMeasure
+import QBS.Continuous.PoissonProcess as PoissonProcess
+
+-- The same as kernels in a parameter.
+import QBS.Continuous.PoissonKernel as PoissonKernel
+
+-- Splitting by side, restriction to a set and to the cells of a partition, superposition.
+import QBS.Continuous.PoissonSplit as PoissonSplit
+import QBS.Continuous.PoissonRestrict as PoissonRestrict
+import QBS.Continuous.PoissonPartition as PoissonPartition
+import QBS.Continuous.PoissonSuper as PoissonSuper
+
+-- Campbell's formulas for the mean and covariance of sums over the process, and the rationals among the signed values.
+import QBS.Continuous.Campbell as Campbell
+import QBS.Continuous.RationalSigned as RationalSigned
+
+------------------------------------------------------------------------
 -- Inference
 
 -- Bayesian inference: posterior, sequential updating, evidence, the Bernoulli model.
@@ -134,6 +156,11 @@ import QBS.Inference.CoinBias as CoinBias
 import QBS.Inference.Frequentist as Frequentist
 import QBS.Inference.UniformExperiment as UniformExperiment
 
+-- The likelihood of a parameter given the points of a Poisson process; the law of the number of points and of the
+-- counts in bins.
+import QBS.Inference.PoissonLikelihood as PoissonLikelihood
+import QBS.Inference.PoissonDist as PoissonDist
+
 ------------------------------------------------------------------------
 -- Examples
 
@@ -142,6 +169,9 @@ import QBS.Example.Program as Program
 import QBS.Example.Bayes as Bayes
 import QBS.Example.Conditioning as Conditioning
 import QBS.Example.HardConditioning as HardConditioning
+
+-- A counting experiment with signal and background, unbinned and binned.
+import QBS.Example.PoissonModel as PoissonModel
 
 -- Copy-and-paste set-ups for the imports each kind of result needs.
 import QBS.Example.Recipes as Recipes

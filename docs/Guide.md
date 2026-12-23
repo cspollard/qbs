@@ -22,6 +22,7 @@ the same order; `Modules.md` has one line per module.
 | Distributions | one density recipe `densDist`; uniform, exponential, Gaussian moments (certificate calculus `QBS.Analysis.Deriv*`) | `QBS.Continuous.DensityDist`, `QBS.Continuous.Uniform`, `QBS.Continuous.HalfLineMomentFact`, `QBS.Analysis.Deriv` |
 | Signed layer and information | signed tests and expectations, variance, KL divergence | `QBS.Analysis.Signed`, `QBS.Continuous.SignedTest`, `QBS.Continuous.SignedExpect`, `QBS.Continuous.KLDiv` |
 | Inference | Bayes' rule for s-finite measures (`bayes`), conjugacy, conditionally iid data, Chebyshev and the weak law | `QBS.Inference.CoinPosterior`, `QBS.Inference.ExpFamily`, `QBS.Inference.CondIID`, `QBS.Inference.WeakLaw` (table "Inference: read first" in `Interface.md`) |
+| Poisson processes | the likelihood of a parameter as a density between Poisson processes (`PPP-likelihoodK`), Campbell's formulas, independent counts | `QBS.Example.PoissonModel`, `QBS.Continuous.PoissonProcess` (section 7) |
 
 ## 0. Which model do I use?
 
@@ -31,7 +32,7 @@ There is one abstract interface and two concrete models of it.
 |---|---|---|---|---|
 | prove something for *any* probability/measure monad | `IsStatisticalQBSLike` (`QBS.IsStatisticalQBSLike`) | any `RandomSource` | abstract weights `W` | none: the monad is an argument |
 | write and run small probabilistic programs (`do`-notation), discrete distributions, Bayes' rule, rejection | discrete model: `Example.Program`, `Model.*` | `ℕ` (`discreteSource`) | any complete semiring: Boolean, Viterbi, ℕ∞, additive `[0,∞]` | `lem` only for the real-valued semirings (at `Set₁` for the additive one) |
-| continuous distributions (uniform, fair coin, exponential, Gaussian), integrals of measurable functions, soft conditioning, normalisation, signed expectations, variance, KL divergence | continuous model: `Continuous.*`, `Analysis.*` | Cantor space `2^ℕ` | `[0,∞]` as lower cuts of ℚ | `lem` and `lem₁` (excluded middle at `Set`, `Set₁`); see [Classical.md](Classical.md) |
+| continuous distributions (uniform, fair coin, exponential, Gaussian), integrals of measurable functions, soft conditioning, normalisation, signed expectations, variance, KL divergence, Poisson processes (section 7) | continuous model: `Continuous.*`, `Analysis.*` | Cantor space `2^ℕ` | `[0,∞]` as lower cuts of ℚ | `lem` and `lem₁` (excluded middle at `Set`, `Set₁`); see [Classical.md](Classical.md) |
 
 Rules of thumb:
 - A theorem about *estimators and inference* should be stated generically (over `IsStatisticalQBSLike` or over a
@@ -252,11 +253,77 @@ proves that the sample mean and the sample variance are unbiased. See `Interface
 - **Both views on one model**: `Inference.BernoulliCompare`, and the Bayes risk of two estimators in
   `Inference.CoinBayesRisk`.
 
-## 7. Not available yet
+## 7. Poisson processes and likelihoods
+
+Data from a counting experiment is a finite sequence of points, in no meaningful order, whose number is itself
+random. `ListQ X` (`Continuous.ListQ`) is the space of finite sequences, and the Poisson process with s-finite
+intensity `μ` is the measure `PPP μ = e^{−μ(X)} Σₙ μⁿ/n!` on it (`Continuous.ExpMeasure`,
+`Continuous.PoissonProcess`). Nothing is quotiented by permutations: a statement that needs the order to be irrelevant
+assumes a symmetric test.
+
+`Example.PoissonModel` is one experiment with signal `s` and background `b` against a base measure `ρ`, and a signal
+strength `m θ`. The intensity is one morphism on `Θ × X`:
+
+```agda
+-- from: src/QBS/Example/PoissonModel.agda
+    g : Hom S (_×Q_ S Θ X) WQ
+    g = addX (mulH (_∘H_ S m (fstQ S)) (_∘H_ S s (sndQ S))) (_∘H_ S b (sndQ S))
+```
+
+**Unbinned.** `likelihood = LK g ρ` is a morphism in the parameter and the data together. It is abstract; its value at
+events `x₀ … x_{n−1}` is
+
+```agda
+-- from: src/QBS/Example/PoissonModel.agda
+    likelihood-at : ∀ θ n (x : Fin n → ∣ X ∣) → map likelihood ⟨$⟩ (θ , tupleL n x) ≈
+      negExp (strength θ * Sig + Bkg) * ∏ⁿ n (λ j → strength θ * (map s ⟨$⟩ x j) + (map b ⟨$⟩ x j))
+```
+
+It is the density of the process against `ExpM ρ`, the same reference measure for every `θ`:
+
+```agda
+-- from: src/QBS/Example/PoissonModel.agda
+    density : ∀ θ → _≈ᴹ_ {ListQ X} (PPP (intensity θ))
+      (reweightPre {ListQ X} (fixH {Θ} {ListQ X} θ likelihood) (ExpM ρ))
+```
+
+so Bayes' rule applies to it at fixed data (`posteriorPPP`, `bayesPPP` of `Inference.PoissonLikelihood`).
+
+**Binned.** A binning is a map `c : X ⇒ FinQ k`. The counts in the bins are independent Poisson variables with means
+`m(θ) Sᵢ + Bᵢ` (`Inference.PoissonDist.counts-joint`):
+
+```agda
+-- from: src/QBS/Example/PoissonModel.agda
+      binned-joint : ∀ θ (ns : Fin k → ℕ) → ∫ᴹ {ListQ X} (PPP (intensity θ)) (binEvent ns) ≈
+        ∏ⁿ k (λ i → poissonW (strength θ * Sᵢ i + Bᵢ i) (ns i))
+```
+
+**When binning loses nothing.** If `g(θ , ·)` is constant on each bin, the probability of the counts of the data is
+the unbinned likelihood times `∏ᵢ ρ(bin i)^nᵢ / nᵢ!`, which does not depend on `θ`:
+
+```agda
+-- from: src/QBS/Example/PoissonModel.agda
+        binned-unbinned : ∀ xs → ∫ᴹ {ListQ X} (PPP (intensity θ)) (binEvent (countsOf xs)) ≈
+          (map likelihood ⟨$⟩ (θ , xs)) * binFactor xs
+```
+
+The factor can be 0 or ∞ (a bin of `ρ`-measure 0 or ∞); the identity still holds, but then says nothing about `θ`.
+
+| Need | Module |
+|---|---|
+| the likelihood of any `g : Θ × X ⇒ WQ`, the joint law with a prior, Bayes' rule | `Inference.PoissonLikelihood` |
+| `PPP` of a kernel; a kernel with a density | `Continuous.PoissonKernel`, `KernelScale` |
+| the number of points; counts in the cells of a partition | `Inference.PoissonDist` |
+| restriction to a set or a partition; splitting by side; superposition (symmetric tests) | `Continuous.PoissonRestrict`, `PoissonPartition`, `PoissonSplit`, `PoissonSuper` |
+| mean and covariance of `Σᵢ f(xᵢ)` (Campbell), also with signed weights | `Continuous.PoissonSum`, `Campbell` |
+| rationals as signed values | `Continuous.RationalSigned` |
+
+## 8. Not available yet
 
 | Missing | Notes |
 |---|---|
-| Random vectors: finite products `Xⁿ` as one space, mean vectors, covariance, Gaussian vectors | proposed in `plans/03-bayesian-frequentist.md`, "Directions"; not started |
+| Densities and Jacobians in several dimensions, rotation invariance of `N(0, I)`, the density of `N(μ, Σ)` | `plans/05-independence-multidim.md`, last section; the density also needs a value for π. Mean vectors, covariance matrices and Gaussian vectors exist (`Continuous.RandomVector`, `Inference.GaussVector`, `GaussVectorLaw`) |
+| Poisson processes: symmetric tests determined by the products `∏ g`, a central limit theorem, finitely supported measures over any commutative ring | `plans/08-for-hep.md`, "Deferred" |
 | Fisher information | needs derivatives beyond the difference quotients of `SignedLimits.deriv-Ex` |
 | KL between Gaussians, differential entropy of a Gaussian | the first needs `exp` of a signed argument on `RQ`, the second needs a value for π |
 | Data-processing inequality, conditional KL | need disintegration |

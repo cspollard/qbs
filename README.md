@@ -52,9 +52,9 @@ Files live under `src/QBS/`. Roughly, each area builds on those above it in this
 | Signed layer | `Analysis/Signed*`, `Continuous/Signed*` | Signed values and expectations of signed tests, built on the non-negative core. |
 | Inference | `Inference/` | Bayesian and frequentist statistics, Gaussian and exponential distributions, estimators, Bayes risk. |
 | Information | `Continuous/Entropy`, `KLDiv`, `InfoProduct`, `SignedVar` | Variance, entropy and KL divergence. |
-| Examples | `Example/` | Programs in `do`-notation, conditioning, Bayes' rule, copy-and-paste set-ups (`Recipes`). |
+| Examples | `Example/` | Programs in `do`-notation, conditioning, Bayes' rule, copy-and-paste set-ups (`Recipes`), a counting experiment (`PoissonModel`). |
 
-[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 396 modules; the
+[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 399 modules; the
 one-line index is [docs/Modules.md](docs/Modules.md).
 
 ## Headline results
@@ -112,6 +112,8 @@ Poisson processes:
   (`Inference.PoissonDist.counts-joint`).
 - Campbell's formulas for the mean and covariance of `Σᵢ f(xᵢ)`, and the case of signed weights
   (`Continuous.Campbell`).
+- A worked example: one counting experiment unbinned and binned, where binning loses nothing for an intensity that
+  is constant on each bin (`Example.PoissonModel.binned-unbinned`).
 
 Information quantities:
 
@@ -128,6 +130,7 @@ Information quantities:
 - For the abstract statement of probability: `Statistical.agda` and `IsStatisticalQBSLike.agda`.
 - For the continuous construction: `Continuous/FairCoin.agda`, then `Continuous/Uniform.agda`.
 - For statistics: `Inference/Frequentist.agda` and `Inference/Bayesian.agda`.
+- For likelihoods of counting experiments: `Example/PoissonModel.agda`.
 - For tasks ("how do I condition on data?"): [docs/Guide.md](docs/Guide.md).
 
 ## Documentation

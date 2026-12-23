@@ -297,6 +297,20 @@ The number of points and the binned likelihood (module parameter `lem₁ : LEM�
 - `counts`, `cellMass`, `counts-law`, `counts-joint`, `counts-Indep` — the counts in the cells are independent Poisson, `P(n₁ … n_k) = ∏ᵢ e^{−lᵢ} lᵢ^{nᵢ}/nᵢ!`.
 - `count-mean`, `count-var`, `countInt₂` — mean and variance of the count are both `μ(X)`.
 
+### `QBS.Continuous.PoissonBins`, `QBS.Analysis.FinProducts`
+Lemmas for binning (module parameter `lem₁ : LEM₁`; `FinProducts` takes an ω-semiring).
+- `massP-cells`, `massP-restrict-reweight`, `∫-restrict-const` (`PoissonBins`) — the mass of `X` is the sum over the cells of a cover; the mass of `P` under `g · ρ` is `∫_P g dρ`.
+- `binOf`, `binCount`, `prodL-bins` (`PoissonBins`) — the bin of a point, the number of entries in a bin, and `∏ⱼ h(xⱼ) ≈ ∏ᵢ γᵢ^nᵢ` for `h` constant on the bins.
+- `tupleP`, `tupleL`, `prodL-tupleL`, `∏ⁿ≈∏ᵛ` (`PoissonBins`) — the sequence with entries `x₀ … x_{n−1}`, and the product over it.
+- `∑ⁿ`, `∏ᵛ`, `∑ⁿ-cong`, `∏ᵛ-cong`, `∏ᵛ-1`, `∏ᵛ-*`, `∏ᵛ-bump`, `pw-cong`, `pw-*`, `∏ᵛ-exp`, `poisson-regroup` (`FinProducts`) — finite sums and products, and the regrouping of a product of Poisson weights.
+
+### `QBS.Example.PoissonModel`
+A counting experiment with intensity `m(θ) s(x) + b(x)` (module parameter `lem₁ : LEM₁`).
+- `Model`, `g`, `gθ`, `intensity`, `Sig`, `Bkg`, `∫-g`, `expected` — the model and its expected number of events.
+- `likelihood`, `likelihood-seq`, `likelihood-at`, `density`, `Posterior`, `posterior`, `bayes-rule` — the unbinned likelihood, written out, as a density, and in Bayes' rule.
+- `Binned`, `bin`, `binMass`, `bin-mean`, `binEvent`, `binned-joint` — the expected counts and the joint probability of the counts.
+- `countsOf`, `binFactor`, `Constant`, `binMass-const`, `binned-unbinned` — for an intensity constant on each bin, binned = unbinned × a factor without `θ`.
+
 ### `QBS.Continuous.SFinite`, `QBS.Continuous.SFiniteStat`
 - `∫ᴹ`, `_≈ᴹ_` (`SFinite`) — weighted integral and equality of s-finite measures.
 - `continuousStat` (`SFiniteStat`, `module SFiniteStat lem`) — the complete `StatisticalInterface` for the continuous model.

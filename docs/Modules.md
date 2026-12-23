@@ -9,8 +9,8 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 148 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
-| `QBS.Index` | 141 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
+| `QBS` | 178 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
 
@@ -181,6 +181,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Analysis.ExpTail` | 89 |  | The tail `xᵉ e^{−x} → 0` at the integers, along the multiples of ι = e + 1 (a frequent, not eventual, tail). |
 | `QBS.Analysis.ExpansionCons` | 69 |  | Self-similarity of the binary expansion: prepending a bit b to r gives expansion (b :: r) ≈ sel b ½ + ½ · expansion r. |
 | `QBS.Analysis.ExtNat` | 338 | lem | The extended natural numbers ℕ∞ = ℕ ∪ {∞} as a commutative semiring (0 · ∞ = 0). |
+| `QBS.Analysis.FinProducts` | 106 |  | Finite sums and products over `Fin k` in an ω-semiring, and the regrouping of a product of Poisson weights (plan 08, close; helper for `Example/PoissonModel`): * `∑ⁿ`, `∏ᵛ`, with `∑ⁿ-cong`, `∏ᵛ-cong`, `∏ᵛ-1`, `∏ᵛ-*`, ... |
 | `QBS.Analysis.Fun` | 262 | lem | Measurable functions R → A on Cantor space with values in an `OmegaSemiring`: the class generated from weighted indicators of Borel sets by sums, suprema of increasing sequences and complements (x ↦ 1 - h x). |
 | `QBS.Analysis.Functional` | 105 | lem | From a Borel probability measure ν (a σ-additive set function) to a Daniell functional on all measurable functions: the Lebesgue integral as a supremum of integrals of simple minorants (`Analysis/CoinIntegral.agda`, g... |
 | `QBS.Analysis.GaussExp` | 77 |  | Small algebra for the Gaussian exponential facts `E u + u E u ≤ 1 ≤ E u + u` (`E = e^{−x}`), over an abstract Archimedean ω-semiring A. |
@@ -335,6 +336,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.Monus` | 121 | lem | Truncated subtraction of cuts, x ∸ t, and the tests x ↦ x ∸ t and x ↦ t ∸ x. |
 | `QBS.Continuous.MonusAlg` | 106 | lem | Algebra of rationally bounded lower reals and truncated subtraction. |
 | `QBS.Continuous.NatCancel` | 35 | lem | Cancelling a positive natural factor in the order of the lower reals (lower-real arithmetic, misfiled here; helper for `Inference/WeakLaw`). |
+| `QBS.Continuous.PoissonBins` | 202 | lem | Lemmas for binning a Poisson process (plan 08, close; helper for `Example/PoissonModel`): * `massP-cells`: a family of sets that covers μ splits its mass, μ(X) ≈ ∑ᵢ μ(Pᵢ); * `massP-restrict-reweight`: the mass of P un... |
 | `QBS.Continuous.PoissonKernel` | 106 | lem | The exponential measure and the Poisson process as kernels in a parameter (plan 08, item 70). |
 | `QBS.Continuous.PoissonPartition` | 423 | lem | The Poisson process on the cells of a finite partition (plan 08, item 74). |
 | `QBS.Continuous.PoissonProcess` | 149 | lem | The Poisson process with intensity μ, an s-finite measure on X, as a measure on the finite sequences `ListQ X`, and its likelihood (plan 08, item 69): * `PPP μ = e^{−μ(X)} · ExpM μ`, with its integrals `PPP-∫`; * `PPP... |
@@ -430,6 +432,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Example.Bayes` | 55 |  | Bayes' rule for the discrete model, generic in the normalisable semiring. |
 | `QBS.Example.Conditioning` | 77 |  | Rejection-style conditioning with `do`-notation: the programs of `Example/Program.agda` over the sub-probability measures of `Model/SubProb.agda`, where `guard` discards runs and the missing mass is the probability of... |
 | `QBS.Example.HardConditioning` | 97 |  | Hard conditioning in the discrete model: restrict a sub-probability measure to the points where a Boolean observation holds (disintegration along a Boolean-valued function). |
+| `QBS.Example.PoissonModel` | 249 | lem | A counting experiment, unbinned and binned (plan 08, close). |
 | `QBS.Example.Probability` | 85 | lem | Real probabilities with `do`-notation: the programs of `Example/Program.agda` over the additive semiring ([0,∞], +, ×) of lower cuts. |
 | `QBS.Example.Program` | 192 | lem | A worked example: probabilistic programs in Agda's `do`-notation on the discrete QBS model. |
 | `QBS.Example.Recipes` | 65 | lem | Copy-and-paste set-ups, referenced from docs/Guide.md: the imports and `open`s needed to state a result about (1) a Bernoulli coin in the discrete model (with a proof of its mean), and (2) the uniform distribution in ... |

@@ -48,7 +48,8 @@ One line per module: [Modules.md](Modules.md) (generated). The public names: [In
   `PoissonRestrict`, `PoissonPartition`, `PoissonSuper`, `Inference/PoissonDist`). Their recurrences are solved over an
   abstract ω-semiring in `Analysis/ExpMoments` and `ExpSplit`.
 - **Examples.** `Example/*` use the discrete model plus the generic `Bayes`; `Example.Recipes` also has the continuous
-  set-up (`UniformSetup`).
+  set-up (`UniformSetup`), and `Example.PoissonModel` is a counting experiment in the continuous model (with its
+  lemmas in `Continuous/PoissonBins` and `Analysis/FinProducts`).
 
 ## Dependency of the main results
 
@@ -90,7 +91,7 @@ continuous stack) > `Continuous.SFinite` (s-finite files) > leaf `Example/*`, `C
 
 What is on record:
 
-- A cold `make check` on 2026-11-05 took 29 minutes (322 modules, 1.9 GB peak). The library now has 396 modules.
+- A cold `make check` on 2026-11-05 took 29 minutes (322 modules, 1.9 GB peak). The library now has 399 modules.
   `make -j N` helps, and warm rebuilds only recheck what changed.
 - The last per-module baseline is from 2026-10-25 (`make profile-tree`, see `TODO.md`, "Compile time"): 117 modules,
   about 17 minutes of summed cold time.

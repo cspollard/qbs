@@ -104,6 +104,10 @@ All of these assume excluded middle.
   |Sₙ − n·m| ≥ nε ([IIDLaw](QBS.Inference.IIDLaw.html)).
 - **Gibbs' inequality.**  Let Q be an s-finite measure of total mass 1 and p a density with ∫ p dQ = 1.  Then the
   Kullback–Leibler divergence of p·Q from Q is non-negative ([KLDiv](QBS.Continuous.KLDiv.html)).
+- **Likelihood of a Poisson process.**  Let ρ be an s-finite measure and g a density.  The Poisson process with
+  intensity g·ρ, a measure on finite sequences, has density e^(−∫g dρ)·∏g(xᵢ) against the exponential measure
+  Σ ρⁿ/n! of ρ ([PoissonProcess](QBS.Continuous.PoissonProcess.html)).  A
+  [worked example](QBS.Example.PoissonModel.html) treats a counting experiment unbinned and binned.
 
 ```agda
 module _ (lem₁ : LEM₁) where
@@ -123,6 +127,10 @@ module _ (lem₁ : LEM₁) where
   open IIDLaw lem₁ using (iid-mean; iid-var; iid-ss; iid-weak-law)
   open import QBS.Continuous.KLDiv using (module KLDiv)
   open KLDiv lem₁ using (KL-nonneg)
+  open import QBS.Continuous.PoissonProcess using (module PoissonProcess)
+  open PoissonProcess lem₁ using (PPP; L; PPP-likelihood)
+  open import QBS.Example.PoissonModel using (module PoissonModel)
+  open PoissonModel lem₁ using (module Model)
 ```
 
 ## How to read the library
