@@ -29,6 +29,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Colimits` | 199 |  | Finite colimits in QBSCat S: initial object, binary coproducts, coequalizers (`FinitelyCocomplete`). |
 | `QBS.CommMonad` | 24 |  | `braidedOf CC` and `ProbMonad CC`: the one spelling of "a commutative monad on a cartesian closed category", for the symmetric monoidal structure of its products. |
 | `QBS.Complete` | 173 |  | Indexed products and coproducts over any `I : Set ℓ`; with equalizers/coequalizers, `Complete` and `Cocomplete` (all small limits and colimits). |
+| `QBS.CoproductParam` | 34 |  | A map out of `C ×Q ΣQ P` by cases on the summand: the coproduct with a parameter (plan 08, item 67). |
 | `QBS.Core` | 215 |  | Quasi-Borel spaces over an abstract random source. |
 | `QBS.Exponential` | 132 |  | Function spaces `Y^X` (random elements: maps R → Y^X that uncurry to a hom ℛ × X ⇒ Y) and the canonical `CartesianClosed (QBSCat S)`. |
 | `QBS.Inference.Bayesian` | 132 |  | Bayesian inference over the discrete model (see `plans/03-bayesian-frequentist.md`, stage 3b). |
@@ -259,6 +260,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.ExpFamilyPost` | 251 | lem | Continuous conjugate updating and Bayesian sufficiency: a conjugate prior times an exponential-family likelihood is again conjugate. |
 | `QBS.Continuous.ExpFamilyPostAlg` | 73 |  | Ring algebra of conjugate exponents (used by `Continuous/ExpFamilyPost`), over any commutative ring R (used at `Signed.signedRing`, the values of the natural-parameter and log-partition tests at a point): * `·-cong`, ... |
 | `QBS.Continuous.ExpFamilyPostAux` | 151 | lem | Finite signed tests, their values, and reweighting (used by `Continuous/ExpFamilyPost`). |
+| `QBS.Continuous.ExpMeasure` | 194 | lem | The exponential `ExpM μ = Σₙ (1/n!) μⁿ` of an s-finite measure μ on X, a measure on the finite sequences `ListQ X` (plan 08, item 68): * `layer μ n`, the term (1/n!) μⁿ pushed to sequences, with its integrals `layer-∫... |
 | `QBS.Continuous.ExpRateInt` | 153 | lem | `∫₀^∞ e^{−λx} dx = 1/λ` for every rate λ with a reciprocal, from the tail FTC (`Continuous/TailFTCHalfLine`) with `G = c e^{−λx}`. |
 | `QBS.Continuous.ExpRateMoment` | 258 | lem | All polynomial moments of the exponential with a rate λ (any rate with a reciprocal): `∫₀^∞ xⁿ e^{−λx} dx = cⁿ⁺¹ n!`, where `c` is the reciprocal of the rate (`l c ≈ 1`, `l ≤ natE (suc μ)`, `c ≤ natE (suc ν)`). |
 | `QBS.Continuous.ExpWeight` | 229 | lem | Exponential weights of signed values and signed tests (used by `Continuous/ExpFamily`). |
@@ -309,6 +311,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.LebesgueShiftAlg` | 199 | lem | The interval computations for the translation of Lebesgue measure (`LebesgueShift`), at the level of the integrals of the tests `χ[a,b)` and `χ{∞}` against a pre-measure. |
 | `QBS.Continuous.LipTest` | 90 | lem | Locally Lipschitz functions are tests, and so is everything with `Deriv` data. |
 | `QBS.Continuous.LipTestAlg` | 247 | lem | Helper for `LipTest`: arithmetic of the tolerances ½ⁿ against a bounded Lipschitz constant, and the difference of cuts. |
+| `QBS.Continuous.ListQ` | 165 | lem | Finite sequences in a quasi-Borel space: the countable coproduct of the powers Xⁿ (plan 08, item 67). |
 | `QBS.Continuous.LogCore` | 280 | lem | The positive part of the logarithm, `logP x = log (x ⊔ 1)` as a lower real (used by `SignedLog`):  q ∈ logP x  iff  q < 0, or some p > q and s ∈ x have e^p ≤ s (`Le p s`, from `LogRat`). |
 | `QBS.Continuous.LogNeg` | 155 | lem | The negative part of the logarithm, `logN x = log (1 / (x ⊓ 1))` (used by `SignedLog`): logN x = logP (recC (x ⊓ 1)), the positive logarithm of the reciprocal of the part of x below 1. |
 | `QBS.Continuous.LogRat` | 163 | lem | The exponential of a rational, as a cut (used by `SignedLog`). |
@@ -319,6 +322,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.Monus` | 121 | lem | Truncated subtraction of cuts, x ∸ t, and the tests x ↦ x ∸ t and x ↦ t ∸ x. |
 | `QBS.Continuous.MonusAlg` | 106 | lem | Algebra of rationally bounded lower reals and truncated subtraction. |
 | `QBS.Continuous.NatCancel` | 35 | lem | Cancelling a positive natural factor in the order of the lower reals (lower-real arithmetic, misfiled here; helper for `Inference/WeakLaw`). |
+| `QBS.Continuous.PoissonProcess` | 149 | lem | The Poisson process with intensity μ, an s-finite measure on X, as a measure on the finite sequences `ListQ X`, and its likelihood (plan 08, item 69): * `PPP μ = e^{−μ(X)} · ExpM μ`, with its integrals `PPP-∫`; * `PPP... |
 | `QBS.Continuous.ProbInstance` | 131 | lem | The continuous probability monad over Cantor space is a model of `ProbabilityInterface`. |
 | `QBS.Continuous.ProdBridge` | 60 | lem | The probability monad's product and push-forward inside the s-finite measures (so that iid, independence and exchangeability can be stated on the s-finite side only). |
 | `QBS.Continuous.ProdMap` | 84 | lem | Push-forward of s-finite measures along maps and products (helper for `Independence` and `FinProdPair`). |

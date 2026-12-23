@@ -33,6 +33,7 @@ Contents:
 - `QBSCat` — `QBSCat S`, the category (agda-categories `Category`); `QBS.Category.Forget`: `Forget` and `Forget-faithful`, the faithful forgetful functor to `Setoids`; `QBS.Category.Concrete`: `QBSSub` (the `SubCategory` of `Setoids` of probe-preserving maps) with the strong equivalence `QBS≃Sub`, the codiscrete and discrete QBS `CodiscQ`/`DiscQ`, the adjoint triple `Disc⊣Forget`, `Forget⊣Codisc`, and the preservation theorems `Forget-continuous`, `Forget-cocontinuous`, `Codisc-continuous`, `Disc-cocontinuous`; `QBS.Category.Cartesian`: `cartesian`, `V`, `braided`, the cartesian, cartesian-monoidal and braided structures of `QBSCat S` (module parameter `S`); `QBS.Category.Measurable`: `MeasCat` (measurable maps as a one-object `SubCategory`) and `yoneda : MeasCat → QBSCat S` (object ↦ `ℛQ`), full and faithful, with `Forget∘yoneda≡Sub`.
 - `QBS.Exponential`: `cartesianClosed` — `CartesianClosed (QBSCat S)`; `QBS.Limits`: terminal object and products; `QBS.Colimits`: coproducts.
 - `QBS.Complete`: `countableProduct`, `countableCoproduct` — indexed products and coproducts.
+- `QBS.CoproductParam`: `copairΣ₂`, `copairΣ₂-pt` — a map out of `C × ΣQ P` by cases on the summand, and its value.
 
 ### `QBS.Probes`
 - `ℛQ` — the probe object, the space of random sources; random elements of `X` correspond to morphisms `ℛQ ⇒ X`.
@@ -218,6 +219,17 @@ Two layers with the same shape: the probability monad (`Monad`, `Strong`) and th
 - `IID`, `IIDSeq`, `IID-law`, `IID-map`, `IID-moments` (`IID`) — iid families; functions preserve iid.
 - `Exch`, `prodⁿ-exch`, `Exch-mix`, `condIID-exch` (`Exchangeable`) — invariance under adjacent transpositions; product laws and mixtures of them are exchangeable.
 - `coins-iid`, `coins-iidSeq`, `draws-iid` (`CoinCoordsJoint`) — the coordinates of the fair coin are mutually iid (`CoinCoords`: pairwise only).
+
+### `QBS.Continuous.ListQ`, `QBS.Continuous.ExpMeasure`, `QBS.Continuous.PoissonProcess`
+Finite sequences and the Poisson process (module parameter `lem₁ : LEM₁`; `μ`, `ρ` are s-finite measures on `X`).
+- `Pow`, `ListQ`, `inj`, `nilH`, `consH`, `_++_`, `mapL` (`ListQ`) — the sequences `ListQ X = Σₙ Xⁿ`, their constructors, append, and a map applied to every entry.
+- `prodL`, `prodL-nil`, `prodL-cons`, `prodL-++`, `prodL-mapL`, `prodL-1` (`ListQ`) — the product `∏ᵢ g(xᵢ)` of a test over a sequence.
+- `++-nilˡ`, `++-consˡ`, `++-nilʳ`, `++-assoc`, `mapL-nil`, `mapL-cons`, `mapL-++` (`ListQ`) — pointwise laws of append and `mapL`.
+- `ExpM`, `layer`, `fact⁻¹`, `layer-∫` (`ExpMeasure`) — `ExpM μ = Σₙ (1/n!) μⁿ` on `ListQ X`, its terms and their integrals.
+- `∫-ExpM`, `ExpM-cong`, `ExpM-density`, `ExpM-map` (`ExpMeasure`) — `∫ ∏g d(ExpM μ) ≈ exp (∫ g dμ)`; `ExpM` respects `≈ᴹ`; `ExpM (g · μ) ≈ᴹ (∏g) · ExpM μ`; `ExpM` commutes with push-forward.
+- `PPP`, `PPP-∫`, `PPP-prob`, `PPP-map` (`PoissonProcess`) — the Poisson process `e^{−μ(X)} ExpM μ`; its mass is 1 when `μ` has bounded mass; it commutes with push-forward.
+- `PPPᵖ`, `∫-PPPᵖ` (`PoissonProcess`) — the process as a probability `C.Pre (ListQ X)`, for `μ` of bounded mass.
+- `L`, `PPP-likelihood` (`PoissonProcess`) — `PPP (g · ρ) ≈ᴹ L g ρ · ExpM ρ`, with `L g ρ (x₁ … xₙ) = e^{−∫g dρ} ∏ᵢ g(xᵢ)`.
 
 ### `QBS.Continuous.SFinite`, `QBS.Continuous.SFiniteStat`
 - `∫ᴹ`, `_≈ᴹ_` (`SFinite`) — weighted integral and equality of s-finite measures.
