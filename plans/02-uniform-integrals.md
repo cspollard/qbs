@@ -1,5 +1,7 @@
 # Plan 2: moments and unbiased estimation for the uniform distribution
 
+**Status:** finished (2026-10-30); see "Status" below.
+
 ## Goal
 Prove, in the library, for X₁,…,Xₙ iid uniform on [0,1] (then [a,b]):
 `E[x̄] = μ`, `Var(x̄) = σ²/n`, and `E[s²] = σ²` with `s² = Σ(Xᵢ − x̄)²/(n−1)`. Exact values: `μ = ½`, `σ² = 1/12`.

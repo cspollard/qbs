@@ -80,11 +80,12 @@ continuous stack) > `Continuous.SFinite` (s-finite files) > leaf `Example/*`, `C
 
 ## Compile time
 
-There is no recent timing of a whole cold `make check`. What is on record:
+What is on record:
 
-- The last measured baseline is from 2026-10-25 (`make profile-tree`, see `TODO.md`, "Compile time"): 117 modules,
-  about 17 minutes of summed cold time. The library now has about 320 modules, so a cold `make check` takes
-  considerably longer; `make -j N` helps, and warm rebuilds only recheck what changed.
+- A cold `make check` on 2026-11-05 took 29 minutes (322 modules, 1.9 GB peak). The library now has 369 modules.
+  `make -j N` helps, and warm rebuilds only recheck what changed.
+- The last per-module baseline is from 2026-10-25 (`make profile-tree`, see `TODO.md`, "Compile time"): 117 modules,
+  about 17 minutes of summed cold time.
 - Recent modules are checked one at a time and stay small. The per-module cold times in plan 03 are mostly 3 to
   15 seconds and 0.5 to 1.7 GB, for example `SignedExpect` 8.7 s, `SignedFubini` 10.6 s, `SignedLog` 7.0 s, `Entropy` 7.9 s,
   `KLDiv` 8.3 s, `InfoProduct` 12.3 s, `GaussVar` 11.3 s. The slowest of that batch are `GaussVarAux` (28 s) and

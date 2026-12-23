@@ -1,9 +1,11 @@
-# Plan 05: independence, iid families, and multidimensional probability (proposed 2026-11-05; rounds 1–5 done on branch `indep`)
+# Plan 05: independence, iid families, and multidimensional probability (finished 2026-11-05)
 
 Goal: general definitions of independence, iid and conditionally iid families and exchangeability, with the
 theorems that make them usable (factorisation, estimator moments, a weak law of large numbers); then random vectors,
 covariance matrices and Gaussian vectors.  Item numbers continue plan 03 (last: 42).  Each phase is skeletoned first
 (holes, statements, headers), then filled by agents, two at a time, as in plan 03.
+
+**Status:** finished: rounds 1–5 done and merged into `main`.  "Out of scope" below is what remains, tracked in [TODO.md](../TODO.md).
 
 ## What exists
 

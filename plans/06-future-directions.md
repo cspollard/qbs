@@ -4,6 +4,8 @@ Directions suggested by an outside review of the library, recorded with what alr
 planned, and a plausible first step.  None is scheduled.  Item numbers, when these become plans, continue after
 plan 05 (last: 55).
 
+**Status (2026-12-23):** plan 05 is finished, including the weak law (item 50), so directions 1, 2 and 4 are no longer blocked on it.  Exponential families became plan 07 (`ExpFam.md`, items 56–66).  Text below is as collected on 2026-11-05.
+
 ## 1. Consistency and the bias–variance decomposition
 
 **Gap.** The estimator layer proves unbiasedness (`Analysis/Estimator`, `Inference/Frequentist`, and for unbounded
@@ -83,6 +85,10 @@ partial normalisation) are prerequisites.  Function extensionality is already re
   of measures on Θ × Θ, via `Product` and `ψ`).  Larger; convergence is out of reach without ergodic theory.
 - These statements are about the semantics and do not need direction 3; direction 3 would make the algorithms
   runnable.
+
+## 5. Redesign of the abstract layer (branch `simple`)
+
+A raw but promising redesign with the weights taken to be the scalars `M ⊤`.  Future work, not the current focus; state and merge conditions in [TODO.md](../TODO.md), "The `simple` branch".
 
 ## Dependencies
 

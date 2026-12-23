@@ -1,6 +1,6 @@
 # Plan 4: equality — `rewrite`, standard setoids, `Measurability`, Cantor space
 
-Status: audit and plan only; no code changed.  Four requests, each with a verdict.
+**Status:** done except §2.  No `rewrite` remains (`make doccheck` rejects it), and stages 1–3 of §4, which also settle §3, are done and merged, including the `probes-site` form (see "Outcome" and the canary timings).  §2 (standard setoids for ℕ and `Bool`) is not done.  The audit below is as first written: four requests, each with a verdict.
 
 | # | Request | Verdict |
 |---|---|---|

@@ -67,8 +67,7 @@ module DaniellB (lem₁ : LEM₁) (B : BM.BorelMeasure (lemOf lem₁)) where
   open SeriesSup.SeriesSup A
   open LevelSets (lemOf lem₁) using (Lvl)
 
-  private
-    open D.Decide (D.fromLEM₁ lem₁)
+  open D.Decide (D.fromLEM₁ lem₁)
 
   -- s lies below h
   Minor : (R₁ → Cut) → Sf → Set₁

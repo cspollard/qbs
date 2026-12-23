@@ -1,7 +1,7 @@
 {-# OPTIONS --safe --without-K #-}
 
 -- The Gaussian N(μ, σ²) from the standard one by the affine statistic `x ↦ μ + σx` (item B of `plans/03`), with no new integral.
--- `RQ = WQ +Q WQ` has no addition, so the affine map is not a `Hom` into `RQ`; by the pushforward principle
+-- The affine map is not used as a `Hom` into `RQ = WQ +Q WQ` (it is one, `Continuous/RealAffine.affRH`); by the pushforward principle
 -- (`Inference/PushforwardExpectation`, `E_{f∗p}[g] = E_p[g ∘ f]`) the expectation under N(μ, σ²) of a test `g` is the expectation under
 -- N(0,1) of the signed statistic `g(μ + σX)`.  For the identity and the square this statistic is built by the linearity of
 -- `Inference/ExpectationInt` from the constant test `constI`, `xI` (`X`) and `sqI` (`X²`) of `Inference/GaussReal`, for signed `μ`, `σ : Sg`

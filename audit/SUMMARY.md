@@ -1,5 +1,7 @@
 # Audit summary (2026-11-07)
 
+2026-12-23: the remaining items are now tracked in [TODO.md](../TODO.md).
+
 Ten reports, one per domain (see `README.md` for the brief and the module lists). Each agent did a reading audit
 (headers, statements, some proofs; no Agda run), so every "duplicate" or "derivable" claim needs checking against the
 proofs before acting. The spot checks below were made from the CLI on 2026-11-07.

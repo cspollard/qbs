@@ -32,7 +32,7 @@ jobs:
         run: |
           git clone --depth 1 --branch v2.3 https://github.com/agda/agda-stdlib.git ~/agda-stdlib
           git clone https://github.com/agda/agda-categories.git ~/agda-categories
-          git -C ~/agda-categories checkout c2e7c13edfeb3536244777f760265f4cfe960960
+          git -C ~/agda-categories checkout 02be9337ad5bf0dedae84cefd58b11f25b18855a   # v0.3.0
           # Upstream names these standard-library-2.x; qbs.agda-lib says plain standard-library.
           sed -i 's/^name: standard-library.*/name: standard-library/' ~/agda-stdlib/standard-library.agda-lib
           sed -i 's/^depend: standard-library.*/depend: standard-library/' ~/agda-categories/agda-categories.agda-lib

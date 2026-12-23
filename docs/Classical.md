@@ -50,13 +50,13 @@ Two points about the form of `lem`:
 
 ## 2. The part with no classical hypotheses
 
-Of 322 modules, about 90 do not mention `lem` at all:
+Of 369 modules, about 100 do not mention `lem` at all:
 
 * the abstract layer: `Core`, `Category`, `Limits`, `Colimits`, `Complete`, `Exponential`, `Probes`,
   `Probability`, `Statistical`, `StatisticalLemmas`, `IsQBSLike`, `IsStatisticalQBSLike`, `Instance`;
 * the whole discrete model: `Model/{Semiring, Sums, Monad, Strong, ProbInstance, StatInstance, SubProb,
   WeightClasses, Cantor, Pairing, DiscreteSource, Discrete}`;
-* `Borel/{Core, Source, Category, Measure, Merge, Cons}` (the Borel σ-algebra is inductive and closed
+* `Borel/{Core, Source, Category, Merge, Cons}` (the Borel σ-algebra is inductive and closed
   under logical equivalence, so it needs no excluded middle);
 * `Analysis/{Omega, Series, SeriesSup, Measure, Unbounded, Archimedean, ClopenMeasure, Signed, SignedOmega, Estimator, Deriv*, …}`
   (the algebra of `[0,∞]` over an abstract `OmegaSemiring`, signed values, and the certificate calculus for the tail FTC);

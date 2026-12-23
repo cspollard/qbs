@@ -7,14 +7,14 @@
 #                      so this checks an overlay copy of src/ in _build/progress (scripts/progress-overlay.py:
 #                      files with holes get --allow-unsolved-metas, their importers lose --safe).  Any other
 #                      error or a postulate still fails; files with holes are listed with their counts
-#                      (scripts/holes.py counts the `?` tokens, since Agda prints nothing for them).
+#                      (scripts/holes.py counts the `?` and `{! !}` holes, since Agda prints nothing for them).
 #   make html          generate build/Everything.agda (imports every module) and the Agda HTML documentation in
 #                      html/ (from the progress overlay, so skeleton modules with holes are included); html/index.html
 #                      is a copy of Everything.html, listing every module.  Does not serve.  Used by the Pages
 #                      workflow (.github/workflows/pages.yml), which publishes html/.
 #   make htmlserve     `make html`, then serve html/ with python's http.server on 0.0.0.0:$(PORT) (default 8081).
 #   make serve         only serve the existing html/ (no build).
-#   make longcheck     flag unwieldy declarations (scripts/longdecls.py: > 25 lines, 1500 characters or 160 columns);
+#   make longcheck     flag unwieldy declarations (scripts/longdecls.py: > 18 lines, 1000 characters or 130 columns);
 #                      known offenders are listed in scripts/longdecls.baseline, anything new fails.  Needs no Agda.
 #   make doccheck      check the docs against the code (scripts/doccheck.py): every module has a header comment,
 #                      docs/Modules.md is current (regenerate with scripts/modindex.py), docs/Interface.md names exist,
@@ -30,7 +30,7 @@
 #                      their dependents' agda runs too, so run `make all-interfaces` once first if
 #                      parallel runs race on a cold _build.
 # Needs Agda 2.7.0.1 with the libraries `standard-library` (v2.3) and `agda-categories`
-# (v0.2.0 + 232 commits, c2e7c13e) registered in ~/.agda/libraries (qbs.agda-lib depends on them).
+# (v0.3.0, 02be9337) registered in ~/.agda/libraries (qbs.agda-lib depends on them).
 # Agda finds qbs.agda-lib in this directory.
 
 AGDA    ?= agda
@@ -98,7 +98,8 @@ report: $(LOGS)
 	  [ -s $$log ] || continue; \
 	  echo "== $$f"; head -8 $$log; fails=$$((fails + 1)); \
 	done; \
-	if grep -rlE 'postulate|\{!' $(SRC) --include='*.agda'; then \
+	if [ "$(MODE)" = progress ]; then bad='postulate'; else bad='postulate|\{!'; fi; \
+	if grep -rlE "$$bad" $(SRC) --include='*.agda'; then \
 	  echo "postulate or hole found"; fails=$$((fails + 1)); fi; \
 	echo "files: $(words $(FILES)), holes: $$holes, failures: $$fails"; \
 	[ $$fails -eq 0 ]

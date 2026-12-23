@@ -161,8 +161,7 @@ module CSum (lem₁ : LEM₁) where
   ι-inj : ∀ {I : Set₁} {J : I → Set₁} {i : I} {j j′ : J i} → _≡_ {A = Σ I J} (i , j) (i , j′) → j ≡ j′
   ι-inj = ,-injectiveʳ-UIP uip
 
-  private
-    open D.Decide (D.fromLEM₁ lem₁)
+  open D.Decide (D.fromLEM₁ lem₁)
 
   -- the sum of a family of cuts
   sumC : ∀ {I : Set₁} → (I → Cut) → Cut

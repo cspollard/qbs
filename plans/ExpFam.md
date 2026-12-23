@@ -8,6 +8,8 @@ support.  Item numbers continue plan 05 (last: 55).  Each phase is skeletoned fi
 then filled by agents, two at a time, as in plans 03 and 05.  Ideas that are currently out of reach are kept in
 "Out of reach", each with the reason, so that they can be picked up when the missing pieces exist.
 
+**Status:** this is plan 07.  Phase A (items 56–60) is done; items 61–66 are not started.
+
 ## Literature
 
 1. **Antoine Wehenkel, Michael Kagan, Lukas Heinrich, and Chris Pollard (2026)**, *It Just Takes Two: Scaling

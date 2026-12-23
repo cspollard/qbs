@@ -1,5 +1,7 @@
 # Plan 1: documentation for navigating the high-level interface
 
+**Status:** finished (`docs/Guide.md`, `docs/Interface.md`, `docs/Modules.md`, `src/QBS.agda`, `make doccheck`).  The text below is the plan as written; counts in it are of that time.
+
 ## Goal
 A reader (human or model) should be able to state and prove a new statistical result, e.g. "the sample mean of
 n iid draws is unbiased", after reading only a short guide, without opening the roughly 17k lines in 120 modules.

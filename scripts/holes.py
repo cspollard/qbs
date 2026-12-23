@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Count the interaction holes (`?`) in Agda files, ignoring comments and string literals.
+"""Count the interaction holes (`?` and `{! ... !}`) in Agda files, ignoring comments and string literals.
 
 Used by `make progress`: with --allow-unsolved-metas Agda prints nothing about holes, so they are
 counted from the source instead.  Usage: holes.py FILE...  (prints `FILE COUNT` for files with holes)."""
@@ -10,7 +10,26 @@ import sys
 HOLE = re.compile(r"(?<![^\s(){};,\[\]])\?(?![^\s(){};,\[\]])")
 
 
+def skip_braced(src, i):
+    """Index just past the `!}` closing the `{!` at `i` (holes nest)."""
+    depth, n = 0, len(src)
+    while i < n:
+        two = src[i:i + 2]
+        if two == "{!":
+            depth += 1
+            i += 2
+        elif two == "!}":
+            depth -= 1
+            i += 2
+            if depth == 0:
+                break
+        else:
+            i += 1
+    return i
+
+
 def strip(src):
+    """Drop comments and strings; each `{! ... !}` hole becomes one ` ? `."""
     out, i, depth, n = [], 0, 0, len(src)
     while i < n:
         two = src[i:i + 2]
@@ -25,6 +44,9 @@ def strip(src):
             i += 2
         elif depth > 0:
             i += 1
+        elif two == "{!":
+            out.append(" ? ")
+            i = skip_braced(src, i)
         elif src[i] == '"':
             i += 1
             while i < n and src[i] != '"':

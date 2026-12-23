@@ -15,7 +15,7 @@ The code is `--safe --without-K` and has no postulates. The classical principles
 ## Install and use
 
 You need Agda 2.7.0.1 and two libraries registered in `~/.agda/libraries`:
-`standard-library` (v2.3) and `agda-categories` (commit `c2e7c13e`).
+`standard-library` (v2.3) and `agda-categories` (v0.3.0, commit `02be9337`).
 
 To use qbs from your own project:
 
@@ -54,7 +54,7 @@ Files live under `src/QBS/`. Roughly, each area builds on those above it in this
 | Information | `Continuous/Entropy`, `KLDiv`, `InfoProduct`, `SignedVar` | Variance, entropy and KL divergence. |
 | Examples | `Example/` | Programs in `do`-notation, conditioning, Bayes' rule, copy-and-paste set-ups (`Recipes`). |
 
-[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has about 320 modules; the
+[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 369 modules; the
 one-line index is [docs/Modules.md](docs/Modules.md).
 
 ## Headline results
@@ -131,7 +131,7 @@ Information quantities:
 | [docs/History.md](docs/History.md) | how the library was built, layer by layer, with the performance pitfalls found |
 | [docs/Classical.md](docs/Classical.md), [docs/ConstructiveLit.md](docs/ConstructiveLit.md) | where `lem` is used; literature for a constructive version |
 | [docs/UniquenessLit.md](docs/UniquenessLit.md) | literature for the uniqueness-of-measures results |
-| [plans/](plans/) | plans and their logs: documentation, uniform-distribution moments, Bayesian and frequentist inference |
+| [plans/](plans/) | plans and their logs, each with a status line at the top: documentation, uniform moments, inference, equality, independence and multidimensional probability, future directions, exponential families (`ExpFam.md`), simplification |
 | [TODO.md](TODO.md) | open work |
 
 `make doccheck` keeps these in step with the code (header comments, module index, excerpts, listed names).

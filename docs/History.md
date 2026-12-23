@@ -451,7 +451,7 @@ Agda output, postulate or unsolved hole. Planned results are stated as skeleton 
 strict mode fails while any remain (there are none at present). `make progress` tolerates unsolved holes,
 failing only on other errors or postulates, and lists the files with holes. Agda reuses the
 `.agdai` interfaces between runs; `--clean` deletes `_build/` first for a from-scratch check. There is no skeleton at present, so strict mode passes. It needs Agda 2.7.0.1 with
-`standard-library` v2.3 and `agda-categories` at c2e7c13e registered. `.github/workflows/qbs.yml`
+`standard-library` v2.3 and `agda-categories` v0.3.0 registered. `.github/workflows/qbs.yml`
 runs `make doccheck` and then the strict `make check`. (Earlier it had a `progress` gate job; that is gone.)
 
 A from-scratch check once took about 6–10 minutes (interfaces are in `_build/`); the library has grown about threefold since, see "Compile time" in [Architecture.md](Architecture.md). Slowness pitfalls: give

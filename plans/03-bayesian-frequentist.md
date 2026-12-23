@@ -1,5 +1,7 @@
 # Plan 3: supporting both Bayesian and frequentist inference
 
+**Status:** the work in the dated sections below is in `main`; "Directions: multidimensional" was carried out as plan 05.  Still open (inference beyond the first layer, information-quantity follow-ups): [TODO.md](../TODO.md).  Section headings keep the status they had when written.
+
 ## Goal
 One library layer in which a statistical model is stated once and both kinds of inference are expressed and proved
 about it:

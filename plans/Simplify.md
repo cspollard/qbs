@@ -1,5 +1,7 @@
 # Plan: simplify onto known structures
 
+**Status:** stages 1–6 are done.  Left: A.8 and the rest of B.1; C.2 at `Continuous/Strong` and the `Relation.Unary` item of G were examined and deliberately left.  See "Status at a glance".
+
 A library-wide audit, done 2026-10-31 on the `probes-site` branch (after `d8e9b5f`).  It looks for places where the
 library reinvents a structure from the stdlib, agda-categories, or the literature, or duplicates its own
 definitions.  Status (2026-11-01): Stages 1, 1a, 2 (A.1, A.2, B.3, B.5, E.1) 3 (A.5, A.7, B.2, C.3, D.2, E.2 cheap, F.1, F.2) 4 (B.1 partly, B.4, G partly) and 5 (C.2 partly, C.5, Stage 1a item 4 remainder) are complete and merged; everything else is open.  See
