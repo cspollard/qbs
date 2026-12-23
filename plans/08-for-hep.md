@@ -106,7 +106,7 @@ Requests 2, 3, 4 are independent of each other once 1 is in; 5 is independent of
 
 **E. Rationals (request 5)**
 
-- **78. `Analysis/RationalSigned`** [done] – `ratS : ℚᵘ → Sg` with `ratS-cong`, `-0`, `-1`, `-+`, `-neg`, `-*`; an order `_≤S_` on `Sg`
+- **78. `Continuous/RationalSigned`** [done] – `ratS : ℚᵘ → Sg` with `ratS-cong`, `-0`, `-1`, `-+`, `-neg`, `-*`; an order `_≤S_` on `Sg`
   (cross-added, finite witness, as `_≤∞_`); `ratS` preserves and reflects it, hence is injective.  Then the same for
   stdlib's normalised `ℚ` through `toℚᵘ`, since `agda-hep` computes in `ℚ`.
 
@@ -171,8 +171,8 @@ is additive and multiplicative in the cross-added form.  This tests finite value
   - `jointM` is that of `CondIID`; the joint law is `PPP-joint`, with `reweightPre (LK g ρ)` for `LK ⊙`.  Bayes at fixed
     data is `likAt`, `posteriorPPP`, `bayesPPP`: the prior is a `C.Pre Θ`, and the user supplies the normaliser n with
     `(∫ likAt dp) · n ≈ 1`.
-  - The order `_≤S_` is in `Analysis/SignedOrder`, over any ω-semiring.  `Analysis/RationalSigned` imports
-    `Continuous.LogRat.rc` (the only `Analysis` module importing from `Continuous`; moving `rc` down would fix it).
+  - The order `_≤S_` is in `Analysis/SignedOrder`, over any ω-semiring.  `RationalSigned` is in `Continuous/`, not
+    `Analysis/` as planned, because it uses `Continuous.LogRat.rc` (no `Analysis` module imports from `Continuous`).
   - New names: `scaleK`, `∫ᴹ-scaleK`, `_⊙_`, `⊙-at`, `massK`, `ExpK`, `ExpK-at`, `PPPK`, `PPPK-at`, `PPP-cong`, `LK`,
     `LK-at`, `PPP-likelihoodK`, `PPPK-likelihood`, `PPP-joint`, `likAt`, `likAt-at`, `posteriorPPP`, `bayesPPP`, `_≤S_`
     and its laws, `rc-⊕`, `rc-⊗`, `ratS`, `ratℚ` and their laws.

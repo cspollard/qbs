@@ -208,7 +208,6 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Analysis.Pieces` | 144 | lem | Splitting `[0,∞]` into countably many pieces on which a weight is bounded: the piece 0 is `{w = ∞}` and the piece `k+1` is `{k < w ≤ k+1}`. |
 | `QBS.Analysis.PolyExpCert` | 374 | lem | Pointwise algebra for the integrals `∫₀^∞ xʲ e^{−x} dx` through the Lipschitz tail FTC (`Analysis/TailFTCLip`). |
 | `QBS.Analysis.RationalLemmas` | 224 |  | Ordered-field facts about the unnormalised rationals in the form used for lower cuts: plain statements without instance arguments, plus the Archimedean property. |
-| `QBS.Analysis.RationalSigned` | 273 | lem | The rationals as an ordered ring inside the signed values `Sg` over the extended non-negative reals (plan 08, item 78). |
 | `QBS.Analysis.Regular` | 312 | lem | Regular sets and the σ-additive extension of the fair-coin premeasure to all Borel sets. |
 | `QBS.Analysis.Restrict` | 114 | lem | Hard rejection in the continuous model: restricting a measure to a Borel set U, `I (restrictM U m) h f = I m (χ U · h)`. |
 | `QBS.Analysis.Riesz` | 62 | lem | The Riesz–Daniell correspondence between probability measures as Daniell functionals (`Measure` with `IsProb`) and Borel probability measures as σ-additive set functions (`BorelMeasure`): * `setFun m` restricts a func... |
@@ -342,6 +341,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.RandomVectorRing` | 52 |  | Ring identities on parts of signed values for random vectors (used by `RandomVectorAlg`). |
 | `QBS.Continuous.RandomVectorSum` | 82 | lem | Expectations of sums and of products of sums of signed tests (used by `RandomVector`). |
 | `QBS.Continuous.RandomVectorSumRing` | 89 |  | Ring identities for sums of covariances (used by `RandomVector`), over an abstract commutative ring (instantiated at the signed values), with the finite sums of `Analysis/SgLinAlg`. |
+| `QBS.Continuous.RationalSigned` | 285 | lem | The rationals as an ordered ring inside the signed values `Sg` over the extended non-negative reals (plan 08, item 78). |
 | `QBS.Continuous.RealAffine` | 398 | lem | Addition and signed scaling on the real line `RQ = WQ +Q WQ` as morphisms, and affine maps RQⁿ ⇒ RQᵐ, each a QBS morphism. |
 | `QBS.Continuous.RealAffineAlg` | 194 | lem | The value-level algebra behind the `idT` laws of `RealAffine`, over [0, ∞]. |
 | `QBS.Continuous.RealDensity` | 87 | lem | Densities on the whole real line `RQ = WQ +Q WQ` (`Continuous/RealLine`) built from half-line densities. |

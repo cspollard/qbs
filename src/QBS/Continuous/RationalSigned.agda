@@ -10,7 +10,7 @@
 -- `rc` preserves sums and products (`LowerRealsArch.qC-add`, `ExpLower.qC-mul`; zero apart).  Each law then reduces to
 -- an identity of rationals, by the ring solver.  Reflection cancels the finite witness (`LowerRealsNear.cancel-bnd-⊑`)
 -- and separates the cuts by density.
-module QBS.Analysis.RationalSigned where
+module QBS.Continuous.RationalSigned where
 
 open import Data.Nat.Base using (zero; suc)
 open import Data.Product.Base using (_,_; proj₁; proj₂)
@@ -23,8 +23,10 @@ open import Data.Rational.Unnormalised.Base using (_+_; _*_; -_; _<_; _≤_; _�
 import Data.Rational.Unnormalised.Properties as ℚᵘ
 open import Data.Rational.Unnormalised.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; _:+_; _:*_; _:=_)
+import Relation.Binary.Reasoning.Setoid as SetoidReasoning
 
 open import QBS.Analysis.RationalLemmas renaming (nat to natℚ)
+open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.LowerReals
 open import QBS.Analysis.LowerRealsArch using (qC-add)
 open import QBS.Analysis.ExpLower using (qC-mul)
@@ -41,6 +43,7 @@ module RationalSigned (lem : LEM₀) where
     renaming (_≃_ to _≃S_; mk≃ to mk≃S; ≃-sym to ≃S-sym; ≃-trans to ≃S-trans)
   open SignedOrder (LowerRealsOmega lem) using (_≤S_; mk≤S; ≃⇒≤S)
   open Near lem using (cancel-bnd-⊑)
+  open SetoidReasoning (OmegaSemiring.setoid (LowerRealsOmega lem))
 
   ----------------------------------------------------------------------------
   -- the cuts rc p
@@ -92,8 +95,12 @@ module RationalSigned (lem : LEM₀) where
   -- the natural numbers of the semiring are the rational ones
   rc-nat : ∀ k → rc (natℚ k) ≋ nat k
   rc-nat zero = rc-nonpos ≤-refl
-  rc-nat (suc k) = ≋-trans (rc-cong (nat-suc k)) (≋-trans (≋-sym (rc-⊕ (nat-nonneg k) (<-≤ 0<1)))
-    (≋-trans (⊕-cong (rc-nat k) rc-1) (⊕-comm (nat k) oneC)))
+  rc-nat (suc k) = begin
+    rc (natℚ (suc k))        ≈⟨ rc-cong (nat-suc k) ⟩
+    rc (natℚ k + 1ℚᵘ)        ≈⟨ ≋-sym (rc-⊕ (nat-nonneg k) (<-≤ 0<1)) ⟩
+    rc (natℚ k) ⊕ rc 1ℚᵘ     ≈⟨ ⊕-cong (rc-nat k) rc-1 ⟩
+    nat k ⊕ oneC             ≈⟨ ⊕-comm (nat k) oneC ⟩
+    oneC ⊕ nat k ∎
 
   rc-fin : ∀ p → Bnd (rc p)
   rc-fin p = k , ⊑-trans (rc-mono le) (proj₁ (rc-nat k))
@@ -163,34 +170,39 @@ module RationalSigned (lem : LEM₀) where
                                         := ((p :+ b) :* (q :+ d) :+ b :* d) :+ f) ≃-refl p q b d f)
         (+-cong (+-cong (*-cong h₁ h₂) ≃-refl) ≃-refl))
 
-    -- sums of products of non-negative cuts
-    two-⊗ : ∀ {a b c d} → 0ℚᵘ ≤ a → 0ℚᵘ ≤ b → 0ℚᵘ ≤ c → 0ℚᵘ ≤ d → (rc a ⊗ rc b) ⊕ (rc c ⊗ rc d) ≋ rc (a * b + c * d)
-    two-⊗ ha hb hc hd = ≋-trans (⊕-cong (rc-⊗ ha hb) (rc-⊗ hc hd)) (rc-⊕ (nn ha hb) (nn hc hd))
-      where
-        nn : ∀ {x y} → 0ℚᵘ ≤ x → 0ℚᵘ ≤ y → 0ℚᵘ ≤ x * y
-        nn {x} {y} hx hy = ≤-trans (≤-≃ (≃-sym (*-zeroˡ y))) (ℚᵘ.*-monoˡ-≤-nonNeg y {{nonneg hy}} hx)
-
     nn-+ : ∀ {x y} → 0ℚᵘ ≤ x → 0ℚᵘ ≤ y → 0ℚᵘ ≤ x + y
     nn-+ hx hy = ≤-trans (≤-≃ (≃-sym (+-identityˡ 0ℚᵘ))) (+-mono-≤ hx hy)
+
+    nn-* : ∀ {x y} → 0ℚᵘ ≤ x → 0ℚᵘ ≤ y → 0ℚᵘ ≤ x * y
+    nn-* {x} {y} hx hy = ≤-trans (≤-≃ (≃-sym (*-zeroˡ y))) (ℚᵘ.*-monoˡ-≤-nonNeg y {{nonneg hy}} hx)
+
+    -- sums of products of non-negative cuts
+    two-⊗ : ∀ {a b c d} → 0ℚᵘ ≤ a → 0ℚᵘ ≤ b → 0ℚᵘ ≤ c → 0ℚᵘ ≤ d → (rc a ⊗ rc b) ⊕ (rc c ⊗ rc d) ≋ rc (a * b + c * d)
+    two-⊗ ha hb hc hd = ≋-trans (⊕-cong (rc-⊗ ha hb) (rc-⊗ hc hd)) (rc-⊕ (nn-* ha hb) (nn-* hc hd))
+
+    -- an equation of cuts from one of non-negative rationals
+    sum-cuts : ∀ {e m n f x y z w} → 0ℚᵘ ≤ e → 0ℚᵘ ≤ m → 0ℚᵘ ≤ n → 0ℚᵘ ≤ f → e + m ≃ n + f →
+      x ≋ rc e → y ≋ rc m → z ≋ rc n → w ≋ rc f → x ⊕ y ≋ z ⊕ w
+    sum-cuts {e} {m} {n} {f} {x} {y} {z} {w} 0≤e 0≤m 0≤n 0≤f h ex ey ez ew = begin
+      x ⊕ y          ≈⟨ ⊕-cong ex ey ⟩
+      rc e ⊕ rc m    ≈⟨ rc-⊕ 0≤e 0≤m ⟩
+      rc (e + m)     ≈⟨ rc-cong h ⟩
+      rc (n + f)     ≈⟨ ≋-sym (rc-⊕ 0≤n 0≤f) ⟩
+      rc n ⊕ rc f    ≈⟨ ≋-sym (⊕-cong ez ew) ⟩
+      z ⊕ w ∎
 
     +-cuts : ∀ {p q} → Parts p → Parts q → Parts (p + q) →
       rc (p + q) ⊕ (rc (- p) ⊕ rc (- q)) ≋ (rc p ⊕ rc q) ⊕ rc (- (p + q))
     +-cuts (mkParts a b 0≤a 0≤b h₁ x₁ y₁) (mkParts c d 0≤c 0≤d h₂ x₂ y₂) (mkParts e f 0≤e 0≤f h₃ x₃ y₃) =
-      ≋-trans (≋-trans (⊕-cong x₃ (≋-trans (⊕-cong y₁ y₂) (rc-⊕ 0≤b 0≤d))) (rc-⊕ 0≤e (nn-+ 0≤b 0≤d)))
-        (≋-trans (rc-cong (+-id h₁ h₂ h₃))
-          (≋-sym (≋-trans (⊕-cong (≋-trans (⊕-cong x₁ x₂) (rc-⊕ 0≤a 0≤c)) y₃) (rc-⊕ (nn-+ 0≤a 0≤c) 0≤f))))
+      sum-cuts 0≤e (nn-+ 0≤b 0≤d) (nn-+ 0≤a 0≤c) 0≤f (+-id h₁ h₂ h₃) x₃
+        (≋-trans (⊕-cong y₁ y₂) (rc-⊕ 0≤b 0≤d)) (≋-trans (⊕-cong x₁ x₂) (rc-⊕ 0≤a 0≤c)) y₃
 
     *-cuts : ∀ {p q} → Parts p → Parts q → Parts (p * q) →
       rc (p * q) ⊕ ((rc p ⊗ rc (- q)) ⊕ (rc (- p) ⊗ rc q)) ≋ ((rc p ⊗ rc q) ⊕ (rc (- p) ⊗ rc (- q))) ⊕ rc (- (p * q))
     *-cuts (mkParts a b 0≤a 0≤b h₁ x₁ y₁) (mkParts c d 0≤c 0≤d h₂ x₂ y₂) (mkParts e f 0≤e 0≤f h₃ x₃ y₃) =
-      ≋-trans (≋-trans (⊕-cong x₃ (≋-trans (⊕-cong (⊗-cong x₁ y₂) (⊗-cong y₁ x₂)) (two-⊗ 0≤a 0≤d 0≤b 0≤c)))
-          (rc-⊕ 0≤e (nn-+ (nn-* 0≤a 0≤d) (nn-* 0≤b 0≤c))))
-        (≋-trans (rc-cong (*-id h₁ h₂ h₃))
-          (≋-sym (≋-trans (⊕-cong (≋-trans (⊕-cong (⊗-cong x₁ x₂) (⊗-cong y₁ y₂)) (two-⊗ 0≤a 0≤c 0≤b 0≤d)) y₃)
-            (rc-⊕ (nn-+ (nn-* 0≤a 0≤c) (nn-* 0≤b 0≤d)) 0≤f))))
-      where
-        nn-* : ∀ {x y} → 0ℚᵘ ≤ x → 0ℚᵘ ≤ y → 0ℚᵘ ≤ x * y
-        nn-* {x} {y} hx hy = ≤-trans (≤-≃ (≃-sym (*-zeroˡ y))) (ℚᵘ.*-monoˡ-≤-nonNeg y {{nonneg hy}} hx)
+      sum-cuts 0≤e (nn-+ (nn-* 0≤a 0≤d) (nn-* 0≤b 0≤c)) (nn-+ (nn-* 0≤a 0≤c) (nn-* 0≤b 0≤d)) 0≤f (*-id h₁ h₂ h₃) x₃
+        (≋-trans (⊕-cong (⊗-cong x₁ y₂) (⊗-cong y₁ x₂)) (two-⊗ 0≤a 0≤d 0≤b 0≤c))
+        (≋-trans (⊕-cong (⊗-cong x₁ x₂) (⊗-cong y₁ y₂)) (two-⊗ 0≤a 0≤c 0≤b 0≤d)) y₃
 
   ratS-+ : ∀ p q → ratS (p + q) ≃S ratS p +S ratS q
   ratS-+ p q = by-parts (+-cuts (parts p) (parts q) (parts (p + q)))

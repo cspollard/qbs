@@ -149,7 +149,7 @@ Signed values and signed integrals (plan 2, step 1). No cancellation or classica
 - `SF m` (`SignedIntegral`) — a signed integrable function against `m`: measurable parts `f⁺`, `f⁻` with bounded integrals; `E` — its signed integral; `_≈SF_`, `E-cong`.
 - `_+SF_`, `E-+` — sum and additivity; `-SF_`, `E-neg`; `scaleSF`, `E-scale` — scaling by a signed constant; `constSF`, `E-const`, `J-const` — constants against a probability measure.
 
-### `QBS.Analysis.SignedOrder`, `QBS.Analysis.RationalSigned`
+### `QBS.Analysis.SignedOrder`, `QBS.Continuous.RationalSigned`
 The order on `Sg`, and the rationals inside it.
 - `_≤S_`, `≃⇒≤S`, `≤S-refl`, `≤S-trans`, `≤S-resp`, `≤S-antisym`, `≤S-isPartialOrder` (`SignedOrder`, `module SignedOrder A`) — cross-added inequality with a finite witness.
 - `ratS`, `ratS-cong`, `ratS-0`, `ratS-1`, `ratS-+`, `ratS-neg`, `ratS-*`, `ratS-mono`, `ratS-reflect`, `ratS-injective` (`RationalSigned`, `module RationalSigned lem`) — an ordered ring embedding `ℚᵘ → Sg`.
