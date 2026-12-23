@@ -149,6 +149,13 @@ Signed values and signed integrals (plan 2, step 1). No cancellation or classica
 - `SF m` (`SignedIntegral`) — a signed integrable function against `m`: measurable parts `f⁺`, `f⁻` with bounded integrals; `E` — its signed integral; `_≈SF_`, `E-cong`.
 - `_+SF_`, `E-+` — sum and additivity; `-SF_`, `E-neg`; `scaleSF`, `E-scale` — scaling by a signed constant; `constSF`, `E-const`, `J-const` — constants against a probability measure.
 
+### `QBS.Analysis.SignedOrder`, `QBS.Analysis.RationalSigned`
+The order on `Sg`, and the rationals inside it.
+- `_≤S_`, `≃⇒≤S`, `≤S-refl`, `≤S-trans`, `≤S-resp`, `≤S-antisym`, `≤S-isPartialOrder` (`SignedOrder`, `module SignedOrder A`) — cross-added inequality with a finite witness.
+- `ratS`, `ratS-cong`, `ratS-0`, `ratS-1`, `ratS-+`, `ratS-neg`, `ratS-*`, `ratS-mono`, `ratS-reflect`, `ratS-injective` (`RationalSigned`, `module RationalSigned lem`) — an ordered ring embedding `ℚᵘ → Sg`.
+- `ratℚ`, `ratℚ-0`, `ratℚ-1`, `ratℚ-+`, `ratℚ-neg`, `ratℚ-*`, `ratℚ-mono`, `ratℚ-reflect`, `ratℚ-injective` (`RationalSigned`) — the same for stdlib's normalised `ℚ`.
+- `rc-cong`, `rc-nonpos`, `rc-1`, `rc-⊕`, `rc-⊗`, `rc-reflect`, `rc-nat`, `rc-fin` (`RationalSigned`) — the clipped rational cuts under sums, products and order.
+
 ### `QBS.Continuous.Monad`, `QBS.Continuous.ProbInstance`, `QBS.Continuous.SubProb`, `QBS.Continuous.RealModel`
 - `Continuous` (`Monad`) — `module Continuous A lem K` (value semiring, `lem`, measure class such as `Integration.probClass`): the probability monad: `Pre`, `mk`, `∫`, `joinPre`, `∫-join`.
 - `ContinuousProb` (`ProbInstance`) — it is a `ProbabilityInterface`; `continuousQBSLike`; `RealModel`: `realQBSLike`.
@@ -230,6 +237,15 @@ Finite sequences and the Poisson process (module parameter `lem₁ : LEM₁`; `�
 - `PPP`, `PPP-∫`, `PPP-prob`, `PPP-map` (`PoissonProcess`) — the Poisson process `e^{−μ(X)} ExpM μ`; its mass is 1 when `μ` has bounded mass; it commutes with push-forward.
 - `PPPᵖ`, `∫-PPPᵖ` (`PoissonProcess`) — the process as a probability `C.Pre (ListQ X)`, for `μ` of bounded mass.
 - `L`, `PPP-likelihood` (`PoissonProcess`) — `PPP (g · ρ) ≈ᴹ L g ρ · ExpM ρ`, with `L g ρ (x₁ … xₙ) = e^{−∫g dρ} ∏ᵢ g(xᵢ)`.
+
+### `QBS.Continuous.KernelScale`, `QBS.Continuous.PoissonKernel`, `QBS.Inference.PoissonLikelihood`
+Kernels in a parameter `θ : Θ` (module parameter `lem₁ : LEM₁`; `K : Θ ⇒ T X` s-finite, `g : Θ × X ⇒ WQ`, `ρ` s-finite on `X`).
+- `scaleK`, `∫ᴹ-scaleK` (`KernelScale`) — the kernel `θ ↦ w(θ) · K θ` for a weight `w : Θ ⇒ WQ`, and its integrals.
+- `_⊙_`, `⊙-at` (`KernelScale`) — the kernel with a density `g ⊙ ρ : θ ↦ g(θ , ·) · ρ`, and its value at each `θ`.
+- `massK`, `ExpK`, `ExpK-at`, `PPPK`, `PPPK-at`, `PPP-cong` (`PoissonKernel`) — `ExpM` and `PPP` as kernels in `θ`, equal at each `θ` to `ExpM (K θ)` and `PPP (K θ)`.
+- `LK`, `LK-at` (`PoissonLikelihood`) — the likelihood `Θ × ListQ X ⇒ WQ`, `e^{−∫g(θ,·)dρ} ∏ᵢ g(θ , xᵢ)`, equal at `θ` to `L (g θ) ρ`.
+- `PPP-likelihoodK`, `PPPK-likelihood`, `PPP-joint` (`PoissonLikelihood`) — `PPP (g θ · ρ) ≈ᴹ LK θ · ExpM ρ`, and the joint law `π ⋉ PPPK (g ⊙ ρ) ≈ᴹ LK · (π ⊗ ExpM ρ)`.
+- `likAt`, `likAt-at`, `posteriorPPP`, `bayesPPP` (`PoissonLikelihood`) — the likelihood of fixed data as a function of `θ`, and Bayes' rule for a probability prior.
 
 ### `QBS.Continuous.SFinite`, `QBS.Continuous.SFiniteStat`
 - `∫ᴹ`, `_≈ᴹ_` (`SFinite`) — weighted integral and equality of s-finite measures.

@@ -78,6 +78,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.MultiSample` | 116 | lem | Samples of random vectors: sample mean and covariance estimators (plan 05 item 54 in `plans/`). |
 | `QBS.Inference.MultiSampleAlg` | 148 | lem | Observations of iid random vectors, transported along their law (helper for `MultiSample`; plan 05 item 54). |
 | `QBS.Inference.MultiSampleRing` | 94 |  | Ring identities for samples of random vectors (helper for `MultiSample`; plan 05 item 54), over an abstract commutative ring (instantiated at the signed values), with the finite sums of `Analysis/SgLinAlg`. |
+| `QBS.Inference.PoissonLikelihood` | 193 | lem | The likelihood of a parameter θ given the points of a Poisson process of intensity g(θ , ·) · ρ, as a morphism in θ and the data together (plan 08, item 71). |
 | `QBS.Inference.PolyDomination` | 164 | lem | Polynomial growth gives integrability, by `Inference/Domination`. |
 | `QBS.Inference.PolyDominationOdd` | 108 | lem | Polynomial domination of every degree under the half-normal (extends `Inference/PolyDomination`, which has even degree only). |
 | `QBS.Inference.ProductMarginals` | 239 | lem | Marginals of the product measure `p ⊗ᵖ q` (`Inference/ExpectationProduct`), and the sum of two exponential draws. |
@@ -207,6 +208,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Analysis.Pieces` | 144 | lem | Splitting `[0,∞]` into countably many pieces on which a weight is bounded: the piece 0 is `{w = ∞}` and the piece `k+1` is `{k < w ≤ k+1}`. |
 | `QBS.Analysis.PolyExpCert` | 374 | lem | Pointwise algebra for the integrals `∫₀^∞ xʲ e^{−x} dx` through the Lipschitz tail FTC (`Analysis/TailFTCLip`). |
 | `QBS.Analysis.RationalLemmas` | 224 |  | Ordered-field facts about the unnormalised rationals in the form used for lower cuts: plain statements without instance arguments, plus the Archimedean property. |
+| `QBS.Analysis.RationalSigned` | 273 | lem | The rationals as an ordered ring inside the signed values `Sg` over the extended non-negative reals (plan 08, item 78). |
 | `QBS.Analysis.Regular` | 312 | lem | Regular sets and the σ-additive extension of the fair-coin premeasure to all Borel sets. |
 | `QBS.Analysis.Restrict` | 114 | lem | Hard rejection in the continuous model: restricting a measure to a Borel set U, `I (restrictM U m) h f = I m (χ U · h)`. |
 | `QBS.Analysis.Riesz` | 62 | lem | The Riesz–Daniell correspondence between probability measures as Daniell functionals (`Measure` with `IsProb`) and Borel probability measures as σ-additive set functions (`BorelMeasure`): * `setFun m` restricts a func... |
@@ -217,6 +219,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Analysis.Signed` | 244 |  | Signed values: the ring of differences of "finite" elements of a commutative semiring. |
 | `QBS.Analysis.SignedIntegral` | 181 | lem | The integral of signed functions against a measure, with values in the signed ring of `Analysis/Signed`. |
 | `QBS.Analysis.SignedOmega` | 48 |  | Signed values over an `OmegaSemiring` (for the extended non-negative reals): the "finite" elements are those bounded by a natural number, and `Analysis/Signed` gives the ring of their differences. |
+| `QBS.Analysis.SignedOrder` | 76 |  | The order on the signed values `Sg` of `SignedOmega.Bounded` over any ω-semiring (plan 08, item 78): * `x ≤S y`, the cross-added inequality pos x + neg y + k ≤ pos y + neg x + k with a finite witness k (as `SignedInf.... |
 | `QBS.Analysis.TailFTC` | 195 |  | A derivative-free fundamental theorem of calculus in tail form (part 1: the algebra). |
 | `QBS.Analysis.TailFTCLip` | 116 |  | A tail-form fundamental theorem of calculus with Lipschitz errors (part 1: the algebra). |
 | `QBS.Analysis.Tensor` | 120 | lem | The product of two measures, integrated in either order, and Fubini's theorem: the two iterated integrals agree. |
@@ -300,6 +303,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.Intervals` | 184 | lem | Interval tests on `WQ = [0,∞]` (used by the half-line uniqueness theorem). |
 | `QBS.Continuous.JoinKernel` | 57 | lem | Shared kernel construction for the join of the probability and s-finite monads: given a witness that a random family of measures on X has outer kernel `g` and, at each merged parameter, inner kernel `G`, the join is r... |
 | `QBS.Continuous.KLDiv` | 124 | lem | Kullback–Leibler divergence (Gibbs' inequality is `KL-nonneg`). |
+| `QBS.Continuous.KernelScale` | 118 | lem | Kernels into s-finite measures scaled by weights that depend on the parameter (plan 08, items 70 and 71): * `scaleK w K : Θ ⇒ T X`, θ ↦ w(θ) · K θ, with its integrals `∫ᴹ-scaleK`; * the kernel with a density `g ⊙ ρ : ... |
 | `QBS.Continuous.LebPlane` | 104 | lem | Lebesgue measure on the plane ℝ × ℝ (the product Lebesgue measure). |
 | `QBS.Continuous.LebesgueDyadic` | 218 | lem | Lebesgue measure of the dyadic intervals (step towards `LebesgueInterval`). |
 | `QBS.Continuous.LebesgueDyadicAlg` | 297 | lem | Algebra of the shifted binary expansion `natE j + expansion r` against dyadic intervals (for `LebesgueDyadic`). |
@@ -322,6 +326,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.Monus` | 121 | lem | Truncated subtraction of cuts, x ∸ t, and the tests x ↦ x ∸ t and x ↦ t ∸ x. |
 | `QBS.Continuous.MonusAlg` | 106 | lem | Algebra of rationally bounded lower reals and truncated subtraction. |
 | `QBS.Continuous.NatCancel` | 35 | lem | Cancelling a positive natural factor in the order of the lower reals (lower-real arithmetic, misfiled here; helper for `Inference/WeakLaw`). |
+| `QBS.Continuous.PoissonKernel` | 106 | lem | The exponential measure and the Poisson process as kernels in a parameter (plan 08, item 70). |
 | `QBS.Continuous.PoissonProcess` | 149 | lem | The Poisson process with intensity μ, an s-finite measure on X, as a measure on the finite sequences `ListQ X`, and its likelihood (plan 08, item 69): * `PPP μ = e^{−μ(X)} · ExpM μ`, with its integrals `PPP-∫`; * `PPP... |
 | `QBS.Continuous.ProbInstance` | 131 | lem | The continuous probability monad over Cantor space is a model of `ProbabilityInterface`. |
 | `QBS.Continuous.ProdBridge` | 60 | lem | The probability monad's product and push-forward inside the s-finite measures (so that iid, independence and exchangeability can be stated on the s-finite side only). |

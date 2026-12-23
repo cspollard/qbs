@@ -54,7 +54,7 @@ Files live under `src/QBS/`. Roughly, each area builds on those above it in this
 | Information | `Continuous/Entropy`, `KLDiv`, `InfoProduct`, `SignedVar` | Variance, entropy and KL divergence. |
 | Examples | `Example/` | Programs in `do`-notation, conditioning, Bayes' rule, copy-and-paste set-ups (`Recipes`). |
 
-[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 374 modules; the
+[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 379 modules; the
 one-line index is [docs/Modules.md](docs/Modules.md).
 
 ## Headline results
