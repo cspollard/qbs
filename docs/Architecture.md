@@ -42,6 +42,11 @@ One line per module: [Modules.md](Modules.md) (generated). The public names: [In
 - **Inference.** `Inference/` holds generic statements (`Frequentist`, `Bayesian`), the bridge from samplers to the
   continuous model (`Sampler`, `ExpectationResp`), distributions with their moments (`Gauss*`, `Exp*`, `HalfNormal`),
   and worked examples (`CoinBias`, `CoinPosterior`, `BernoulliCompare`, `CoinBayesRisk`).
+- **Poisson processes.** `Continuous/ListQ` (finite sequences) and `ExpMeasure` (`ExpM μ = Σₙ μⁿ/n!`) carry
+  `PoissonProcess`. Three branches build on it: kernels and the likelihood in a parameter (`PoissonKernel`,
+  `Inference/PoissonLikelihood`), Campbell's formulas (`PoissonSum`, `Campbell`), and splitting (`PoissonSplit`,
+  `PoissonRestrict`, `PoissonPartition`, `PoissonSuper`, `Inference/PoissonDist`). Their recurrences are solved over an
+  abstract ω-semiring in `Analysis/ExpMoments` and `ExpSplit`.
 - **Examples.** `Example/*` use the discrete model plus the generic `Bayes`; `Example.Recipes` also has the continuous
   set-up (`UniformSetup`).
 
@@ -63,6 +68,9 @@ One line per module: [Modules.md](Modules.md) (generated). The public names: [In
 | unbiased sample mean and variance | `Inference.Frequentist`, `Sampler`, `UniformExperiment` | `Analysis.Estimator`, `BoundedRing`, `Continuous.CoinCoords` |
 | variance, entropy, KL, Gibbs' inequality | `Continuous.SignedVar`, `Entropy`, `KLDiv` | `SignedExpect`, `SignedLog`, `XLog` |
 | additivity of KL and entropy over products | `Continuous.InfoProduct` | `KLDiv`, `Product`, `InfoProductAux` |
+| Poisson process and its likelihood | `Continuous.PoissonProcess`, `Inference.PoissonLikelihood` | `ListQ`, `ExpMeasure`, `SFiniteReweight`, `Analysis.NegExp`, `Inference.CondIID` |
+| Campbell's formulas | `Continuous.PoissonSum`, `Campbell` | `ExpFirst`, `Analysis.ExpMoments`, `SignedCov` |
+| independent regions, Poisson counts | `Continuous.PoissonSplit`, `PoissonPartition`, `Inference.PoissonDist` | `Analysis.ExpSplit`, `NegExpAdd`, `ExpFirstProd`, `SumMeasure`, `Independence` |
 
 ## Hypotheses
 
@@ -82,7 +90,7 @@ continuous stack) > `Continuous.SFinite` (s-finite files) > leaf `Example/*`, `C
 
 What is on record:
 
-- A cold `make check` on 2026-11-05 took 29 minutes (322 modules, 1.9 GB peak). The library now has 385 modules.
+- A cold `make check` on 2026-11-05 took 29 minutes (322 modules, 1.9 GB peak). The library now has 396 modules.
   `make -j N` helps, and warm rebuilds only recheck what changed.
 - The last per-module baseline is from 2026-10-25 (`make profile-tree`, see `TODO.md`, "Compile time"): 117 modules,
   about 17 minutes of summed cold time.

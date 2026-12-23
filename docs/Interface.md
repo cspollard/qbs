@@ -264,6 +264,39 @@ Kernels in a parameter `θ : Θ` (module parameter `lem₁ : LEM₁`; `K : Θ �
 - `PPP-likelihoodK`, `PPPK-likelihood`, `PPP-joint` (`PoissonLikelihood`) — `PPP (g θ · ρ) ≈ᴹ LK θ · ExpM ρ`, and the joint law `π ⋉ PPPK (g ⊙ ρ) ≈ᴹ LK · (π ⊗ ExpM ρ)`.
 - `likAt`, `likAt-at`, `posteriorPPP`, `bayesPPP` (`PoissonLikelihood`) — the likelihood of fixed data as a function of `θ`, and Bayes' rule for a probability prior.
 
+### `QBS.Analysis.ExpSplit`
+The recurrence behind splitting the exponential measure, over any ω-semiring with reciprocals.
+- `∑-diag`, `diag-weighted` (`ExpSplit`) — `∑ₙ ∑_{i+j=n} a i j ≈ ∑ᵢ ∑ⱼ a i j`, and `(n+1) · ∑_{i+j=n+1} a i j` split into the two shifted antidiagonals.
+- `split`, `split-sum` (`ExpSplit`) — the first-point recurrence, assumed for all tests, gives `S F n ≈ ∑_{i+j=n} a F i j` and `∑ₙ S F n ≈ ∑ᵢ ∑ⱼ a F i j`.
+
+### `QBS.Continuous.PoissonSplit`, `QBS.Continuous.ListSplit`, `QBS.Continuous.SumMeasure`, `QBS.Continuous.ExpFirstProd`, `QBS.CoproductParamBin`, `QBS.Analysis.NegExpAdd`
+Splitting (module parameter `lem₁ : LEM₁`; `μ`, `ν` s-finite on `X`, `Y`).
+- `ExpM-split`, `PPP-split` (`PoissonSplit`) — `part₊ (ExpM (μ ⊕ ν)) ≈ᴹ ExpM μ ⊗ ExpM ν` and the same for `PPP`, for every test.
+- `LL`, `nilLL`, `consX`, `consY`, `consS`, `partⁿ`, `part`, `part-nil`, `part-cons`, `part-consˡ`, `part-consʳ` (`ListSplit`) — separating a sequence on `X + Y` by side, `part : ListQ (X + Y) ⇒ ListQ X × ListQ Y`.
+- `_⊕ᴹ_`, `inlQ`, `inrQ`, `∫-⊕`, `massP-⊕`, `⊕-cong` (`SumMeasure`) — the coproduct of two measures and its integrals.
+- `∫-prod-sum`, `assocQ`, `∫-prod-assoc` (`SumMeasure`) — products of countable sums, and associativity of `⊗`.
+- `∫-layer-zero-pt`, `∫-swap`, `consˡ`, `layer-cons-⊗`, `diagT`, `diagT-at`, `∫-diagT` (`ExpFirstProd`) — taking off the first point under a product; antidiagonal sums of tests.
+- `casesP`, `casesP-inl`, `casesP-inr` (`CoproductParamBin`) — a map out of `(X + Y) × C` by cases.
+- `negExp-⊕`, `negExp-zero-or-bounded`, `Small` (`NegExpAdd`) — `e^{−(x+y)} ≈ e^{−x} e^{−y}` for all `x`, `y` in `[0, ∞]`.
+
+### `QBS.Continuous.PoissonRestrict`, `QBS.Continuous.PoissonPartition`, `QBS.Continuous.PoissonSuper`
+Restriction and superposition (module parameter `lem₁ : LEM₁`; s-finite intensities).
+- `notH`, `ind`, `restrict`, `tag`, `filterL`, `both`, `filterL-nil`, `filterL-in`, `filterL-out`, `filterL-not`, `tag-split`, `massP-restrict`, `restrict-bd`, `restrictᶜ-bd` (`PoissonRestrict`) — the restriction `1_A · μ` and the subsequence of the points in `A`.
+- `PPP-restrict`, `PPP-filter`, `law-PPPᵖ`, `law-filter`, `law-filterᶜ`, `restrict-Indep₂` (`PoissonRestrict`) — the points in `A` and outside `A` are independent Poisson processes (the product law at any mass; the one-sided law needs the other side of bounded mass).
+- `Disjoint`, `sumInd`, `Covers`, `cells`, `cells-sub`, `first-false`, `other` (`PoissonPartition`) — a disjoint family of decidable sets that covers `μ`.
+- `PPP-cells`, `cells-Indep` (`PoissonPartition`) — the subsequences in the cells are independent Poisson processes with the restricted intensities.
+- `FinQ`, `finQ`, `isQ`, `cell`, `cell-disjoint`, `cell-true`, `cell-covers` (`PoissonPartition`) — a partition given by a map to the finite discrete space.
+- `SymT`, `sumL-sym`, `prodL-sym`, `move` (`PoissonSuper`) — tests invariant under swapping adjacent entries.
+- `_+ᴹ_`, `∫-+ᴹ`, `massP-+`, `ExpM-super`, `PPP-super` (`PoissonSuper`) — `∫ F d(PPP (μ + ν)) ≈ ∫ F(xs ++ ys) d(PPP μ ⊗ PPP ν)` for symmetric `F` (false for general `F`).
+
+### `QBS.Inference.PoissonDist`
+The number of points and the binned likelihood (module parameter `lem₁ : LEM₁`).
+- `ℕQ`, `numQ`, `count`, `atQ`, `poissonW`, `valQ`, `countS`, `massS` — the number of points and `e^{−l} lⁿ/n!`.
+- `PoissonM`, `∫-PoissonM`, `PoissonM-at`, `Poisson`, `∫-Poisson` — the Poisson distribution on `ℕQ`.
+- `count-law`, `count-prob`, `law-count` — the count of `PPP μ` is Poisson with mean `μ(X)`.
+- `counts`, `cellMass`, `counts-law`, `counts-joint`, `counts-Indep` — the counts in the cells are independent Poisson, `P(n₁ … n_k) = ∏ᵢ e^{−lᵢ} lᵢ^{nᵢ}/nᵢ!`.
+- `count-mean`, `count-var`, `countInt₂` — mean and variance of the count are both `μ(X)`.
+
 ### `QBS.Continuous.SFinite`, `QBS.Continuous.SFiniteStat`
 - `∫ᴹ`, `_≈ᴹ_` (`SFinite`) — weighted integral and equality of s-finite measures.
 - `continuousStat` (`SFiniteStat`, `module SFiniteStat lem`) — the complete `StatisticalInterface` for the continuous model.

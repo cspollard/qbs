@@ -54,7 +54,7 @@ Files live under `src/QBS/`. Roughly, each area builds on those above it in this
 | Information | `Continuous/Entropy`, `KLDiv`, `InfoProduct`, `SignedVar` | Variance, entropy and KL divergence. |
 | Examples | `Example/` | Programs in `do`-notation, conditioning, Bayes' rule, copy-and-paste set-ups (`Recipes`). |
 
-[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 385 modules; the
+[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 396 modules; the
 one-line index is [docs/Modules.md](docs/Modules.md).
 
 ## Headline results
@@ -100,6 +100,18 @@ Distributions and inference:
   (`Inference.CoinUniformPrior`, `CoinPosterior`, `Continuous.BetaIntegral`).
 - Bayesian and frequentist views on one model, and the Bayes risk of two estimators
   (`Inference.BernoulliCompare`, `CoinBayesRisk`).
+
+Poisson processes:
+
+- The Poisson process of an s-finite intensity μ, on finite sequences of points, and its likelihood: a density
+  between two processes (`Continuous.PoissonProcess.PPP-likelihood`), jointly in a parameter and the data, with
+  Bayes' rule (`Inference.PoissonLikelihood`).
+- Points in disjoint regions are independent Poisson processes (`Continuous.PoissonSplit`, `PoissonRestrict`,
+  `PoissonPartition`); superposition, for tests that ignore the order of the points (`PoissonSuper`).
+- The number of points is Poisson, and counts in bins are independent: the binned likelihood
+  (`Inference.PoissonDist.counts-joint`).
+- Campbell's formulas for the mean and covariance of `Σᵢ f(xᵢ)`, and the case of signed weights
+  (`Continuous.Campbell`).
 
 Information quantities:
 
