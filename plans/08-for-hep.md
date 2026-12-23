@@ -4,8 +4,8 @@ Goal: fill the requests that [`agda-hep`](https://github.com/cspollard/agda-hep)
 (2026-12-23).  They want the likelihood of a parameter θ as a density between two Poisson processes, and proofs of
 what weighted simulated samples estimate.  Item numbers continue plan 07 (last: 66).  Branch: `dev/for-hep`.
 
-**Status:** planned 2026-12-23; all of rounds 1–3 (items 67–78: requests 1–5) done 2026-12-23; the close (order of
-work, step 4) is open.  The prototype has been rechecked (see "What exists").
+**Status:** done 2026-12-23: items 67–78 (requests 1–5) and the close (order of work, step 4).  The reply to `agda-hep`
+is drafted in [08-reply.md](08-reply.md) and not sent.  Request 6 stays deferred (below).
 
 ## Tracker
 
@@ -120,8 +120,8 @@ Each round is skeletons, a check that the statements are true and general, then 
 2. **Items 70–71 and 78.**  Independent, so they can go in parallel.  After this the likelihood is a function of θ.
 3. **Items 76–77**, then **72–74**, then **75** (needs both).  Campbell comes before splitting although it is request 4:
    it is the simpler use of the first-point induction, so it settles the pattern.
-4. **Close.**  A worked example in `Example/` (binned and unbinned likelihood of one model), a `Guide.md` entry, README
-   headline, and a reply to `agda-hep` listing the names that differ from what they asked.
+4. **Close** [done].  A worked example in `Example/` (binned and unbinned likelihood of one model), a `Guide.md` entry,
+   README headline, and a reply to `agda-hep` listing the names that differ from what they asked.
 
 ## Checked before planning
 
@@ -145,6 +145,9 @@ is additive and multiplicative in the cross-added form.  This tests finite value
   range over arbitrary index sets.  It would let `agda-hep` drop classical logic in the finite case; plan separately.
 
 ## Questions for `agda-hep`
+
+Answered in their `docs/qbs-requests.md` (seen 2026-12-23): stdlib `ℚ`; a map to a finite set is convenient
+(`X → Maybe (Fin n)`, the case `k = n + 1`); both of 3 and 4 are done.  The new questions are in the draft reply.
 
 1. Is stdlib `ℚ` the right source for item 78, or do they want `ℚᵘ`?
 2. Is a partition given as `X ⇒ Fin k` convenient for their binnings, or do they have a list of decidable parts?
@@ -221,3 +224,28 @@ is additive and multiplicative in the cross-added form.  This tests finite value
     `SumMeasure` 6.0 s / 0.79 GB; `ExpFirstProd` 12.9 s / 1.64 GB; `PoissonSplit` 15.0 s / 1.48 GB; `PoissonRestrict`
     10.3 s / 1.29 GB; `PoissonPartition` 12.1 s / 1.45 GB; `PoissonSuper` 10.6 s / 1.23 GB; `PoissonDist`
     12.3 s / 1.31 GB.
+- 2026-12-23: **Outcome, close.**
+  - `Example/PoissonModel`: intensity m(θ) s(x) + b(x); the unbinned likelihood written out, as a density, and in
+    Bayes' rule; the binned one; and `binned-unbinned`: for an intensity constant on each bin, the probability of the
+    counts of the data is the unbinned likelihood times ∏ᵢ ρ(bin i)^nᵢ / nᵢ!.  It needs no further hypothesis: it
+    holds at 0 and ∞ (checked numerically over {0, ½, 1, 2, ∞}, up to three bins and counts up to 2, before proving).
+  - Helpers, new: `Continuous/PoissonBins` and `Analysis/FinProducts`.  No existing statement changed.
+  - Port check (a scratch module, not committed): every public name of the prototype, at its own type, follows from
+    the library.  The differences are the table in [08-reply.md](08-reply.md).
+  - Checked alone, dependencies built (`GHCRTS=-M4G`, time / peak memory footprint): `FinProducts` 2.8 s / 0.41 GB;
+    `PoissonBins` 8.8 s / 1.28 GB; `PoissonModel` 12.0 s / 1.70 GB.
+  - Follow-ups, the awkward spots of this first use from outside:
+    1. A user of `PoissonLikelihood` must import internal modules to write its types (`SFiniteStrong.fixH` for
+       g(θ , ·), `SFiniteReweight.{reweightPre, mulH}`, `SFiniteIncl.ιPre`, `SFiniteNorm.massP`); the example has some
+       thirty import lines.  A module that re-exports the user-facing names would help.
+    2. `LK` is abstract, and its only value lemma goes through `L` and `fixH`.  There is no public
+       `massP (reweightPre g ρ) ≈ ∫ g dρ` (`ν-mass` is private there).
+    3. No way to make a sequence from its entries, or to take its length (`ListQ`); `PoissonBins` has `tupleL`, and the
+       counts are read off as `lower (proj₁ …)`.
+    4. `PoissonDist.cellMass` takes the whole partition and its two proofs, and `counts-joint` has no form for a map
+       `c : X ⇒ FinQ k`: `cell-disjoint c` and `cell-covers c μ` are passed by hand.
+    5. The case split on a point of `BoolQ` is private in `PoissonPartition`, and the values of `PoissonDist.atQ` are
+       not public (so the example does not state that the data lie in the event of their own counts).
+    6. `∏ⁿ` has no public lemmas (they are now in `FinProducts`, with a bridge).
+    7. Nothing relates `ListQ` of a discrete space to the discrete space on lists, which `agda-hep` would need.
+    8. Implicit `{X}`, `{Θ}` have to be passed almost everywhere.
