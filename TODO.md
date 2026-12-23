@@ -9,11 +9,6 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 
 ## Open
 
-- [~] CI for `qbs`: `.github/workflows/qbs.yml` runs `make doccheck` then `make check` (Agda 2.7.0.1, stdlib v2.3, agda-categories v0.3.0; fails on output, postulates, holes) on push, pull_request and manual dispatch. The strict check had been failing on `main` since 2026-11-08 (`UselessPrivate` warnings in `CoinIntegral` and `CutSum`, and the old agda-categories pin, which lacks `monoidal-Op`). Both are fixed locally; still to be confirmed by the next CI run.
-- [ ] Landing page for the GitHub Pages site.  Today `make html` copies `html/Everything.html` to `index.html`, a bare list of imports.
-  - Write a literate `src/QBS/Index.lagda.md`, nicely formatted prose for new users.  It should cover what the library is (quasi-Borel spaces, lower reals, the probability interfaces), how to read it, the headline results with links to their modules, and where to start (`docs/Guide.md`, `docs/Interface.md`).  Its code blocks import the key modules, so the links are checked by Agda.
-  - Build it as part of the HTML docs.  Run `agda --html --html-highlight=code` on it, which emits Markdown with highlighted Agda code.  Pass that through `pandoc` (with a small stylesheet, linking to Agda's `Agda.css`) to produce `html/index.html`, in place of the current copy of `Everything.html`.  Keep `Everything.html` linked from the page.
-  - Add the step to `make html` and install `pandoc` in `.github/workflows/pages.yml`.  Make sure `make check` and `doccheck` handle `.lagda.md` (the `MODULES` list and `scripts/*.py` glob `*.agda`).
 - [ ] Small gaps noted in earlier items: `restrictM` (`Analysis/Restrict`) as a morphism of the continuous monad, like `scoreH`; Riesz for sub-probability measures (needs `μ-⊤ ≤ 1` in `BorelMeasure` and `mass` in place of `μ-⊤ ≈ 1` in `Daniell.Simple.∫-sconst`, `Ind`, `L-one`); disintegration along a continuous observation.
 - [ ] Exponential families and PAIRS (plan 07, `plans/ExpFam.md`): phase A (items 56–60) is done; items 61–66 (information geometry, Cauchy's functional equation, the PAIRS theorem, polynomial families) are not started. Left over from phase A, see "Out of reach" there: the Gaussian family at η ≠ 0, Exp(λ) for an arbitrary real rate, the N-draw results without finite statistics, the link from item 60 to `CondIID`.
 - [ ] Future directions (`plans/06-future-directions.md`, possibilities, not commitments): bias–variance decomposition and consistency; a higher-order showcase; a computable fragment; correctness of inference algorithms.
@@ -31,7 +26,7 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 - [ ] Move `lemOf` (4 lines, in `Analysis/CoinIntegral`) to `QBS.Classical`: 151 modules import `CoinIntegral` only for it.
 - [ ] A small shared prelude for the import/open preamble repeated in `Inference/` and `Continuous/` (time its effect on check cost first).
 - [ ] Share `hp≤1`: near-identical copies in `Analysis/{GeometricNorm, TailFTC, Unbounded}` and `Continuous/{LebesgueInterval, UniformMomentN}`.
-- [ ] Importable entry points: `src/QBS.agda` exports nothing (qualified imports only) and reaches 143 of the 369 modules.
+- [ ] Importable entry points: `src/QBS.agda` exports nothing (qualified imports only) and reaches 143 of the 370 modules.
 
 ## The `simple` branch (future work, not the current focus)
 
@@ -42,6 +37,11 @@ Before merging: fill or drop the hole, port the discrete model, then the s-finit
 ## Finished
 
 Newest first within each group.
+
+### Documentation site (2026-12-23)
+
+- [x] CI for `qbs`: DONE 2026-12-23. `.github/workflows/qbs.yml` runs `make doccheck` then the strict `make check`, green at `83e0a02` (369 files, 0 holes, 0 failures); the Pages build and deploy succeeded too.
+- [x] Landing page for the GitHub Pages site: DONE (`src/QBS/Index.lagda.md`, rendered by `make html` with pandoc and `scripts/index.css` to `html/index.html`; its code blocks make Agda check the imports). Agda runs with `--html-highlight=auto`, since `code` would strip the page wrapper from ordinary modules.
 
 ### Independence, iid families and multidimensional probability (plan 05, 2026-11-05)
 
@@ -77,7 +77,7 @@ Newest first within each group.
 
 ## Compile time
 
-The pathologies that once made single modules take 10 to 70 minutes are fixed, and the lessons are the durable part of this section. The numbers are from 2026-10-25 to 2026-10-30 (117 modules); the library now has 369.
+The pathologies that once made single modules take 10 to 70 minutes are fixed, and the lessons are the durable part of this section. The numbers are from 2026-10-25 to 2026-10-30 (117 modules); the library now has 370.
 
 **Library-wide flag.** `qbs.agda-lib` has `flags: --lossy-unification` (sound; unification of `f a₁…aₙ =?= f b₁…bₙ` tries the arguments first). It took `SFiniteStrong` from 193 s to 5 s, `JSum` 140 s → 4 s, and made `SFiniteStat` check. One fallout: `SFiniteStrong.strength-assoc` needed an explicit implicit argument.  The library now depends on it:
 on 2026-11-06, a cold check without the flag stopped at the third module, `QBS.Limits`, with unsolved constraints

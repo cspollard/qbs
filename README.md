@@ -33,7 +33,7 @@ The library file is `qbs.agda-lib` (sources in `src/`, modules named `QBS.*`).
 | `make doccheck` | Check the docs against the code: header comments, the module index, code excerpts, listed names. Needs no Agda. |
 | `make longcheck` | Flag declarations that are too long (over 18 lines, 1000 characters or 130 columns). Needs no Agda. |
 | `make progress` | Like `check`, but unsolved holes are allowed. For work in progress. |
-| `make html` | Build the Agda HTML documentation in `html/`, with `html/index.html` listing every module. |
+| `make html` | Build the Agda HTML documentation in `html/`: `index.html` is the landing page ([src/QBS/Index.lagda.md](src/QBS/Index.lagda.md), needs pandoc), `Everything.html` lists every module. |
 | `make htmlserve` | `make html`, then serve `html/` on port 8081 (`PORT=...` to change). |
 | `make profile`, `make profile-MODULE` | Per-module timings; see the header of the [Makefile](Makefile). |
 
@@ -54,7 +54,7 @@ Files live under `src/QBS/`. Roughly, each area builds on those above it in this
 | Information | `Continuous/Entropy`, `KLDiv`, `InfoProduct`, `SignedVar` | Variance, entropy and KL divergence. |
 | Examples | `Example/` | Programs in `do`-notation, conditioning, Bayes' rule, copy-and-paste set-ups (`Recipes`). |
 
-[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 369 modules; the
+[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 370 modules; the
 one-line index is [docs/Modules.md](docs/Modules.md).
 
 ## Headline results

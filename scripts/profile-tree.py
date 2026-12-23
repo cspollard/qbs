@@ -14,6 +14,8 @@ import argparse, os, re, signal, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import threading
 
+import literate
+
 ap = argparse.ArgumentParser()
 ap.add_argument('--limit', type=int, default=120)
 ap.add_argument('--agda', default='agda')
@@ -26,13 +28,13 @@ os.chdir(root)
 mods = {}
 for d, _, fs in os.walk('src'):
     for f in fs:
-        if f.endswith('.agda'):
+        if literate.is_source(f):
             p = os.path.join(d, f)
-            mods[os.path.relpath(p, 'src')[:-5].replace('/', '.')] = p
+            mods[literate.stem(os.path.relpath(p, 'src')).replace('/', '.')] = p
 imp = re.compile(r'^\s*(?:open\s+)?import\s+([A-Za-z0-9_.\'-]+)', re.M)
 deps = {}
 for m, p in mods.items():
-    txt = re.sub(r'--.*', '', open(p, encoding='utf-8').read())
+    txt = re.sub(r'--.*', '', literate.read(p))
     deps[m] = {x for x in imp.findall(txt) if x in mods}
 depth = {}
 def dp(m):

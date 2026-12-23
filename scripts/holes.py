@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Count the interaction holes (`?` and `{! ... !}`) in Agda files, ignoring comments and string literals.
+"""Count the interaction holes (`?` and `{! ... !}`) in Agda files, ignoring comments, string literals and
+the prose of literate files.
 
 Used by `make progress`: with --allow-unsolved-metas Agda prints nothing about holes, so they are
 counted from the source instead.  Usage: holes.py FILE...  (prints `FILE COUNT` for files with holes)."""
 import re
 import sys
+
+import literate
 
 # a hole is a standalone `?` token (not part of an operator such as `_<?_` or `_≟?_`)
 HOLE = re.compile(r"(?<![^\s(){};,\[\]])\?(?![^\s(){};,\[\]])")
@@ -59,7 +62,6 @@ def strip(src):
 
 
 for path in sys.argv[1:]:
-    with open(path, encoding="utf-8") as f:
-        n = len(HOLE.findall(strip(f.read())))
+    n = len(HOLE.findall(strip(literate.read(path))))
     if n:
         print(path, n)

@@ -16,21 +16,22 @@ import re
 import subprocess
 import sys
 
+import literate
+
 src, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 if out == src or out.startswith(src + os.sep) or src.startswith(out + os.sep):
     sys.exit("OUT must be a directory separate from SRC (and not contain or lie inside it)")
 outsrc = os.path.join(out, "src")
 here = os.path.dirname(os.path.abspath(__file__))
 
-files = sorted(os.path.join(d, f) for d, _, fs in os.walk(src) for f in fs if f.endswith(".agda"))
-mod = lambda p: os.path.relpath(p, src)[: -len(".agda")].replace(os.sep, ".")
+files = sorted(os.path.join(d, f) for d, _, fs in os.walk(src) for f in fs if literate.is_source(f))
+mod = lambda p: literate.stem(os.path.relpath(p, src)).replace(os.sep, ".")
 by_mod = {mod(p): p for p in files}
 
 imports = {}
 IMPORT = re.compile(r"^\s*(?:open\s+)?import\s+([\w.]+)", re.M)
 for p in files:
-    with open(p, encoding="utf-8") as f:
-        imports[p] = [by_mod[m] for m in IMPORT.findall(f.read()) if m in by_mod]
+    imports[p] = [by_mod[m] for m in IMPORT.findall(literate.read(p)) if m in by_mod]
 
 holey = set()
 res = subprocess.run([sys.executable, os.path.join(here, "holes.py")] + files, capture_output=True, text=True, check=True)
@@ -74,7 +75,7 @@ for p in files:
 
 for d, _, fs in os.walk(outsrc):
     for f in fs:
-        if f.endswith(".agda") and os.path.abspath(os.path.join(d, f)) not in keep:
+        if literate.is_source(f) and os.path.abspath(os.path.join(d, f)) not in keep:
             os.remove(os.path.join(d, f))
 
 with open(os.path.join(os.path.dirname(src), "qbs.agda-lib"), encoding="utf-8") as f:

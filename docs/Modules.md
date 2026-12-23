@@ -10,6 +10,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | module | lines | hyp | purpose |
 |---|---|---|---|
 | `QBS` | 148 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS.Index` | 141 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
 

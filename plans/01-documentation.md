@@ -1,6 +1,6 @@
 # Plan 1: documentation for navigating the high-level interface
 
-**Status:** finished (`docs/Guide.md`, `docs/Interface.md`, `docs/Modules.md`, `src/QBS.agda`, `make doccheck`).  The text below is the plan as written; counts in it are of that time.
+**Status:** finished (`docs/Guide.md`, `docs/Interface.md`, `docs/Modules.md`, `src/QBS.agda`, `make doccheck`).  A landing page for the HTML docs was added on 2026-12-23 (`src/QBS/Index.lagda.md`).  The text below is the plan as written; counts in it are of that time.
 
 ## Goal
 A reader (human or model) should be able to state and prove a new statistical result, e.g. "the sample mean of

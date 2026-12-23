@@ -9,9 +9,11 @@
 #                      error or a postulate still fails; files with holes are listed with their counts
 #                      (scripts/holes.py counts the `?` and `{! !}` holes, since Agda prints nothing for them).
 #   make html          generate build/Everything.agda (imports every module) and the Agda HTML documentation in
-#                      html/ (from the progress overlay, so skeleton modules with holes are included); html/index.html
-#                      is a copy of Everything.html, listing every module.  Does not serve.  Used by the Pages
-#                      workflow (.github/workflows/pages.yml), which publishes html/.
+#                      html/ (from the progress overlay, so skeleton modules with holes are included).  The literate
+#                      module src/QBS/Index.lagda.md, the landing page, is rendered with pandoc (required; PANDOC=...)
+#                      and scripts/index.css to html/index.html (also html/QBS.Index.html, the target of the Agda
+#                      links); html/Everything.html lists every module.  Does not serve.  Used by the Pages workflow
+#                      (.github/workflows/pages.yml), which publishes html/.
 #   make htmlserve     `make html`, then serve html/ with python's http.server on 0.0.0.0:$(PORT) (default 8081).
 #   make serve         only serve the existing html/ (no build).
 #   make longcheck     flag unwieldy declarations (scripts/longdecls.py: > 18 lines, 1000 characters or 130 columns);
@@ -39,9 +41,13 @@ PROGDIR := _build/progress
 SRC     := src
 LOGDIR  := _build/logs
 PROFDIR := profile
-FILES   := $(sort $(shell find $(SRC) -name '*.agda'))
-MODULES := $(FILES:$(SRC)/%.agda=%)
-LOGS    := $(FILES:$(SRC)/%.agda=$(LOGDIR)/%.log)
+FILES   := $(sort $(shell find $(SRC) -name '*.agda' -o -name '*.lagda.md'))
+MODULES := $(patsubst $(SRC)/%.lagda.md,%,$(FILES:$(SRC)/%.agda=%))
+LOGS    := $(MODULES:%=$(LOGDIR)/%.log)
+# the landing page of the HTML docs: a literate module, rendered by pandoc to html/index.html
+INDEX   := QBS.Index
+PANDOC  ?= pandoc
+LITERATE = $(dir $(HOLES))literate.py
 
 .PHONY: longcheck doccheck import-check check progress html htmlserve serve report clean all-interfaces profile profile-tree
 .DELETE_ON_ERROR:
@@ -63,13 +69,18 @@ progress:
 
 PORT ?= 8081
 html:
+	@command -v $(PANDOC) >/dev/null || { echo "make html: pandoc not found (it renders $(INDEX) to html/index.html); install it or set PANDOC=..." >&2; exit 1; }
 	@python3 scripts/progress-overlay.py $(SRC) $(PROGDIR)
 	@mkdir -p build $(PROGDIR)/build html
 	@{ echo '{-# OPTIONS --without-K #-}'; echo 'module Everything where'; \
 	   for m in $(MODULES); do echo "import $$(echo $$m | tr / .)"; done; } > build/Everything.agda
 	@cp build/Everything.agda $(PROGDIR)/build/Everything.agda
-	@cd $(PROGDIR) && $(AGDA) -i build --html --html-dir=$(CURDIR)/html build/Everything.agda
-	@cp html/Everything.html html/index.html
+	@cd $(PROGDIR) && $(AGDA) -i build --html --html-highlight=auto --html-dir=$(CURDIR)/html build/Everything.agda
+	@mv html/$(INDEX).md build/$(INDEX).md
+	@$(PANDOC) --standalone -f markdown -t html5 --metadata pagetitle="Quasi-Borel spaces in Agda" \
+	  --css Agda.css --css index.css -o html/$(INDEX).html build/$(INDEX).md
+	@cp scripts/index.css html/index.css
+	@cp html/$(INDEX).html html/index.html
 htmlserve: html
 	@$(MAKE) --no-print-directory serve
 serve:
@@ -78,10 +89,17 @@ serve:
 
 # One log per module: the Agda output minus the "Checking" lines.  Any source change re-runs every
 # module (Agda itself reuses unchanged interfaces, so this is cheap).
+define check-module
+@mkdir -p $(dir $@)
+@echo "agda $<"
+@$(AGDA) $< 2>&1 | grep -v Checking > $@ || true
+endef
+
 $(LOGDIR)/%.log: $(SRC)/%.agda $(FILES)
-	@mkdir -p $(dir $@)
-	@echo "agda $<"
-	@$(AGDA) $< 2>&1 | grep -v Checking > $@ || true
+	$(check-module)
+
+$(LOGDIR)/%.log: $(SRC)/%.lagda.md $(FILES)
+	$(check-module)
 
 all-interfaces:
 	@for f in $(FILES); do $(AGDA) $$f >/dev/null 2>&1 || true; done
@@ -90,7 +108,7 @@ all-interfaces:
 report: $(LOGS)
 	@fails=0; holes=0; \
 	for f in $(FILES); do \
-	  log=$(LOGDIR)/$${f#$(SRC)/}; log=$${log%.agda}.log; \
+	  log=$(LOGDIR)/$${f#$(SRC)/}; log=$${log%.agda}; log=$${log%.lagda.md}.log; \
 	  if [ "$(MODE)" = progress ]; then \
 	    n=$$(python3 $(HOLES) $$f | awk '{print $$2}'); \
 	    if [ -n "$$n" ]; then echo "holes: $$f ($$n)"; holes=$$((holes + n)); fi; \
@@ -99,8 +117,12 @@ report: $(LOGS)
 	  echo "== $$f"; head -8 $$log; fails=$$((fails + 1)); \
 	done; \
 	if [ "$(MODE)" = progress ]; then bad='postulate'; else bad='postulate|\{!'; fi; \
-	if grep -rlE "$$bad" $(SRC) --include='*.agda'; then \
-	  echo "postulate or hole found"; fails=$$((fails + 1)); fi; \
+	found=0; \
+	if grep -rlE "$$bad" $(SRC) --include='*.agda'; then found=1; fi; \
+	for f in $(filter %.lagda.md,$(FILES)); do \
+	  if python3 $(LITERATE) $$f | grep -qE "$$bad"; then echo $$f; found=1; fi; \
+	done; \
+	if [ $$found -eq 1 ]; then echo "postulate or hole found"; fails=$$((fails + 1)); fi; \
 	echo "files: $(words $(FILES)), holes: $$holes, failures: $$fails"; \
 	[ $$fails -eq 0 ]
 
@@ -122,7 +144,7 @@ profile-tree:
 profile: clean
 	@mkdir -p $(PROFDIR)
 	@for f in $(FILES); do \
-	  m=$${f#$(SRC)/}; m=$${m%.agda}; mkdir -p $(PROFDIR)/$$(dirname $$m); \
+	  m=$${f#$(SRC)/}; m=$${m%.agda}; m=$${m%.lagda.md}; mkdir -p $(PROFDIR)/$$(dirname $$m); \
 	  echo "profile $$m"; \
 	  /usr/bin/time -p $(AGDA) --profile=modules $$f +RTS -s -RTS \
 	    > $(PROFDIR)/$$m.modules.txt 2>&1 || echo "FAILED: $$m"; \
@@ -131,9 +153,10 @@ profile: clean
 
 profile-%:
 	@p=$$(echo '$*' | tr . /); mkdir -p $(PROFDIR)/$$(dirname $$p); \
+	f=$(SRC)/$$p.agda; [ -f $$f ] || f=$(SRC)/$$p.lagda.md; \
 	for mode in $(PROFMODES); do \
 	  find _build -path "*/$$p.agdai" -delete; \
 	  echo "== $$mode"; \
-	  /usr/bin/time -p $(AGDA) --profile=$$mode $(SRC)/$$p.agda +RTS -s -RTS 2>&1 \
+	  /usr/bin/time -p $(AGDA) --profile=$$mode $$f +RTS -s -RTS 2>&1 \
 	    | tee $(PROFDIR)/$$p.$$mode.txt; \
 	done

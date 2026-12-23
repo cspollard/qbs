@@ -50,7 +50,7 @@ Two points about the form of `lem`:
 
 ## 2. The part with no classical hypotheses
 
-Of 369 modules, about 100 do not mention `lem` at all:
+Of 370 modules, about 100 do not mention `lem` at all:
 
 * the abstract layer: `Core`, `Category`, `Limits`, `Colimits`, `Complete`, `Exponential`, `Probes`,
   `Probability`, `Statistical`, `StatisticalLemmas`, `IsQBSLike`, `IsStatisticalQBSLike`, `Instance`;

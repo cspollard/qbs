@@ -46,7 +46,8 @@ The areas and their dependencies are in the [README](../README.md) and [Architec
 
 ## Header comments
 
-Every module starts with the options line and a header comment, then `module`.  The header says what the module
+Every module starts with the options line and a header comment, then `module` (in the literate landing page
+`src/QBS/Index.lagda.md`, inside its first code block, which is hidden in an HTML comment).  The header says what the module
 provides (names in backticks, as bullets) and ends with a `Route:` paragraph that says how the proofs go, naming the
 lemmas used from other modules.  It mentions the plan item it belongs to.  For example:
 

@@ -10,6 +10,9 @@ This script parses the generated HTML to identify:
      in the body of the module.
   2. (Optionally) Bare imports `open import M` from which no symbol is referenced.
 
+Literate pages (`.lagda.md`, e.g. `QBS.Index`) are deliberately not checked: they import names only so that
+Agda checks the links.
+
 Usage:
   scripts/unused-imports.py [FILES/MODULES...] [--check] [--html-dir DIR]
 """

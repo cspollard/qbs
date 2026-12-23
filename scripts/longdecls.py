@@ -20,6 +20,8 @@ Usage: scripts/longdecls.py [--lines N] [--chars N] [--width N] [--fields N] [--
 """
 import os, re, sys, argparse
 
+import literate
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SRC = os.path.join(ROOT, 'src')
 CONTAINERS = ('abstract', 'private', 'instance', 'module', 'record', 'data', 'open', 'import', 'where', 'field', 'pattern')
@@ -42,7 +44,7 @@ def first_token(s):
     return m.group(1) if m else ''
 
 def decls(path):
-    text = strip_comments(open(path).read())
+    text = strip_comments(literate.read(path))
     cur = None   # [name, indent, start_line, lines, chars, maxwidth, fields]
     out = []
     def flush():
@@ -76,7 +78,7 @@ def records(path):
     the code lines of the header and of the `field` blocks (definitions and lemmas derived from the fields are
     not part of what an instance must supply, so they do not count)."""
     rows = []
-    text = strip_comments(open(path).read()).split('\n')
+    text = strip_comments(literate.read(path)).split('\n')
     i = 0
     while i < len(text):
         m = re.match(r'(\s*)record\s+(\S+)', text[i])
@@ -117,11 +119,11 @@ def main():
     files = []
     for p in a.paths or [os.path.join(SRC, 'QBS')]:
         if os.path.isdir(p):
-            for d, _, fs in os.walk(p): files += [os.path.join(d, f) for f in fs if f.endswith('.agda')]
+            for d, _, fs in os.walk(p): files += [os.path.join(d, f) for f in fs if literate.is_source(f)]
         else: files.append(p)
     rows = []
     for f in sorted(files):
-        mod = os.path.relpath(f, SRC)[:-5].replace(os.sep, '.')
+        mod = literate.stem(os.path.relpath(f, SRC)).replace(os.sep, '.')
         for name, ind, start, lines, chars, width in decls(f):
             if lines > a.lines or chars > a.chars or width > a.width:
                 score = max(lines / a.lines, chars / a.chars, width / a.width)

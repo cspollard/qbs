@@ -6,6 +6,8 @@
  3. scripts/modindex.py --check (every module has a header; docs/Modules.md is current).
 Exit 1 with a list of problems."""
 import os, re, subprocess, sys
+
+import literate
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 norm = lambda t: re.sub(r'\s+', ' ', t).strip()
 bad = []
@@ -59,9 +61,9 @@ if r.returncode: bad.append(r.stdout.strip())
 # 4. no `rewrite` (plans/04-equality.md): use cong, subst, or `with ... in eq`
 for d, _, fs in os.walk(os.path.join(ROOT, 'src')):
     for f in fs:
-        if not f.endswith('.agda'): continue
+        if not literate.is_source(f): continue
         p = os.path.join(d, f)
-        for i, l in enumerate(open(p), 1):
+        for i, l in enumerate(literate.read(p).split('\n'), 1):
             if re.search(r'\brewrite\b', re.sub(r'--.*', '', l)): bad.append(f'{os.path.relpath(p, ROOT)}:{i}: uses `rewrite`')
 
 if bad:

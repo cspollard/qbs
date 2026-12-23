@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Generate docs/Modules.md (module index) from the leading comments of src/QBS.agda and src/QBS/**/*.agda, and lint:
+"""Generate docs/Modules.md (module index) from the leading comments of src/QBS.agda and src/QBS/**/*.{agda,lagda.md}, and lint:
 every module must have a leading comment, and modules using `lem` are flagged.
 Usage: scripts/modindex.py [--check]   (--check: exit 1 if a header is missing or Modules.md is stale)"""
 import os, re, sys
+
+import literate
 
 SRC = os.path.join(os.path.dirname(__file__), '..', 'src')
 OUT = os.path.join(os.path.dirname(__file__), '..', 'docs', 'Modules.md')
@@ -33,11 +35,12 @@ def collect():
     rows = []
     files = [os.path.join(SRC, 'QBS.agda')]
     for d, _, fs in os.walk(os.path.join(SRC, 'QBS')):
-        files += [os.path.join(d, f) for f in fs if f.endswith('.agda')]
+        files += [os.path.join(d, f) for f in fs if literate.is_source(f)]
     for p in files:
-        text = open(p).read(); lines = text.split('\n')
-        mod = os.path.relpath(p, SRC)[:-5].replace(os.sep, '.')
-        h = header(lines)
+        lines = open(p).read().split('\n')
+        text = literate.read(p)
+        mod = literate.stem(os.path.relpath(p, SRC)).replace(os.sep, '.')
+        h = header(text.split('\n'))
         code = re.sub(r'--.*', '', text)
         hyp = [k for k, pat in (('lem', r'\blem[₁]?\b|\blemOf\b'),) if re.search(pat, code)]
         rows.append((mod, len(lines), h, hyp))
@@ -52,7 +55,7 @@ def render(rows):
            'through imports (see `Classical.md`).  The first sentence of the header is shown; read the file for the rest.', '']
     groups = {}
     for r in rows:
-        g = 'Overview' if r[0] == 'QBS' else next((n for pre, n in layers if r[0].startswith(pre + '.')), 'Abstract layer')
+        g = 'Overview' if r[0] in ('QBS', 'QBS.Index') else next((n for pre, n in layers if r[0].startswith(pre + '.')), 'Abstract layer')
         groups.setdefault(g, []).append(r)
     for g in ['Overview', 'Abstract layer'] + [n for _, n in layers]:
         if g not in groups: continue
