@@ -171,6 +171,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Analysis.Exp` | 323 |  | The exponential function on an `OmegaSemiring`: `exp x = ⨆ₙ ∑_{k<n} x^k / k!`, the supremum of the increasing partial sums. |
 | `QBS.Analysis.ExpFamAlg` | 150 |  | Commutative ring algebra for exponential families (plan 07, item 56). |
 | `QBS.Analysis.ExpLower` | 138 | lem | The exponential on the lower reals [0, ∞] (`Analysis/Exp` instantiated at `LowerRealsOmega`): the reciprocals `1/(n+1)` are the rational cuts `qC (1/(n+1))`; the only work is the product of two rational cuts (`qC-mul`... |
+| `QBS.Analysis.ExpMoments` | 187 |  | The sums of the recurrences behind the first two moments of the exponential measure (plan 08, item 76), over any `OmegaSemiring` with reciprocals of the positive integers. |
 | `QBS.Analysis.ExpRate` | 417 |  | Legacy (superseded in spirit by `Analysis/Deriv.Daff`, composition with `x ↦ l x` for `l ≤ 1`); kept because `Continuous/ExpRateInt` and `Continuous/ExpRateMoment` still use `Rate`/`Tl`, and `Daff` has no analogue of ... |
 | `QBS.Analysis.ExpRateExt` | 272 |  | Legacy: the halving extension that a future `Deriv.Daff` for rates `l > 1` would absorb (see `Analysis/ExpRate`); kept for `Continuous/ExpRateInt`. |
 | `QBS.Analysis.ExpRateSigned` | 40 |  | The signed arithmetic of the moments of the exponential with a rate λ, over an abstract Archimedean ω-semiring (the concrete cut semiring makes Agda unify the huge signed expressions too slowly): * `var-val`: with `V₁... |
@@ -236,6 +237,8 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 |---|---|---|---|
 | `QBS.Continuous.BetaIntegral` | 192 | lem | The Beta integral for integer parameters under the uniform distribution: B(k,m) = ∫ uᵏ (1−u)ᵐ du,   (k+m+1)! · B(k,m) = k! · m!   (`beta-closed`, multiplied out, no division), and the conjugacy step (k+m+2) · B(k+1,m)... |
 | `QBS.Continuous.BoundedSignedTests` | 85 | lem | Bounded signed test functions on a QBS, and their pull-back along a random element to the ring of bounded signed random variables (`Analysis/BoundedRing`). |
+| `QBS.Continuous.Campbell` | 231 | lem | Campbell's formulas for a Poisson process: the mean and covariance of Σᵢ f(xᵢ) for signed tests (plan 08, item 77). |
+| `QBS.Continuous.CampbellAlg` | 55 |  | Semiring identities for Campbell's formulas (plan 08, item 77), over any `OmegaSemiring`: * `cov-alg`, the cross-added form of E[ΣfΣg] − E Σf · E Σg = ∫ f g, from the values of the two parts of E[ΣfΣg], and `cov-sg`, ... |
 | `QBS.Continuous.ChangeOfVariables` | 172 | lem | Monotone change of variables on the half-line with a derivative certificate. |
 | `QBS.Continuous.ChangeOfVariablesAlg` | 98 | lem | Pointwise facts for the change of variables (helper for `ChangeOfVariables`). |
 | `QBS.Continuous.ChangeOfVariablesFn` | 71 | lem | Change of variables from functions alone. |
@@ -262,6 +265,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.ExpFamilyPost` | 251 | lem | Continuous conjugate updating and Bayesian sufficiency: a conjugate prior times an exponential-family likelihood is again conjugate. |
 | `QBS.Continuous.ExpFamilyPostAlg` | 73 |  | Ring algebra of conjugate exponents (used by `Continuous/ExpFamilyPost`), over any commutative ring R (used at `Signed.signedRing`, the values of the natural-parameter and log-partition tests at a point): * `·-cong`, ... |
 | `QBS.Continuous.ExpFamilyPostAux` | 151 | lem | Finite signed tests, their values, and reweighting (used by `Continuous/ExpFamilyPost`). |
+| `QBS.Continuous.ExpFirst` | 96 | lem | Taking off the first point of the exponential measure (plan 08, item 76; item 73 uses the same step). |
 | `QBS.Continuous.ExpMeasure` | 194 | lem | The exponential `ExpM μ = Σₙ (1/n!) μⁿ` of an s-finite measure μ on X, a measure on the finite sequences `ListQ X` (plan 08, item 68): * `layer μ n`, the term (1/n!) μⁿ pushed to sequences, with its integrals `layer-∫... |
 | `QBS.Continuous.ExpRateInt` | 153 | lem | `∫₀^∞ e^{−λx} dx = 1/λ` for every rate λ with a reciprocal, from the tail FTC (`Continuous/TailFTCHalfLine`) with `G = c e^{−λx}`. |
 | `QBS.Continuous.ExpRateMoment` | 258 | lem | All polynomial moments of the exponential with a rate λ (any rate with a reciprocal): `∫₀^∞ xⁿ e^{−λx} dx = cⁿ⁺¹ n!`, where `c` is the reciprocal of the rate (`l c ≈ 1`, `l ≤ natE (suc μ)`, `c ≤ natE (suc ν)`). |
@@ -327,6 +331,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.NatCancel` | 35 | lem | Cancelling a positive natural factor in the order of the lower reals (lower-real arithmetic, misfiled here; helper for `Inference/WeakLaw`). |
 | `QBS.Continuous.PoissonKernel` | 106 | lem | The exponential measure and the Poisson process as kernels in a parameter (plan 08, item 70). |
 | `QBS.Continuous.PoissonProcess` | 149 | lem | The Poisson process with intensity μ, an s-finite measure on X, as a measure on the finite sequences `ListQ X`, and its likelihood (plan 08, item 69): * `PPP μ = e^{−μ(X)} · ExpM μ`, with its integrals `PPP-∫`; * `PPP... |
+| `QBS.Continuous.PoissonSum` | 309 | lem | Sums of a test over a finite sequence, and their first two moments: Campbell's formulas for [0,∞]-valued tests (plan 08, item 76). |
 | `QBS.Continuous.ProbInstance` | 131 | lem | The continuous probability monad over Cantor space is a model of `ProbabilityInterface`. |
 | `QBS.Continuous.ProdBridge` | 60 | lem | The probability monad's product and push-forward inside the s-finite measures (so that iid, independence and exchangeability can be stated on the s-finite side only). |
 | `QBS.Continuous.ProdMap` | 84 | lem | Push-forward of s-finite measures along maps and products (helper for `Independence` and `FinProdPair`). |
@@ -367,6 +372,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.SgSample` | 134 | lem | Unbiased estimators from moment hypotheses, for unbounded signed tests. |
 | `QBS.Continuous.SgSampleAlg` | 52 | lem | Pointwise identities for sums of products of signed tests (used by `SgSample`). |
 | `QBS.Continuous.SgSampleRing` | 93 |  | Ring identities for the unbiased estimators of signed tests (used by `SgSampleAlg`, `SgSample`). |
+| `QBS.Continuous.SignedCov` | 61 | lem | Covariance of two square-integrable signed tests under a probability distribution (plan 08, item 77). |
 | `QBS.Continuous.SignedExpect` | 160 | lem | Expectations of signed tests against any s-finite measure. |
 | `QBS.Continuous.SignedFubini` | 105 | lem | Fubini and independence for signed tests. |
 | `QBS.Continuous.SignedInf` | 213 | lem | Signed values in (−∞, ∞]. |

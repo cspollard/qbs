@@ -238,6 +238,23 @@ Finite sequences and the Poisson process (module parameter `lem₁ : LEM₁`; `�
 - `PPPᵖ`, `∫-PPPᵖ` (`PoissonProcess`) — the process as a probability `C.Pre (ListQ X)`, for `μ` of bounded mass.
 - `L`, `PPP-likelihood` (`PoissonProcess`) — `PPP (g · ρ) ≈ᴹ L g ρ · ExpM ρ`, with `L g ρ (x₁ … xₙ) = e^{−∫g dρ} ∏ᵢ g(xᵢ)`.
 
+### `QBS.Continuous.ExpFirst`, `QBS.Continuous.PoissonSum`, `QBS.Analysis.ExpMoments`
+Sums over a sequence and their moments (module parameter `lem₁ : LEM₁`; `μ` s-finite on `X`, tests in `[0,∞]`).
+- `consInt`, `consInt-pt`, `layer-cons` (`ExpFirst`) — taking off the first point: `(n+1) ∫ F d(layer μ (n+1)) ≈ ∫ (∫ F(x ∷ xs) d(layer μ n)) dμ(x)`.
+- `sumL`, `sumⁿ`, `sumL-nil`, `sumL-cons`, `sumL-++`, `sumL-mapL`, `sumL-cong` (`PoissonSum`) — the sum `∑ᵢ f(xᵢ)` of a test over a sequence.
+- `ExpM-sum₁`, `ExpM-sum₂` (`PoissonSum`) — `∫ Σf d(ExpM μ) ≈ e^{μ(X)} ∫f dμ` and `∫ Σf Σg d(ExpM μ) ≈ e^{μ(X)} (∫fg dμ + ∫f dμ · ∫g dμ)`, for any s-finite `μ`.
+- `PPP-sum₁`, `PPP-sum₂` (`PoissonSum`) — the same against `PPP μ`, without the exponential, for `μ` of bounded mass.
+- `nat-cancel`, `ι-nat`, `term-suc`, `inv-cancel` (`ExpMoments`, over any ω-semiring with reciprocals) — algebra of `xⁿ/n!`.
+- `First`, `a-suc`, `a-sum`, `Second`, `b1`, `b-suc`, `b-sum` (`ExpMoments`) — the recurrences of the first two moments, solved and summed.
+
+### `QBS.Continuous.Campbell`, `QBS.Continuous.SignedCov`, `QBS.Continuous.CampbellAlg`
+Campbell's formulas (module parameter `lem₁ : LEM₁`; `μ` s-finite of bounded mass, `f`, `g` signed tests).
+- `Cov`, `Cov-irr`, `Cov-Var`, `covM-Cov`, `Int-fg` (`SignedCov`) — the covariance `E[fg] − E f · E g` of square-integrable tests under a `C.Pre`.
+- `sumT`, `P`, `sumT-Int`, `Int-of-sq`, `sumT-Int₂`, `Int-prod`, `∫-sum`, `∫-sum²` (`Campbell`) — the signed sum, its law `PPPᵖ μ N b`, and integrability.
+- `campbell₁`, `campbell₂`, `campbell-var`, `Int-μfg` (`Campbell`) — `E Σf ≃ ∫f dμ`, `Cov (Σf) (Σg) ≃ ∫fg dμ`, `Var (Σf) ≃ ∫f² dμ`.
+- `wT`, `sqW`, `wT-Int`, `sqW-Int`, `wT-pos`, `wT-neg`, `compound-mean`, `compound-cov` (`Campbell`) — compound Poisson: points `(w , y)` with signed weights, mean `∫ w h(y) dμ` and covariance `∫ w² h(y) k(y) dμ`.
+- `cov-alg`, `cov-sg`, `le-sq+1`, `wt-pos`, `wt-neg` (`CampbellAlg`) — the signed bookkeeping.
+
 ### `QBS.Continuous.KernelScale`, `QBS.Continuous.PoissonKernel`, `QBS.Inference.PoissonLikelihood`
 Kernels in a parameter `θ : Θ` (module parameter `lem₁ : LEM₁`; `K : Θ ⇒ T X` s-finite, `g : Θ × X ⇒ WQ`, `ρ` s-finite on `X`).
 - `scaleK`, `∫ᴹ-scaleK` (`KernelScale`) — the kernel `θ ↦ w(θ) · K θ` for a weight `w : Θ ⇒ WQ`, and its integrals.
