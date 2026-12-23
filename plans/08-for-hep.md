@@ -4,8 +4,8 @@ Goal: fill the requests that [`agda-hep`](https://github.com/cspollard/agda-hep)
 (2026-12-23).  They want the likelihood of a parameter θ as a density between two Poisson processes, and proofs of
 what weighted simulated samples estimate.  Item numbers continue plan 07 (last: 66).  Branch: `dev/for-hep`.
 
-**Status:** planned 2026-12-23; rounds 1 and 2 (items 67–71 and 78: requests 1, 2 and 5) done 2026-12-23.  The prototype has
-been rechecked (see "What exists").
+**Status:** planned 2026-12-23; rounds 1 and 2 (items 67–71 and 78: requests 1, 2 and 5) done 2026-12-23; round 3 has items
+76–77 (request 4) done 2026-12-23, items 72–75 open.  The prototype has been rechecked (see "What exists").
 
 ## Tracker
 
@@ -14,7 +14,7 @@ been rechecked (see "What exists").
 | 1. Poisson process | `ListQ`, `ExpM μ = Σₙ μⁿ/n!`, `PPP`, `PPP-likelihood` | 67–69 | – | M | done |
 | 2. Kernels | `ExpM`, `PPP` as kernels in θ; `L : Θ × ListQ X ⇒ WQ` | 70–71 | 67–69 | M | done |
 | 3. Superposition, restriction | independent parts; Poisson counts | 72–75 | 67–69 | L | identity checked numerically |
-| 4. Campbell's formulas | mean and covariance of `Σᵢ f(xᵢ)` | 76–77 | 67–69 | L | identity checked numerically |
+| 4. Campbell's formulas | mean and covariance of `Σᵢ f(xᵢ)` | 76–77 | 67–69 | L | done |
 | 5. Rationals in `Sg` | ordered ring embedding of ℚ | 78 | – | S–M | done |
 | 6. Later | uniqueness, CLT, finite model | – | – | – | deferred (below) |
 
@@ -98,9 +98,9 @@ Requests 2, 3, 4 are independent of each other once 1 is in; 5 is independent of
 
 **D. Campbell's formulas (request 4)**
 
-- **76. `Continuous/PoissonSum`** – `sumL f : ListQ X ⇒ WQ`, and for `[0,∞]`-valued tests, with m = μ(X) bounded:
+- **76. `Continuous/PoissonSum`** [done] – `sumL f : ListQ X ⇒ WQ`, and for `[0,∞]`-valued tests, with m = μ(X) bounded:
   E Σf ≈ ∫ f dμ and E (Σf · Σg) ≈ ∫ f g dμ + ∫ f dμ · ∫ g dμ.
-- **77. `Continuous/Campbell`** – `sumT` on `ListQ` for signed tests, integrability, `Cov` for a `C.Pre`, `campbell₁`,
+- **77. `Continuous/Campbell`** [done] – `sumT` on `ListQ` for signed tests, integrability, `Cov` for a `C.Pre`, `campbell₁`,
   `campbell₂ : Cov (Σf) (Σg) ≃ ∫ f g dμ`; the compound Poisson corollary at `X = RQ × Y`, `f (w , y) = w · h(y)`, with
   negative weights.
 
@@ -179,3 +179,25 @@ is additive and multiplicative in the cross-added form.  This tests finite value
   - Each module checked alone, dependencies built (`GHCRTS=-M3G`, time / peak memory footprint): `KernelScale`
     5.2 s / 0.72 GB; `PoissonKernel` 8.5 s / 1.19 GB; `PoissonLikelihood` 9.0 s / 1.34 GB; `SignedOrder`
     2.4 s / 0.35 GB; `RationalSigned` 5.5 s / 0.86 GB.
+- 2026-12-23: **Outcome, round 3, items 76–77.**  Six modules check, with no holes.  What differs from the route:
+  - Both moment identities for `ExpM` hold for every s-finite μ, also at m = ∞ (e^∞ = ∞, and a nonzero right-hand side
+    makes some layer infinite), so `ExpM-sum₁`/`ExpM-sum₂` have no hypothesis.  Only the `PPP` forms need bounded mass.
+  - The first-point step is `Continuous/ExpFirst`: `consInt` and `layer-cons`,
+    (n+1) ∫ F d(layer μ (n+1)) ≈ ∫ (∫ F(x ∷ xs) d(layer μ n)) dμ(x), for every test F.  **Item 73 can reuse it**: it
+    is the step behind (n+1) S(n+1) = Σ …  No Mecke formula was needed or proved.
+  - The recurrences in n are solved and summed over an abstract ω-semiring in `Analysis/ExpMoments` (`First`,
+    `Second`); they cancel n+1 with its reciprocal, so there is no subtraction and no case split at ∞.
+  - `Cov` is in `Continuous/SignedCov`, with `Cov-Var` and `covM-Cov` (by `≃-refl`).  It takes `Int₂` proofs and gets
+    the product from `RandomVectorAlg.Int-mul`.
+  - `campbell₂` assumes only that f² and g² are μ-integrable: with bounded mass f ≤ f² + 1 gives f (`Int-of-sq`).
+  - The compound Poisson corollary (`compound-mean`, `compound-cov`) is in `Campbell`, for `wT h = (idT ∘ fst) · (h ∘
+    snd)`; `compound-cov` assumes w² h² and w² k² integrable.  Semiring identities are in `Continuous/CampbellAlg`.
+  - `campbell₂` took 107 s while the signed bookkeeping was inferred from the unfolded `Cov`; stating it on abstract
+    signed values (`CampbellAlg.cov-sg`) and passing them explicitly brought it under 1 s.
+  - New names: `sumⁿ`, `sumL` and its values, `sumL-cong`, `ExpM-sum₁`, `ExpM-sum₂`, `PPP-sum₁`, `PPP-sum₂`, `consInt`,
+    `consInt-pt`, `layer-cons`, `Cov`, `Cov-irr`, `Cov-Var`, `covM-Cov`, `Int-fg`, `sumT`, `P`, `sumT-Int`,
+    `Int-of-sq`, `sumT-Int₂`, `Int-prod`, `campbell₁`, `campbell₂`, `campbell-var`, `Int-μfg`, `wT`, `sqW`, `wT-Int`,
+    `sqW-Int`, `compound-mean`, `compound-cov`.
+  - Each module checked alone, dependencies built (`GHCRTS=-M4G`, time / peak memory footprint): `ExpMoments`
+    2.9 s / 0.40 GB; `ExpFirst` 8.0 s / 1.17 GB; `PoissonSum` 12.3 s / 1.27 GB; `SignedCov` 7.6 s / 1.09 GB;
+    `CampbellAlg` 2.5 s / 0.35 GB; `Campbell` 13.3 s / 1.19 GB.
