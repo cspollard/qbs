@@ -17,9 +17,9 @@ open import Data.Nat.Base using (ℕ)
 open import Data.Product.Base using (_,_)
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Borel.Source using (R₁)
-open import QBS.Analysis.CoinIntegral using (module Daniell; lemOf)
+open import QBS.Analysis.CoinIntegral using (module Daniell)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.Meas using (module Meas)

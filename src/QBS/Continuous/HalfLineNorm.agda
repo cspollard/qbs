@@ -11,8 +11,7 @@ module QBS.Continuous.HalfLineNorm where
 open import Data.Nat.Base using (ℕ)
 import Data.Nat.Base as ℕ
 
-open import QBS.Classical using (LEM₁)
-open import QBS.Analysis.CoinIntegral using (lemOf)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Exp using (module Exp)
 open import QBS.Analysis.Series using (module Series)

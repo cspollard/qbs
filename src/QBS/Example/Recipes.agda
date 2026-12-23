@@ -46,11 +46,10 @@ open import QBS.Continuous.Sample using (module UnitInterval)
 open import QBS.Analysis.LowerReals using (LowerRealsOmega)
 open import QBS.Analysis.LowerRealsArch using (lowerRealsArch)
 open import QBS.Analysis.Archimedean using (Arch)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.Measure using (module Integration)
 open import QBS.Continuous.Monad using (module Continuous)
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 module UniformSetup (lem₁ : LEM₁) where
   A = LowerRealsOmega (lemOf lem₁)                    -- values: [0,∞] as lower cuts of ℚ

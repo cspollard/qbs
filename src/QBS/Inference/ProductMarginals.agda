@@ -18,9 +18,8 @@ open import Function.Bundles using (Func; _⟨$⟩_)
 open import Data.Product.Base using (_,_; proj₁; proj₂)
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Limits using (_×Q_; fstQ; sndQ)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Fun using (module Measurable)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Measure using (module Integration)

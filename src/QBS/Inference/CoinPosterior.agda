@@ -29,8 +29,7 @@ open import QBS.Continuous.Monad using (module Continuous)
 import Relation.Binary.Reasoning.Setoid as SetoidReasoning
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
-open import QBS.Analysis.CoinIntegral using (lemOf)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.Archimedean using (Arch)

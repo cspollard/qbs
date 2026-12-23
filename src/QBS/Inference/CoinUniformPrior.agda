@@ -26,12 +26,11 @@ open import Level using (lift)
 import Relation.Binary.PropositionalEquality.Core as ≡
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Limits using (_×Q_; pairQ; fstQ; sndQ)
 import QBS.Probes as Probes
 open import QBS.Borel.Core using (Pred; Borel; ⋃; compl; inter₂; resp; _≐_)
 open import QBS.Borel.Source using (R₁)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Measure using (module Integration)
 open import QBS.Analysis.Omega using (module OmegaSemiring)

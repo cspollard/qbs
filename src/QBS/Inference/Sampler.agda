@@ -22,12 +22,11 @@ import Function.Construct.Identity as Id
 open import Data.Product.Function.NonDependent.Setoid using (_×-function_)
 open import Relation.Binary using (Setoid)
 import Relation.Binary.PropositionalEquality as ≡
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 open import QBS.Core
 open import QBS.Limits using (_×Q_)
 import QBS.Probes as Probes
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Measure using (module Integration)
 open import QBS.Analysis.Tensor using (module Tensor)

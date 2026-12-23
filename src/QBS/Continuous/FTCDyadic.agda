@@ -17,9 +17,8 @@ open import Data.Product.Base using (_,_; proj₂)
 import Relation.Binary.PropositionalEquality.Core as ≡
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Exp using (module Exp)
 open import QBS.Analysis.Archimedean using (Arch)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)

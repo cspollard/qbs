@@ -18,9 +18,8 @@ open import Data.Nat.Base using (suc)
 open import Data.Rational.Unnormalised.Base using () renaming (_+_ to _+ℚ_; _<_ to _<ℚ_)
 import Data.Rational.Unnormalised.Properties as ℚP
 
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.SignedOmega using (module Bounded)
 open import QBS.Analysis.LowerReals using (Cut; module Cut; _⊑_; mk⊑; module _⊑_)

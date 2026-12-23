@@ -18,10 +18,9 @@ open import Data.Product.Base using (Σ; _×_; _,_)
 import Relation.Binary.PropositionalEquality.Core as ≡
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Continuous.Sample using (S)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Exp using (module Exp)
 open import QBS.Analysis.Series using (module Series)

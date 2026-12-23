@@ -10,9 +10,8 @@ module QBS.Continuous.InfoProductAux where
 open import Data.Sum.Base using (inj₁; inj₂)
 open import Function.Base using (case_of_)
 
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.LowerRealsNear using (BndQ)
 open import QBS.Analysis.LowerReals using (oneC)

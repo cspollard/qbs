@@ -18,7 +18,6 @@ open import QBS.Borel.Source using (R₁) renaming (down to downR)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.Meas using (module Meas)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.SignedOmega using (module Bounded)
 open import QBS.Analysis.SignedIntegral using (module SignedIntegral)
 open import QBS.Analysis.Variance using (module Variance)
@@ -32,7 +31,7 @@ open import QBS.Borel.Core using (measurable-∘)
 open import QBS.Borel.Merge using (measurable-merge₁)
 open import QBS.Continuous.FairCoin
 open import QBS.Continuous.CoinIndep
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 module CoinCoords (lem₁ : LEM₁) where
   open Lebesgue (lemOf lem₁) using (A; J; J-cong; J-irrel; J-scale)

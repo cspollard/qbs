@@ -16,14 +16,14 @@ open import QBS.Analysis.Measure
 open import QBS.Analysis.LowerReals using (LowerRealsOmega)
 open import QBS.Analysis.LowerRealsArch using (lowerRealsArch)
 open import QBS.Analysis.Archimedean using (Arch)
-open import QBS.Analysis.CoinIntegral using (module Daniell; lemOf)
+open import QBS.Analysis.CoinIntegral using (module Daniell)
 open import QBS.Analysis.BinaryExpansion
 open import QBS.Analysis.Indicators using (module Indicators)
 open import QBS.Analysis.ExpansionCons using (module ExpansionCons)
 open import QBS.Analysis.HalfOrder using (module HalfOrder)
 open import QBS.Continuous.FairCoin
 open import QBS.Continuous.FirstBit using (module FirstBit)
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 -- the semiring algebra behind the mean, over an abstract commutative semiring (the solver is slow on
 -- the concrete cut semiring)

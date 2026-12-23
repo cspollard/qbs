@@ -19,8 +19,7 @@ open import Data.Product.Base using (proj₁; proj₂)
 import Level as L
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
-open import QBS.Analysis.CoinIntegral using (lemOf)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Omega using (OmegaSemiring)
 open import QBS.Analysis.Exp using (module Exp)
 open import QBS.Analysis.Signed using (SubSemiring)

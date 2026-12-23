@@ -24,11 +24,11 @@ import Relation.Binary.PropositionalEquality.Core as ≡
 open ≡ using (_≡_)
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Borel.Cons using (consR; measurable-cons)
 open import QBS.Borel.Core using (gen)
 open import QBS.Borel.Source using (R₁)
-open import QBS.Analysis.CoinIntegral using (module Daniell; lemOf)
+open import QBS.Analysis.CoinIntegral using (module Daniell)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Measure using (module Integration)
 open import QBS.Analysis.Omega using (module OmegaSemiring)

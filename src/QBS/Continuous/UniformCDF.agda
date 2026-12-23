@@ -35,14 +35,14 @@ open import QBS.Analysis.ExpansionCons using (module ExpansionCons)
 open import QBS.Analysis.HalfOrder using (module HalfOrder)
 open import QBS.Analysis.SelfSimilar using (module SelfSimilar)
 open import QBS.Analysis.Threshold using (module Threshold)
-open import QBS.Analysis.CoinIntegral using (module Daniell; lemOf)
+open import QBS.Analysis.CoinIntegral using (module Daniell)
 open import QBS.Continuous.Sample using (module UnitInterval; S)
 open import QBS.Continuous.FairCoin using (module FairCoin)
 open import QBS.Continuous.FirstBit using (module FirstBit)
 open import QBS.Continuous.SubProb
 open import QBS.Continuous.SubModel using (module SubModel)
 open import QBS.Continuous.Uniform using (module Uniform)
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 module UniformCDF (lem₁ : LEM₁) where
   open Daniell lem₁ using (L-one)

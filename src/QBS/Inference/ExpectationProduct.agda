@@ -19,9 +19,8 @@ open import Function.Bundles using (Func; _⟨$⟩_)
 import Relation.Binary.Reasoning.Setoid as SetoidReasoning
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Limits using (_×Q_; pairQ)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Measure using (module Integration)
 open import QBS.Analysis.Omega using (module OmegaSemiring)

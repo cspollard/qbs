@@ -18,10 +18,9 @@ open import Relation.Binary.Definitions using (tri<; tri≈; tri>; Tri)
 import Relation.Binary.PropositionalEquality.Core as ≡
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Borel.Cells using (Top; borelTop)
 open import QBS.Borel.Source using (R₁)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.Indicators using (module Indicators)
 open import QBS.Analysis.LevelSets using (module LevelSets)

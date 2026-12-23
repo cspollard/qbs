@@ -16,9 +16,8 @@ open import Data.Nat.Base using (ℕ; zero; suc)
 open import Data.Bool.Base using (true; false)
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Borel.Cons using (consR)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Series using (module Series)

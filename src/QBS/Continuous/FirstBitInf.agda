@@ -9,11 +9,10 @@ module QBS.Continuous.FirstBitInf where
 open import Data.Bool.Base using (true; false)
 
 open import QBS.Borel.Cons using (consR; measurable-cons)
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.Fun using (module Measurable)
 open import QBS.Analysis.Measure using (module Integration)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Meas using (module Meas)
 open import QBS.Analysis.Archimedean using (Arch)

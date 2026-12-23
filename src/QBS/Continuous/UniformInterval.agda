@@ -14,7 +14,6 @@ open import Data.Nat.Base using (ℕ)
 import Level as L
 import Algebra.Solver.Ring.NaturalCoefficients.Default as Solver
 
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.BoundedRing using (module BoundedRing)
 open import QBS.Analysis.SignedOmega using (module Bounded)
@@ -24,7 +23,7 @@ open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Continuous.FairCoin
 open import QBS.Continuous.UniformVariance using (module UniformVariance)
 open import QBS.Continuous.UniformSample using (module UniformSample)
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 module UniformInterval (lem₁ : LEM₁) where
   open Lebesgue (lemOf lem₁) using (A)

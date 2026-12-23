@@ -25,9 +25,8 @@ open import Data.Rational.Unnormalised.Base using (ℚᵘ)
   renaming (_+_ to _+ℚ_; _≤_ to _≤ℚ_; _<_ to _<ℚ_)
 import Relation.Binary.Reasoning.Setoid as SetoidReasoning
 
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.LowerReals using (Cut; module Cut; unionC; _⊑_; mk⊑; module _⊑_; ⊑-refl; ⊑-trans; ⊕-mono; union-ub; union-lub)
 open import QBS.Analysis.LowerRealsInf using (interC; liminfC; limsupC; inter-lb; liminf-limsup)

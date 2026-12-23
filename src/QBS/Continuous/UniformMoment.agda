@@ -18,7 +18,7 @@ open import QBS.Analysis.Fun
 open import QBS.Analysis.Measure
 open import QBS.Analysis.LowerRealsArch using (lowerRealsArch)
 open import QBS.Analysis.Archimedean using (Arch)
-open import QBS.Analysis.CoinIntegral using (module Daniell; lemOf)
+open import QBS.Analysis.CoinIntegral using (module Daniell)
 open import QBS.Analysis.BinaryExpansion
 open import QBS.Analysis.Meas using (module Meas)
 open import QBS.Analysis.JParam using (module JParam)
@@ -30,7 +30,7 @@ open import QBS.Analysis.MeasFun using (module MeasFun)
 open import QBS.Analysis.LevelSets using (module LevelSets)
 open import QBS.Analysis.Indicators using (module Indicators)
 open import QBS.Analysis.HalfOrder using (module HalfOrder)
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 -- the semiring algebra behind the second moment, over an abstract commutative semiring (the solver
 -- is slow on the concrete cut semiring)

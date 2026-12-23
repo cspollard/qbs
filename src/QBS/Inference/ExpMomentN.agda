@@ -10,8 +10,7 @@ open import Function.Bundles using (_⟨$⟩_)
 open import Data.Nat.Base using (ℕ; zero; suc)
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
-open import QBS.Analysis.CoinIntegral using (lemOf)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.Exp using (module Exp)
 open import QBS.Analysis.Signed using (SubSemiring)

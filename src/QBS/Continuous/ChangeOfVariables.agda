@@ -23,14 +23,13 @@ import Data.Nat.Properties as ℕ
 open import Data.Product.Base using (_,_)
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.Archimedean using (Arch)
 open import QBS.Analysis.LowerRealsArch using (lowerRealsArch)
 open import QBS.Analysis.DigitAlg using (module AlgDigit)
 open import QBS.Analysis.TailFTC using (module AlgT)
 open import QBS.Analysis.BoundedCancel using (module BoundedCancel)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Exp using (module Exp)
 open import QBS.Analysis.SignedOmega using (module Bounded)
 open import QBS.Analysis.Deriv using (module AlgD)

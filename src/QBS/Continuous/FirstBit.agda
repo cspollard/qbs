@@ -32,10 +32,10 @@ open import QBS.Analysis.ClopenMeasure using (module Premeasure)
 open import QBS.Analysis.LowerReals using (LowerRealsOmega)
 open import QBS.Analysis.LowerRealsArch using (lowerRealsArch)
 open import QBS.Analysis.Archimedean using (Arch)
-open import QBS.Analysis.CoinIntegral using (module Daniell; lemOf)
+open import QBS.Analysis.CoinIntegral using (module Daniell)
 open import QBS.Analysis.Regular using (module Regularity)
 open import QBS.Continuous.FairCoin
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 ----------------------------------------------------------------------------
 -- prepending a bit pulls cylinders back to cylinders

@@ -16,11 +16,10 @@ open import Function.Bundles using (Func; _⟨$⟩_)
 open import Data.Product.Base using (_,_)
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Limits using (_×Q_)
 open import QBS.Borel.Source using (R₁)
 open import QBS.Borel.Merge using (mergeC; measurable-merge₁; Cyl-rect)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Measure using (module Integration)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.Param using (module Param)

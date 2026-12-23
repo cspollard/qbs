@@ -9,7 +9,6 @@ module QBS.Inference.UniformExperiment where
 open import Data.Product.Base using (_×_; _,_)
 import Level as L
 
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.SignedOmega using (module Bounded)
 open import QBS.Analysis.SignedIntegral using (module SignedIntegral)
@@ -17,7 +16,7 @@ open import QBS.Continuous.FairCoin
 open import QBS.Continuous.UniformVariance using (module UniformVariance)
 open import QBS.Continuous.UniformInterval using (module UniformInterval)
 open import QBS.Inference.Frequentist
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 module UniformExperiment (lem₁ : LEM₁) where
   open Lebesgue (lemOf lem₁) using (A)

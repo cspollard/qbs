@@ -14,9 +14,8 @@ import Data.Nat.Base as ℕ
 import Data.Nat.Properties as ℕP
 open import Relation.Binary.PropositionalEquality.Core as ≡ using (_≡_)
 
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.SignedOmega using (module Bounded)
 open import QBS.Analysis.LowerRealsNear using (module Near)

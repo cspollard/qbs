@@ -19,11 +19,10 @@ open import QBS.Analysis.Regular using (module Regularity)
 open import QBS.Analysis.LowerRealsArch using (lowerRealsArch)
 open import QBS.Analysis.ClopenMeasure using (module Premeasure)
 open import QBS.Analysis.Measure
-open import QBS.Analysis.CoinIntegral
 open import QBS.Analysis.LowerReals using (LowerRealsOmega)
 open import QBS.Analysis.BorelMeasure
 open import QBS.Analysis.Functional
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 module FairCoin (lem₁ : LEM₁) where
   private A = LowerRealsOmega (lemOf lem₁)

@@ -20,7 +20,7 @@ instantiated inside Agda itself.
 |---|---|---|
 | `lem : LEM₀` | `∀ (P : Set) → P ⊎ (P → ⊥)` | about 90 modules: most of `Analysis/` that is not pure algebra, `Borel/PiLambda`, `Borel/Lead`, the older half of `Continuous/*` |
 | `lem₁ : LEM₁` | the same at `Set₁` | 144 modules: almost all of `Inference/` (44 of 45) and most of `Continuous/` (92 of 133), plus `Analysis/{CutSum, CoinIntegral, Functional, Riesz}`, `Model/AdditiveSemiring`, `Example/{Probability, Recipes}`. See below |
-| `lemOf` | `lem₁ ⇒ lem` (by `Lift`) | `Analysis/CoinIntegral`; used by every `lem₁` module to open the `lem` modules |
+| `lemOf` | `lem₁ ⇒ lem` (by `Lift`) | `Classical`; `lem₁` modules use it to open the `lem` modules |
 | `NormalizableSemiring.invertible?` | a decision `(Σ n, m·n ≈ 1) ⊎ ¬(…)` as a record field | `Model/Semiring.agda:47` (`InvDec`, :37), consumed in `Model/StatInstance.agda` |
 | `dec` argument to `Mask` | a decision procedure for a Borel set | `Analysis/Fun.agda` (`module Mask`) |
 
@@ -35,6 +35,7 @@ to the older modules that want a plain `lem`. Taking the parameter does not mean
 
 The statements are named once, in `QBS/Classical.agda`: `LEM₀` and `LEM₁` as above, and `LEM ℓ` for `Set ℓ` with
 refutation into `⊥` at level `ℓ` (`Model/*Semiring`, `Model/*Model`).  They are aliases, so nothing changes in the logic.
+The same module defines `lemOf : LEM₁ → LEM₀`.
 
 Two points about the form of `lem`:
 
@@ -138,7 +139,7 @@ implies LLPO. It is essential to the construction of the fair coin: `OpenMeasure
   `Set₁` predicate) resized to `Set` by `dec : Set₁ → Bool`. This is `sumC`, and all the
   `CompleteSemiring` laws for `Model/AdditiveSemiring` and `ViterbiSemiring` rest on it.
 * `Analysis/CoinIntegral.agda`. `Lmem h q = Σ Sf (…)` is a `Set₁`-level membership, resized to a cut.
-* `lemOf` pushes `lem₁` down to `Set` (`Lift`).
+* `lemOf` (`Classical.agda`) pushes `lem₁` down to `Set` (`Lift`).
 
 This is propositional resizing in disguise. It does not use `lem₁` for its logical content, only to turn
 `Set₁` predicates into `Bool`s.

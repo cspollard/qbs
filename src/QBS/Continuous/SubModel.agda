@@ -16,7 +16,6 @@ open import QBS.Analysis.Omega using (OmegaSemiring)
 open import QBS.Core using (_∘H_)
 open import QBS.Analysis.LowerRealsArch using (lowerRealsArch)
 open import QBS.Analysis.Archimedean using (Arch)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Measure using (module Integration)
 open import QBS.Analysis.BinaryExpansion
 open import QBS.Continuous.Sample using (module UnitInterval; S)
@@ -24,7 +23,7 @@ open import QBS.Continuous.FairCoin
 open import QBS.Continuous.UniformMean using (module UniformMean)
 open import QBS.Continuous.SubProb
 open import QBS.Continuous.Uniform using (module Uniform)
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 module SubModel (lem₁ : LEM₁) where
   A = LowerRealsOmega (lemOf lem₁)

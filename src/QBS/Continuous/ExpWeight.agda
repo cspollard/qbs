@@ -19,9 +19,8 @@ open import Data.Rational.Unnormalised.Base using (_<_) renaming (_*_ to _*ℚ_;
 open import Function.Bundles using (Func)
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.RationalLemmas using (1ℚᵘ; 0<1; 0<½; ½; <-trans; *-pos; inv; *-mono-<-pos; ≃-<ʳ; lt-add)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.LowerReals using (Cut; _⊑_; oneC; ⊑-trans; ⊕-inl)

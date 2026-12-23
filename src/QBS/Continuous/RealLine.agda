@@ -10,9 +10,8 @@ module QBS.Continuous.RealLine where
 open import Data.Nat.Base using (ℕ; zero; suc)
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Colimits using (_+Q_; copair; coproduct)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.Series using (module Series)

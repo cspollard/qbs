@@ -8,9 +8,8 @@ module QBS.Continuous.TailFTCExpHalf where
 open import Data.Nat.Base using (zero; suc)
 open import Data.Product.Base using (_×_; _,_; proj₁; proj₂)
 
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Exp using (module Exp)
 open import QBS.Analysis.ExpLower using (expC; 1+≤expC; expC≤quad)
 open import QBS.Analysis.NegExp using (module NegExp)

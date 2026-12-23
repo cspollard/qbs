@@ -11,14 +11,13 @@ module QBS.Inference.ExpPushforwardAgree where
 open import Function.Bundles using (Func)
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Archimedean using (Arch)
 open import QBS.Analysis.SignedOmega using (module Bounded)
 open import Data.Product.Base using (_,_)
 open import QBS.Analysis.LowerRealsArch using (lowerRealsArch)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.DyadicAlg using (module AlgDy)
 open import QBS.Continuous.Sample using (S)
 open import QBS.Continuous.Weights using (module Weights)

@@ -27,10 +27,10 @@ open import QBS.Analysis.Regular using (module Regularity)
 open import QBS.Analysis.LowerRealsArch using (lowerRealsArch)
 open import QBS.Analysis.LowerReals using (LowerRealsOmega)
 open import QBS.Analysis.Interleave
-open import QBS.Analysis.CoinIntegral using (module Daniell; lemOf)
+open import QBS.Analysis.CoinIntegral using (module Daniell)
 open import QBS.Continuous.Sample using (evens; odds; merge-split)
 open import QBS.Continuous.FairCoin
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 module CoinIndep (lem₁ : LEM₁) where
   open Daniell lem₁ using (L-one)

@@ -15,7 +15,6 @@ open import Data.Nat.Base using (ℕ)
 open import Data.Product.Base using (_,_; proj₁)
 import Level as L
 
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Estimator using (module Estimator)
 open import QBS.Analysis.BoundedRing using (module BoundedRing)
 open import QBS.Analysis.SignedOmega using (module Bounded)
@@ -26,7 +25,7 @@ open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Continuous.FairCoin
 open import QBS.Continuous.CoinCoords using (module CoinCoords)
 open import QBS.Continuous.UniformVariance using (module UniformVariance)
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 module UniformSample (lem₁ : LEM₁) where
   open UniformVariance lem₁ using (u; u-bdd; uu; varU; pm; vf; variance; mean-u; moment-u)

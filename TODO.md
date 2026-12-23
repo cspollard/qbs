@@ -21,9 +21,8 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 - [ ] (future) Constructive foundations: `lem` is a module parameter, so no theorem is an axiom, but it is used in the lower reals (`near-sup`: `complement`, `cancel`), the fan theorem (`Clopen.Fan`), Borel-membership case splits, resizing and UIP at `Set₁` (`CutSum`), and the signed layer's finiteness decisions. `docs/Classical.md` lists every use and which are inherent; `docs/ConstructiveLit.md` has the literature and routes (valuations on the Cantor locale first). Removing `lem` needs located reals (Cauchy/Dedekind) and a `Fun` without the `complF` constructor, which touches `Fun-scale`, `Mask` and the Riesz pipeline.
 - [ ] (future) Dedekind reals from ℚ (about 1.5–3k lines), if values below zero are needed in measures. Signed values on `[0,∞]` are done (see below); measures keep `[0,∞]` values.
 
-## Library ergonomics (proposed, from a 2026-12 audit; none done)
+## Library ergonomics (proposed, from a 2026-12 audit)
 
-- [ ] Move `lemOf` (4 lines, in `Analysis/CoinIntegral`) to `QBS.Classical`: 151 modules import `CoinIntegral` only for it.
 - [ ] A small shared prelude for the import/open preamble repeated in `Inference/` and `Continuous/` (time its effect on check cost first).
 - [ ] Share `hp≤1`: near-identical copies in `Analysis/{GeometricNorm, TailFTC, Unbounded}` and `Continuous/{LebesgueInterval, UniformMomentN}`.
 - [ ] Importable entry points: `src/QBS.agda` exports nothing (qualified imports only) and reaches 143 of the 370 modules.
@@ -37,6 +36,10 @@ Before merging: fill or drop the hole, port the discrete model, then the s-finit
 ## Finished
 
 Newest first within each group.
+
+### Library ergonomics (2026-12-23)
+
+- [x] `lemOf` moved from `Analysis/CoinIntegral` to `QBS.Classical`, with no alias or re-export; 19 modules still import `CoinIntegral`, for `Daniell` or `DaniellB`.
 
 ### Documentation site (2026-12-23)
 

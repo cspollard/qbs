@@ -105,9 +105,9 @@ rationals appear.  `RationalLemmas` is the adapter layer between stdlib ℚᵘ l
 - `cantorSource` — Cantor space `2^ℕ` as a `RandomSource`.
 - `measₛ`, `idxₛ` — a measurable map or a partition as a setoid map (Borel sets respect pointwise equality).
 
-### `QBS.Continuous.Sample`, `QBS.Analysis.CoinIntegral`, `QBS.Analysis.Omega`
+### `QBS.Continuous.Sample`, `QBS.Classical`, `QBS.Analysis.Omega`
 - `UnitInterval` (`Sample`) — `module UnitInterval A`: the unit interval as a QBS `AQ`; `S` — the Cantor random source used by the continuous model.
-- `lemOf` (`CoinIntegral`) — turns `lem₁` into the `lem` the lower-cut construction needs; `LowerRealsOmega (lemOf lem₁)` is the value semiring.
+- `lemOf` (`Classical`) — turns `lem₁` into the `lem` the lower-cut construction needs; `LowerRealsOmega (lemOf lem₁)` is the value semiring.
 - `OmegaSemiring` (`Omega`) — the value-semiring record (`_≈_`, `1#`, order, suprema).
 
 ### `QBS.Analysis.Measure`, `QBS.Analysis.Fun`

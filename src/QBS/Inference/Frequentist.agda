@@ -21,7 +21,7 @@ open import QBS.Analysis.Measure using (module Integration)
 open import QBS.Analysis.BoundedRing using (module BoundedRing)
 open import QBS.Analysis.SignedOmega using (module Bounded)
 open import QBS.Analysis.Estimator using (module Estimator; module NatIn)
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 ----------------------------------------------------------------------------
 -- statistics: ring terms in the observations
@@ -60,7 +60,6 @@ ssT n = nat n *ₜ sqT n +ₜ -ₜ (sumT n *ₜ sumT n)
 -- experiments and their inference quantities
 
 module Frequentist (lem₁ : LEM₁) where
-  open import QBS.Analysis.CoinIntegral using (lemOf)
   open Lebesgue (lemOf lem₁) using (A)
   open Integration A using (Measure; IsProb)
   open BoundedRing (lemOf lem₁) using (BSF; boundedRing; E-B; E-B-cong; E-B-+; κB)

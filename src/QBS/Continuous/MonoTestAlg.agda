@@ -15,12 +15,11 @@ open import Data.Unit.Base using (⊤; tt)
 open import Data.Rational.Unnormalised.Base using (ℚᵘ)
 open import Data.Rational.Unnormalised.Properties using (≤-total)
 
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Borel.Core using (Borel; compl; inter₂; resp; ⊤-borel)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.LowerReals using (module Cut; mk⊑)
 open Cut using (mem; down)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Meas using (module Meas)
 

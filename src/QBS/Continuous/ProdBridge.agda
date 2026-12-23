@@ -13,9 +13,8 @@ module QBS.Continuous.ProdBridge where
 
 open import QBS.Core
 open import QBS.Limits using (_×Q_)
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Continuous.Sample using (S)
 open import QBS.Continuous.Weights using (module Weights)

@@ -15,7 +15,7 @@ open import QBS.Continuous.UniformMean using (module UniformMean)
 open import QBS.Analysis.LowerReals using (LowerRealsOmega)
 open import QBS.Analysis.LowerRealsArch using (lowerRealsArch)
 open import QBS.Analysis.Archimedean using (Arch)
-open import QBS.Analysis.CoinIntegral using (module Daniell; lemOf)
+open import QBS.Analysis.CoinIntegral using (module Daniell)
 open import QBS.Analysis.Omega using (OmegaSemiring)
 open import QBS.Analysis.Measure using (module Integration)
 open import QBS.Analysis.Fun using (module Measurable)
@@ -23,7 +23,7 @@ open import QBS.Analysis.BinaryExpansion
 open import QBS.Continuous.Sample using (module UnitInterval; S)
 open import QBS.Continuous.Monad
 open import QBS.Continuous.FairCoin
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 module Uniform (lem₁ : LEM₁) where
   open Daniell lem₁ using (L-one)

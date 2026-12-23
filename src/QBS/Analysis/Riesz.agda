@@ -19,9 +19,8 @@ open import QBS.Analysis.Measure
 open import QBS.Analysis.Indicators using (module Indicators)
 open import QBS.Analysis.Uniqueness using (module Uniqueness)
 open import QBS.Analysis.BorelMeasure
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Functional using (module Functional)
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 module Riesz (lem₁ : LEM₁) where
   private A = LowerRealsOmega (lemOf lem₁)

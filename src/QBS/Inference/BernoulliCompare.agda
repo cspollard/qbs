@@ -22,9 +22,8 @@ import Level as L
 open import Level using (lift)
 
 open import QBS.Core
-open import QBS.Classical using (LEM₁; LEM)
+open import QBS.Classical using (LEM₁; LEM; lemOf)
 open import QBS.Limits using (1Q)
-open import QBS.Analysis.CoinIntegral using (lemOf)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
 open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.Signed using (SubSemiring)

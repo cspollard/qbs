@@ -18,7 +18,7 @@ open import QBS.Analysis.SignedIntegral using (module SignedIntegral)
 open import QBS.Analysis.Variance using (module Variance; module Arith)
 open import QBS.Analysis.LowerRealsArch using (lowerRealsArch)
 open import QBS.Analysis.Archimedean using (Arch)
-open import QBS.Analysis.CoinIntegral using (module Daniell; lemOf)
+open import QBS.Analysis.CoinIntegral using (module Daniell)
 open import QBS.Analysis.Meas using (module Meas)
 open import QBS.Analysis.LevelSets using (module LevelSets)
 open import QBS.Analysis.Lebesgue using (module Lebesgue)
@@ -27,7 +27,7 @@ open import QBS.Analysis.HalfOrder using (module HalfOrder)
 open import QBS.Continuous.FairCoin
 open import QBS.Continuous.UniformMean using (module UniformMean)
 open import QBS.Continuous.UniformMoment using (module UniformMoment)
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 module UniformVariance (lem₁ : LEM₁) where
   open Lebesgue (lemOf lem₁) using (A; J; J-fun; J-cong; J-irrel)

@@ -25,7 +25,7 @@ open import QBS.Analysis.Daniell.Continuity using (module Cont)
 open import QBS.Analysis.LevelSets using (module LevelSets)
 open import QBS.Analysis.Daniell.Simple using (module Simple)
 open import QBS.Analysis.CoinIntegral
-open import QBS.Classical using (LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 
 module Functional (lem₁ : LEM₁) (B : BM.BorelMeasure (lemOf lem₁)) where
   open DaniellB lem₁ B

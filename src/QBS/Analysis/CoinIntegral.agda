@@ -9,9 +9,8 @@
 -- `L h` is the cut of such `q`, the supremum.
 module QBS.Analysis.CoinIntegral where
 
-import Level as L
 import Data.Nat.Properties as ℕₚ
-open import Level using (Lift; lift)
+open import Level using (lift)
 open import Data.Bool.Base using (true)
 open import Data.Nat.Base using (ℕ; zero; suc)
 open import Data.Product.Base using (Σ; _,_; _×_; proj₁; proj₂)
@@ -42,15 +41,9 @@ open import QBS.Analysis.Daniell.Simple
 open import QBS.Analysis.Daniell.Continuity
 open import QBS.Analysis.LevelSets
 open import QBS.Analysis.Daniell.Grid
-open import QBS.Classical using (LEM₀; LEM₁)
+open import QBS.Classical using (LEM₁; lemOf)
 open Cut
 open _⊑_
-
--- classical logic at `Set` from classical logic at `Set₁`
-lemOf : LEM₁ → LEM₀
-lemOf lem₁ P with lem₁ (Lift (L.suc L.zero) P)
-... | inj₁ (lift p) = inj₁ p
-... | inj₂ n = inj₂ (λ p → n (lift p))
 
 -- the Daniell integral of the Borel measure `B`
 module DaniellB (lem₁ : LEM₁) (B : BM.BorelMeasure (lemOf lem₁)) where
