@@ -134,6 +134,8 @@ import QBS.Continuous.ExpSieve as ExpSieve
 import QBS.Continuous.ExpFamilyBdd as ExpFamilyBdd
 -- The polynomial exponential families on [0,1], against the uniform law.
 import QBS.Continuous.ExpFamilyPoly as ExpFamilyPoly
+-- KL approximation of densities by polynomial families, conditional on uniform polynomial approximation.
+import QBS.Continuous.ExpFamilyDense as ExpFamilyDense
 
 ------------------------------------------------------------------------
 -- Poisson processes (continuous model)

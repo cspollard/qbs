@@ -522,7 +522,7 @@ bounded, such as `x`, `x²` or `log x`. Every module below takes the parameter `
 - `cen`, `Ex-cen`, `Var-cen` — the centred test `f − c`; `E[(f − c)²] ≃ E[f²] − 2c E f + c²`; with `c = E f` this is the variance.
 - `Var-shift`, `Var-scale`, `Var-cong` — `Var (f + c) ≃ Var f`, `Var (c f) ≃ c² Var f`, respects `≐`.
 
-### Exponential families: `QBS.Continuous.ExpWeight`, `QBS.Continuous.ExpFamily`, `QBS.Continuous.ExpFamilyPost`, `QBS.Continuous.ExpFamilyKL`, `QBS.Continuous.ExpFamilyProj`, `QBS.Continuous.ExpSieve`, `QBS.Continuous.ExpFamilyBdd`, `QBS.Continuous.ExpFamilyPoly`
+### Exponential families: `QBS.Continuous.ExpWeight`, `QBS.Continuous.ExpFamily`, `QBS.Continuous.ExpFamilyPost`, `QBS.Continuous.ExpFamilyKL`, `QBS.Continuous.ExpFamilyProj`, `QBS.Continuous.ExpSieve`, `QBS.Continuous.ExpFamilyBdd`, `QBS.Continuous.ExpFamilyPoly`, `QBS.Continuous.ExpFamilyDense`
 - `expW`, `expWT`, `log-expW` (`ExpWeight`) — `expW s = e^{s⁺} · e^{−s⁻}` as a weight in `WQ`, `expWT f` for a signed test, and `log (expW s) = s`.
 - `dotT`, `weight`, `partition`, `probPre` (`ExpFamily`) — `⟨η, T⟩ = Σⱼ ηⱼ Tⱼ`, `e^{⟨η, T⟩}`, `Z(η) = ∫ e^{⟨η, T⟩} dh` and its normalisation: the natural exponential family with base measure `h`, statistics `T` and parameter `η`.
 - `weight-sumTⁿ`, `partition-sumTⁿ`, `product-expFam` — N iid draws: for finite statistics (`FinT`) the weight of the summed statistic is the product of the weights, `Z_N(η) ≈ Z(η)ᴺ`, and the law of N independent draws is again the family on `Xᴺ`.
@@ -534,6 +534,7 @@ bounded, such as `x`, `x²` or `log x`. Every module below takes the parameter `
 - `logZ-sup`, `partition-pos-bnd` (`ExpSieve`) — `|f − g| ≤ ε` gives `|log Z_f − log Z_g| ≤ ε`, and `0 < Z_g < ∞` follows from `0 < Z_f < ∞`.
 - `partition-bdd`, `member`, `int-member`, `int-density`, `Projection` (`ExpFamilyBdd`, submodule `Bdd`) — for a base of mass 1 and statistics with `|T_j| ≤ b`: `0 < Z(η) < ∞` for every `η`, the statistics are integrable under every member and every probability `q · h`, and the statements of `ExpFamilyProj` hold with no side conditions but `q` having mass 1 and the member `η*` having its moments (`pythagorean`, `moment-matching`).
 - `uniformH`, `powers`, `Poly.partition-poly`, `Poly.moments-uniform`, `Poly.PolyProjection` (`ExpFamilyPoly`) — the polynomial families `exp(η₁x + … + η_k x^k)` against the uniform law on [0,1]: every `η` has a member, `(j+2) · E[x^{j+1}] = 1` under the uniform law, and `pythagorean-poly`, `moment-matching-poly`. Existence of `η*` is not claimed.
+- `normalise-const`, `KL-bound`, `KL-limit`, `KL-limit-moments` (`ExpFamilyDense`, submodules `Constant`, `Approx`, `Density`) — a constant in the exponent does not change the member; if `q = e^f` has mass 1 and `|f − (a₀ + ⟨η, T⟩)| ≤ ε` everywhere then `KL (q·h ‖ P_η) ≤ 2ε`; hence, **assuming** `PolyApprox f` (uniform polynomial approximation of `f` within every `½ᵐ`, not proved here), for every `m` some polynomial member is within `½ᵐ` of `q` in KL.
 
 ### Random vectors: `QBS.Continuous.RandomVector`, `QBS.Continuous.RandomVectorAff`, `QBS.Continuous.RandomVectorLaw`
 - `RV n X` — `n` signed tests with finite second moments on a probability `P`; `meanV`, `covM` — the mean vector and the covariance matrix over the signed ring.

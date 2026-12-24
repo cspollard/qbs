@@ -238,7 +238,9 @@ divergence between two members, `A(η₂) − A(η₁) − ⟨η₂ − η₁, E
 statistics have the same expectations as under a distribution `P` with a density is the closest member to `P`. `Continuous.ExpSieve` bounds the KL divergence
 between two densities `e^f` and `e^g` by the sup-norm error of the exponents. `Continuous.ExpFamilyBdd` shows that with
 bounded statistics on a probability base every parameter has a member, and `Continuous.ExpFamilyPoly` applies this to
-the polynomial families on [0,1] against the uniform law. `Continuous.RandomVector` gives mean vectors
+the polynomial families on [0,1] against the uniform law. `Continuous.ExpFamilyDense` shows that these families
+approximate in KL every density whose logarithm has uniform polynomial approximations (that hypothesis, Bernstein's
+theorem, is not yet proved). `Continuous.RandomVector` gives mean vectors
 and covariance matrices of square-integrable signed tests, with `Cov (A X + b) = A Cov(X) Aᵀ`, and `Continuous.SgSample`
 proves that the sample mean and the sample variance are unbiased. See `Interface.md` for the names.
 
