@@ -8,7 +8,32 @@ support.  Item numbers continue plan 05 (last: 55).  Each phase is skeletoned fi
 then filled by agents, two at a time, as in plans 03 and 05.  Ideas that are currently out of reach are kept in
 "Out of reach", each with the reason, so that they can be picked up when the missing pieces exist.
 
-**Status:** this is plan 07.  Phase A (items 56–60) is done; items 61–66 are not started.
+**Status:** this is plan 07.  Phase A (items 56–60) is done; items 61–66 are not started.  **Next: item 61.**
+
+## Pick up here (2026-12-24)
+
+Start with 61 `Continuous/ExpFamilyKL`, then 62.  Nothing blocks them: 56–60 and `KLDiv` are done.  The route below was
+read off the sources and has not been typechecked.  The setting is one family (h, k, T), T finite (`FinTs T`),
+and two parameters η₁, η₂ with partitions Z₁, Z₂, normalisers n₁, n₂ (`Zᵢ · nᵢ ≈ 1`) and log-partitions A₁, A₂.
+
+1. **Statement.**  `KL Q p i` takes a base Q and a density p.  Take Q = P_{η₂} (`ExpFamily.probPre`) and
+   p = e^{⟨η₁ − η₂, T⟩ + (A₂ − A₁)}, i.e. `expWT` of `dotT k (η₁ − η₂) T +T constT (A₂ − A₁)`.  Then `KL-expFam`:
+   KL ≃∞ ι∞ (A₂ − A₁ − ⟨η₂ − η₁, E_{η₁}[T]⟩), assuming each Tⱼ is integrable under P_{η₁} (`SignedExpect.Int`).
+2. **The density is right:** `densPre P_{η₂} p ≈ᴹ P_{η₁}`, by `ExpFamilyPostAux.reweight-reweight` and
+   `ExpFamilyAux.expWT-+T`.  It needs e^{A} ≈ Z, the converse of `ExpWeight.log-expW`: not stated yet, but
+   short from `LogNeg.UD` (x · e^{log⁻ x} ≈ e^{log⁺ x}) and `ExpWeight.exp-inv`.
+3. **Its logarithm:** log p is the exponent, by `ExpWeight.log-expW` at each point (`atSg`).
+4. **Integrate:** `Ex-+`, `Ex-scale`, `Ex-const`, and `Ex∞-ι` to pass from `Sg∞` to `Sg` (`SignedExpect`).  `KLInt`
+   comes from `KLInt-fin`, since P_{η₂} has mass 1 (`probPre-mass`).
+5. **Convexity** (`convex-A`): `KL-nonneg` and step 4, stated with the order `_≤S_` of `Analysis/SignedOrder` (new in
+   plan 08).  A lemma from `ι∞ x ≤∞ ι∞ y` to `x ≤S y` is probably needed; both are the same cross-added inequality.
+
+Missing, to prove first: `dotT` is linear in T (`dotT-+`) but there is no lemma for η, so ⟨η₁ − η₂, T⟩ =
+⟨η₁, T⟩ − ⟨η₂, T⟩ is new.  Use `atSg-dot` (`ExpFamilyPostAux`) and the ring identities of `ExpFamAlg`.  Keep the algebra
+in a separate module over an abstract ring (say `Continuous/ExpFamilyKLAlg`), as in 60.
+
+Done means: both modules check with no holes, each under about 15 s with dependencies built; `docs/Interface.md`,
+`docs/Modules.md`, `src/QBS.agda` and the tracker lines here and in `TODO.md` are updated.
 
 ## Literature
 
@@ -192,8 +217,8 @@ Exp(λ) for an arbitrary real rate, the N-draw results without `FinT`, and the l
 
 | Round | Agent 1 | Agent 2 |
 |---|---|---|
-| 1 | 56 → 57 | 58 → 59 |
-| 2 | 60 | 61 → 62 |
+| 1 | 56 → 57 (done) | 58 → 59 (done) |
+| 2 | 60 (done) | 61 → 62 (next) |
 | 3 | 63 → 65a | 64 |
 | 4 | 65b | 66 |
 
