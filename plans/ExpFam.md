@@ -1,11 +1,11 @@
 # Plan 07: exponential families, information geometry, and PAIRS
 
 Exponential families in the continuous model, the KL divergence inside them, and the statistical half of the PAIRS
-theorem of Wehenkel, Kagan, Heinrich and Pollard (2026).  The half about embedders belongs in `agda-nn`, the library to
-be factored out of `agda-MLIR` (its `UAT.*` modules are the start of it).  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md)
+theorem of Wehenkel, Kagan, Heinrich and Pollard (2026).  The half about embedders belongs in `agda-nn`, the library
+split off from `agda-MLIR` (its `UAT.*` modules are the start of it).  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md)
 has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
-**Status (2026-12-24):** items 56–62 are done.  **Next: item 66, part (a).**  Item numbers are fixed, since headers and other
+**Status (2026-12-24):** items 56–62 and 66 (a) are done.  **Next: item 79.**  Item numbers are fixed, since headers and other
 plans cite them.  Numbers 67–78 are plan 08's, so new items here start at 79.
 
 | Item | What | Where | Needs | State |
@@ -16,23 +16,20 @@ plans cite them.  Numbers 67–78 are plan 08's, so new items here start at 79.
 | 63 | additive and continuous on a ball ⇒ linear (Cauchy's equation) | `agda-reals` | – | moved (proposed) |
 | 64 | the pair condition makes the embedder affine | `agda-nn` | 63 | moved (proposed) |
 | 65 | affine embedder ⇒ sufficient at every N | `qbs`, `Inference/PairsTheorem` | 60 | open, small |
-| 66 | KL from a sup-norm error; polynomial families (Barron–Sheu without the rate) | `qbs`, `Continuous/ExpSieve` | 61, 62; 81 for the density theorem | **next**: (a) |
-| 79 | the Gaussian family at every η | `qbs`, `Continuous/ExpFamilyGauss` | 59 | open |
+| 66 | KL from a sup-norm error; polynomial families (Barron–Sheu without the rate) | `qbs`, `Continuous/ExpSieve` | 61, 62; 81 for the density theorem | (a) done; (b) open |
+| 79 | the Gaussian family at every η | `qbs`, `Continuous/ExpFamilyGauss` | 59 | **next** |
 | 80 | Exp(λ) at every real rate | `qbs`, in `Continuous/ExpFamily` | 59 | open, small |
 | 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, a separate module | – | open, when needed |
 
-Order: 66 (a), then 65, 66 (b), 79, 80 in any order; 81 when 66 or the PAIRS theorem needs it.  79 with 61 gives
+Order: 79, then 65, 66 (b), 80 in any order; 81 when 66 or the PAIRS theorem needs it.  79 with 61 gives
 KL(N(μ,1) ‖ N(0,1)) = μ²/2, which `TODO.md` asks for.
 
-## Next: item 66, part (a)
+## Next: item 79
 
-KL from a sup-norm error, in `Continuous/ExpSieve`.  Take two normalised densities e^{f}, e^{g} against the same base,
-with f and g finite signed tests.  If |f − g| ≤ ε pointwise, the KL divergence between them is at most ε.  If only the
-exponents before normalisation are within ε, it is at most 2ε: the two log-partitions then differ by at most ε as
-well.  Part (b), the polynomial families, is under "The other items"; its density theorem waits for item 81.
-
-Likely ingredients, not checked: `ExpFamilyProj.Against` and `ExpWeight.expWT` for the densities,
-`ExpWeight.log-expW-eq` for their logarithms, and `SignedExpect.Ex∞-mono` for the bound.
+The Gaussian family with known variance at every η, in `Continuous/ExpFamilyGauss`.  Z(η) = ∫ e^{ηx − x²/2} dx =
+e^{η²/2} Z(0), by completing the square.  The translation invariance it needs is proved (`RealShift.∫-shiftR`).  Then
+identify P_η with N(η, 1) (`GaussShift`).  The family is `ExpFamily.gaussFam`, so far only known at η = 0.  With item 61
+this gives KL(N(μ,1) ‖ N(0,1)) = μ²/2.
 
 ## The other items
 
@@ -41,16 +38,13 @@ Likely ingredients, not checked: `ExpFamilyProj.Against` and `ExpWeight.expWT` f
   `ExpFamilyPost.posterior-data-sufficient` and its normalised form.  The affine relation is a hypothesis here; 64
   supplies it.
 - **66 `Continuous/ExpSieve`.**
-  (a) If two normalised densities are e^{f}, e^{g} against the same base and |f − g| ≤ ε pointwise, their KL divergence
-  is at most ε; if only the exponents before normalisation are within ε, it is at most 2ε.
+  (a) is done (`ExpSieve`; see the table below).
   (b) The polynomial family on [0, 1], T(x) = (x, …, x^k) against the uniform law (moments: `UniformMomentN`), with 62
   specialised to it.
   With (a), a Bernstein theorem gives density approximation without a rate: a density with uniformly continuous
   logarithm on [0, 1] is a limit, in KL, of polynomial exponential families.  This is Barron and Sheu's subject and is
   stated and proved here.  The Bernstein theorem itself comes from `UAT.Poly.Bernstein` through 81.  Without 81 it can
   be proved here from n coin flips and `WeakLaw.chebyshev`, at the price of a second proof.
-- **79 `Continuous/ExpFamilyGauss`.**  Z(η) = ∫ e^{ηx − x²/2} dx = e^{η²/2} Z(0), by completing the square.  The
-  translation invariance it needs is proved (`RealShift.∫-shiftR`).  Then identify P_η with N(η, 1) (`GaussShift`).
 - **80 Exp(λ) for 0 < λ < ∞.**  `ExpFamily.ExpRate` takes a rate with a reciprocal and natural bounds.  `LogRecip.recC-mul`
   gives the reciprocal and `ExpWeight.bnd-natE` the bounds, so this is an instantiation.
 - **81 The signed values as a field of `agda-reals`.**  `Data.Real.Abstract` there is about ordinary setoids at any
@@ -143,7 +137,7 @@ densities, not moved code.
 - **The posterior of 60 as a conditional of the joint law.**  60 proves the density form of Bayes' rule.  A family as a
   kernel Θ ⇒ T X can now be built with `KernelScale._⊙_` (plan 08), but conditioning on the data needs disintegration.
 
-## Done: items 56–62 (56–60 on 2026-11-06, 61 and 62 on 2026-12-24)
+## Done: items 56–62 and 66 (a) (56–60 on 2026-11-06, the rest on 2026-12-24)
 
 | Item | Module | Result |
 |---|---|---|
@@ -154,9 +148,10 @@ densities, not moved code.
 | 60 | `Continuous/ExpFamilyPost` | conjugate updating and Bayesian sufficiency for continuous parameters, also normalised |
 | 61 | `Continuous/ExpFamilyKL` | KL(P_{η₁} ‖ P_{η₂}) = A₂ − A₁ − ⟨η₂ − η₁, E_{η₁}[T]⟩; A₁ + ⟨η₂ − η₁, E_{η₁}[T]⟩ ≤ A₂ |
 | 62 | `Continuous/ExpFamilyProj` | D(P ‖ P_η) = D(P ‖ P*) + D(P* ‖ P_η) when E_{P*}[T] = E_P[T], so P* is the closest member |
+| 66 (a) | `Continuous/ExpSieve` | KL ≤ ε for normalised densities e^{f}, e^{g} with f − g ≤ ε; \|log Z_f − log Z_g\| ≤ ε; KL ≤ 2ε before normalisation |
 
 Helpers: `ExpWeightAlg`, `ExpFamilyAlg`, `ExpFamilyAux`, `ExpFamilyPostAlg`, `ExpFamilyPostAux`,
-`ProdReweight`, `ExpFamilyKLAlg`, `ExpFamilyProjAux`.  Each module checked in 14 s or less with dependencies built.  The full log of the round is in the
+`ProdReweight`, `ExpFamilyKLAlg`, `ExpFamilyProjAux`, `ExpSieveAlg`.  Each module checked in 14 s or less with dependencies built.  The full log of the round is in the
 history of this file (commit `29c73c6`).
 
 ## Conventions

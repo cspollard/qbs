@@ -3,7 +3,8 @@
 -- The order on the signed values `Sg` of `SignedOmega.Bounded` over any ω-semiring (plan 08, item 78):
 --   * `x ≤S y`, the cross-added inequality pos x + neg y + k ≤ pos y + neg x + k with a finite witness k (as
 --     `SignedInf._≤∞_`);
---   * `≃⇒≤S`, `≤S-refl`, `≤S-trans`, `≤S-resp` (along ≃), `≤S-antisym`, bundled as `≤S-isPartialOrder`.
+--   * `≃⇒≤S`, `≤S-refl`, `≤S-trans`, `≤S-resp` (along ≃), `≤S-antisym`, bundled as `≤S-isPartialOrder`;
+--   * `+S-mono-≤`: sums are monotone.
 -- Route: transitivity has the witness k₁ + k₂ + pos y + neg y of `Signed.≃-trans`, finite since y is; `≤S-antisym`
 -- adds the two witnesses.  The algebra is by the ring solver over the abstract semiring.
 module QBS.Analysis.SignedOrder where
@@ -19,7 +20,7 @@ open import QBS.Analysis.SignedOmega using (module Bounded)
 module SignedOrder (A : OmegaSemiring (L.suc L.zero)) where
   open OmegaSemiring A renaming (Carrier to ∣A∣)
   open import Algebra.Solver.Ring.NaturalCoefficients.Default commutativeSemiring
-  open Bounded A using (Bnd; finite; Sg; _≃_; mk≃; ≃-refl; ≃-sym; Sgˢ)
+  open Bounded A using (Bnd; finite; Sg; _≃_; _+S_; mk≃; ≃-refl; ≃-sym; Sgˢ)
   open SubSemiring finite using (Is-+)
   open Sg
 
@@ -54,6 +55,16 @@ module SignedOrder (A : OmegaSemiring (L.suc L.zero)) where
 
   ≤S-resp : ∀ {x x′ y y′} → x ≃ x′ → y ≃ y′ → x ≤S y → x′ ≤S y′
   ≤S-resp ex ey h = ≤S-trans (≃⇒≤S (≃-sym ex)) (≤S-trans h (≃⇒≤S ey))
+
+  private
+    mono-shuffle : ∀ a b c d k l → (a + c) + (b + d) + (k + l) ≈ (a + b + k) + (c + d + l)
+    mono-shuffle = solve 6 (λ a b c d k l → (a :+ c) :+ (b :+ d) :+ (k :+ l) := (a :+ b :+ k) :+ (c :+ d :+ l)) refl
+
+  -- sums are monotone, with the sum of the witnesses
+  +S-mono-≤ : ∀ {x x′ y y′} → x ≤S x′ → y ≤S y′ → x +S y ≤S x′ +S y′
+  +S-mono-≤ {x} {x′} {y} {y′} (mk≤S k₁ f₁ e₁) (mk≤S k₂ f₂ e₂) = mk≤S (k₁ + k₂) (Is-+ f₁ f₂)
+    (≤-trans (≤-reflexive (mono-shuffle (pos x) (neg x′) (pos y) (neg y′) k₁ k₂))
+      (≤-trans (+-mono e₁ e₂) (≤-reflexive (sym (mono-shuffle (pos x′) (neg x) (pos y′) (neg y) k₁ k₂)))))
 
   private
     -- adding a further witness on the right, or on the left

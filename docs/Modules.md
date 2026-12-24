@@ -9,7 +9,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 188 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS` | 190 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
 | `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
@@ -226,7 +226,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Analysis.Signed` | 244 |  | Signed values: the ring of differences of "finite" elements of a commutative semiring. |
 | `QBS.Analysis.SignedIntegral` | 181 | lem | The integral of signed functions against a measure, with values in the signed ring of `Analysis/Signed`. |
 | `QBS.Analysis.SignedOmega` | 48 |  | Signed values over an `OmegaSemiring` (for the extended non-negative reals): the "finite" elements are those bounded by a natural number, and `Analysis/Signed` gives the ring of their differences. |
-| `QBS.Analysis.SignedOrder` | 76 |  | The order on the signed values `Sg` of `SignedOmega.Bounded` over any ω-semiring (plan 08, item 78): * `x ≤S y`, the cross-added inequality pos x + neg y + k ≤ pos y + neg x + k with a finite witness k (as `SignedInf.... |
+| `QBS.Analysis.SignedOrder` | 87 |  | The order on the signed values `Sg` of `SignedOmega.Bounded` over any ω-semiring (plan 08, item 78): * `x ≤S y`, the cross-added inequality pos x + neg y + k ≤ pos y + neg x + k with a finite witness k (as `SignedInf.... |
 | `QBS.Analysis.TailFTC` | 195 |  | A derivative-free fundamental theorem of calculus in tail form (part 1: the algebra). |
 | `QBS.Analysis.TailFTCLip` | 116 |  | A tail-form fundamental theorem of calculus with Lipschitz errors (part 1: the algebra). |
 | `QBS.Analysis.Tensor` | 120 | lem | The product of two measures, integrated in either order, and Fubini's theorem: the two iterated integrals agree. |
@@ -281,6 +281,8 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.ExpMeasure` | 194 | lem | The exponential `ExpM μ = Σₙ (1/n!) μⁿ` of an s-finite measure μ on X, a measure on the finite sequences `ListQ X` (plan 08, item 68): * `layer μ n`, the term (1/n!) μⁿ pushed to sequences, with its integrals `layer-∫... |
 | `QBS.Continuous.ExpRateInt` | 153 | lem | `∫₀^∞ e^{−λx} dx = 1/λ` for every rate λ with a reciprocal, from the tail FTC (`Continuous/TailFTCHalfLine`) with `G = c e^{−λx}`. |
 | `QBS.Continuous.ExpRateMoment` | 258 | lem | All polynomial moments of the exponential with a rate λ (any rate with a reciprocal): `∫₀^∞ xⁿ e^{−λx} dx = cⁿ⁺¹ n!`, where `c` is the reciprocal of the rate (`l c ≈ 1`, `l ≤ natE (suc μ)`, `c ≤ natE (suc ν)`). |
+| `QBS.Continuous.ExpSieve` | 359 | lem | KL divergence from a sup-norm error in the exponent (plan 07, item 66 (a)). |
+| `QBS.Continuous.ExpSieveAlg` | 43 |  | Ring algebra for the KL divergence from a sup-norm error (plan 07, item 66 (a); used by `Continuous/ExpSieve`). |
 | `QBS.Continuous.ExpWeight` | 229 | lem | Exponential weights of signed values and signed tests (used by `Continuous/ExpFamily`). |
 | `QBS.Continuous.ExpWeightAlg` | 79 |  | Multiplicative cancellation and rearrangement identities for exponential weights (used by `Continuous/ExpWeight`), over an abstract commutative monoid. |
 | `QBS.Continuous.ExtNatModel` | 23 | lem | The continuous model instantiated at the extended naturals: the hypotheses of the model are satisfiable. |

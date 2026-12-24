@@ -128,6 +128,8 @@ import QBS.Continuous.UniformVariance as UniformVariance
 import QBS.Continuous.ExpFamilyKL as ExpFamilyKL
 -- The member of the family with matching moments is the closest one in KL divergence.
 import QBS.Continuous.ExpFamilyProj as ExpFamilyProj
+-- A sup-norm error ε in the exponent gives KL divergence at most ε, or 2ε before normalisation.
+import QBS.Continuous.ExpSieve as ExpSieve
 
 ------------------------------------------------------------------------
 -- Poisson processes (continuous model)
