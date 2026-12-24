@@ -6,7 +6,7 @@ what weighted simulated samples estimate.  Item numbers continue plan 07 (last: 
 
 **Status:** done 2026-12-23: items 67–78 (requests 1–5) and the close (order of work, step 4); 2026-12-24: one import and
 easier interfaces (log, "Outcome, use from outside"), merged into `main`
-(cspollard/qbs#1).  The reply to `agda-hep` is
+(cspollard/qbs#1), and selection of points with some small lemmas (cspollard/qbs#2, `Continuous/PoissonSelect`).  The reply to `agda-hep` is
 drafted in [08-reply.md](08-reply.md) and not sent.  Request 6 stays deferred (below).
 
 ## Tracker

@@ -2,7 +2,7 @@
 
 Exponential families in the continuous model, the KL divergence inside them, and the statistical half of the PAIRS
 theorem of Wehenkel, Kagan, Heinrich and Pollard (2026).  The half about embedders belongs in `agda-nn`, the library
-split off from `agda-MLIR` (its `UAT.*` modules are the start of it).  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md)
+split off from `agda-MLIR` on 2026-12-24.  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md)
 has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
 **Status (2026-12-24):** items 56–62, 66 (a), the families of 66 (b) and part 1 of its density theorem are done, and so is 79.
@@ -30,7 +30,20 @@ theorem needs it.
 
 ## Next: item 65, an affine embedder is sufficient at every N
 
-See the list below.  It is small, needs nothing new, and is the statistical end of the PAIRS theorem.
+It is small, needs nothing new, and is the statistical end of the PAIRS theorem.
+
+**Statement.**  Let t* have k components and the embedder t_ω have m, both finite at every point, and suppose
+t*(x) ≈V A *Mv t_ω(x) +V b at every x, for a k × m matrix A and a vector b.  If two data sets of the same size N have
+Σᵢ t_ω(xᵢ) ≈V Σᵢ t_ω(x′ᵢ), their posteriors agree (`≈ᴹ`), for every N and every conjugate prior; and so do the normalised ones.
+The affine relation is a hypothesis here, and item 64 supplies it.
+
+**Proof.**
+1. Over any commutative ring: `sumV (λ i → A *Mv y i +V b) ≈V A *Mv sumV y +V N b`, with N b the N-fold sum of b.  By
+   `SgLinAlg.Σ-+`, `Σ-scale`, `Σ-swap`; `ExpFamAlg.·-sumV` is the same computation for one row.
+2. So equal sums of t_ω give equal sums of t*, by congruence of `*Mv`.  Equal sizes are needed for the term N b.
+3. `ExpFamilyPost.Posteriors.posterior-data-sufficient`, with `statAt` for the statistic at a data point.
+4. The normalised form for `likData` does not exist yet: `posterior-sufficient-norm` is about `likWeight`.  It is
+   `ExpFamilyPostAux.norm-cong` applied to step 3.
 
 ## Waiting: item 66 (b), density theorem, part 2
 
@@ -47,16 +60,12 @@ Bernstein theorem giving `PolyApprox f` for uniformly continuous f, including th
 
 ## The other items
 
-- **65 `Inference/PairsTheorem`.**  If t* ≈ A t_ω + b pointwise, then data sets of the same size N with equal
-  Σᵢ t_ω(xᵢ) have equal posteriors, at every N.  Proof: Σᵢ t*(xᵢ) = A Σᵢ t_ω(xᵢ) + N b, then
-  `ExpFamilyPost.posterior-data-sufficient` and its normalised form.  The affine relation is a hypothesis here; 64
-  supplies it.
 - **80 Exp(λ) for 0 < λ < ∞.**  `ExpFamily.ExpRate` takes a rate with a reciprocal and natural bounds.  `LogRecip.recC-mul`
   gives the reciprocal and `ExpWeight.bnd-natE` the bounds, so this is an instantiation.
 - **81 The signed values as a field of `agda-reals`.**  `Data.Real.Abstract` there is about ordinary setoids at any
   universe level, imports only the standard library, and mentions no ℚ.  So `Sg` can be made an instance directly, with
   no map to Bishop's reals and no conversion between ℚ and ℚᵘ.
-  Tested on 2026-12-24, on copies of `agda-reals` 16bace1 and `agda-MLIR` e855eca: given `IsOrderedHeytingField`,
+  Tested on 2026-12-24, on copies of `agda-reals` 16bace1 and `agda-MLIR` e855eca (before `agda-nn` was split off): given `IsOrderedHeytingField`,
   `IsPseudoOrderedLattice` and `IsArchimedean` for `Sg` as hypotheses, `bernstein` typechecks at `Sg`.
   To prove: those three structures.  The ring is done (`Signed.isCommutativeRing`), and `LogRecip.recC-mul` and
   `MonusAlg.cut-total` should give inverses and comparison.  The strict order (not y ≤ x), the lattice and the
@@ -104,14 +113,14 @@ either: with 𝒳 = [0, 1] ∪ {10}, t*(x) = x on [0, 1] and t*(10) = 11, the pa
 and a 10, against ten 1s).  𝒳 must be connected.  The paper uses this in step 3(d) without listing it among its
 assumptions (v2, Appendix A); a box is connected, so 64 is safe.
 
-**What `agda-MLIR` already has**, and how it bears on this plan:
+**What `agda-nn` already has** (`UAT.Link.*` is in `agda-MLIR`), and how it bears on this plan:
 
 | Theorem there | Says | Bearing |
 |---|---|---|
 | `UAT.Set.relu-deep-sets`, `UAT.SetD.relu-deep-setsᵈ` | deep sets ρ(Σᵢ φ(xᵢ)) approximate every uniformly continuous symmetric function of N points in a box | for each fixed N, with a latent dimension that grows with N; PAIRS is the case where one finite-dimensional φ is exact for every N |
 | `UAT.Link.Set` | the same for the compiled networks | 64 can be stated for them |
 | `UAT.ReLU.Box.relu-uat-box-log` | ReLU networks approximate uniformly continuous scalar functions on a box | an approximate form of the paper's assumption (A1) |
-| `UAT.Poly.Bernstein.bernstein` | polynomials are uniformly dense on [0, 1]ᵈ | the approximation half of 66 |
+| `UAT.Poly.Bernstein.bernstein` | polynomials are uniformly dense on [0, 1]ᵈ | the approximation half of 66 (b); its polynomials are not written with coefficients ([what is left](../OtherLibrariesPlan.md#from-bernsteins-theorem-to-the-density-theorem)) |
 
 **Should any of it move to `qbs`?**  No.  The candidates are all analysis over an ordered field, so they belong lower
 down, in `agda-reals`, where both `agda-nn` and (through 81) `qbs` can use them:

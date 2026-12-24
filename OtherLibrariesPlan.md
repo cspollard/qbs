@@ -1,6 +1,6 @@
 # The other libraries, and how `qbs` should use them
 
-Date: 2026-12-24, read against `agda-logic` 9b4f95f, `agda-reals` b91b5f7, `agda-nn` b7cb3f3 and `agda-MLIR` 2ee0592.
+Date: 2026-12-24, read against `agda-logic` 9b4f95f, `agda-reals` b91b5f7, `agda-nn` 2bc663e and `agda-MLIR` 766cafa.
 "Tested" means that Agda (or the command in question) was run; everything else was read from the sources.
 
 **Status**
@@ -8,9 +8,12 @@ Date: 2026-12-24, read against `agda-logic` 9b4f95f, `agda-reals` b91b5f7, `agda
 | Split | State | Left to do |
 |---|---|---|
 | `agda-logic` out of `agda-reals` | **done**: published, CI passes, and `agda-reals` uses it as the submodule `lib/agda-logic` | nothing |
-| `agda-nn` out of `agda-MLIR` | **done**: published, and `agda-MLIR` uses it as the submodule `lib/agda-nn` | see that the CI of `agda-MLIR` passes on 2ee0592 |
+| `agda-nn` out of `agda-MLIR` | **done**: published, and `agda-MLIR` uses it as the submodule `lib/agda-nn` | nothing: CI passed on 2ee0592 |
 
 `qbs` has nothing to do for either.  Its next item is in [TODO.md](TODO.md).
+
+**These notes age quickly.**  All of these libraries are being worked on, and may have changed substantially since the
+commits above.  Do [Refreshing the dependencies](#refreshing-the-dependencies) before relying on a statement here.
 
 | Question | Section |
 |---|---|
@@ -19,6 +22,7 @@ Date: 2026-12-24, read against `agda-logic` 9b4f95f, `agda-reals` b91b5f7, `agda
 | Which code moves, and when? | [What moves where](#what-moves-where), [Order](#order) |
 | Should `qbs` use `agda-reals`? | [What `qbs` could use](#what-qbs-could-use) |
 | What is in `agda-reals` today? | [What `agda-reals` offers](#what-agda-reals-offers) |
+| How do I bring this up to date? | [Refreshing the dependencies](#refreshing-the-dependencies) |
 | How was `agda-nn` split off, and how is its pin moved? | [Splitting off agda-nn](#splitting-off-agda-nn) |
 
 ## The chain
@@ -175,6 +179,29 @@ Weak points, from its own audit (2026-12-22):
 - Bishop's reals have two exponentials not proved equal, and only the categorical one has a logarithm.
 - No test shows that a real number can be computed.
 - There is no integration theory.
+
+## Refreshing the dependencies
+
+To do before the next piece of work that touches another library.
+
+1. **Fetch each repository and compare** with the commits at the top of this file: `git fetch`, then `git log <commit>..origin/main`
+   and the open pull requests.  Look for:
+   - lemmas upstreamed from `agda-nn` or `agda-MLIR`, into `agda-reals` or into `qbs`.  They were announced on 2026-12-24, but
+     had reached no `main` by the last fetch that day;
+   - whether `UAT.Poly.Bernstein` and `UAT.Base` have moved to `agda-reals` (steps 3 and 4 of the [order](#order)), which is
+     what item 66 (b) waits for;
+   - renamed modules, and changes to `Data.Real.Abstract`, on which item 81 is built.
+2. **If lemmas came into `qbs`**, check them for overlap with what is here: signed order (`Analysis/SignedOrder`), finite sums
+   (`Analysis/SgLinAlg`), dyadic tolerances (`ExpFamilyDense.tol`), e^{−a} e^{a} = 1 (private in `ExpFamilyDense`, and again in
+   `ExpFamilyGauss`).
+3. **Pins.**  `agda-nn` and `agda-MLIR` pin `agda-reals` at 8ef11fb, 56 commits behind its `main`.  Moving that pin is their
+   work, not `qbs`'s.
+4. **Agda and the public libraries.**  `qbs` uses Agda 2.7.0.1, the standard library v2.3 and `agda-categories` v0.3.0.  On
+   2026-12-24 the latest releases were Agda 2.9.0, standard library v2.4.1 and `agda-categories` v0.3.0.  Nobody has tried `qbs` with the newer ones.
+   Upgrade all the libraries together or none, since one project cannot mix two versions; make it a separate task, on a
+   branch, with a full cold check.
+   The versions are named in `README.md`, `Makefile` and both files of `.github/workflows/`.
+5. **Update this file**: the commits at the top, the states in the tables, and the order.
 
 ## Splitting off agda-nn
 

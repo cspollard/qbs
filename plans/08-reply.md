@@ -1,6 +1,6 @@
 # Draft reply to `agda-hep` (not sent)
 
-Your requests 1–5 are proved on the branch `dev/for-hep` of `qbs`; request 6 is deferred.  All modules are `--safe`,
+Your requests 1–5 are proved on `main` of `qbs`; request 6 is deferred.  All modules are `--safe`,
 have no postulates, and take excluded middle as a parameter (`lem₁`, or `lem` where noted).  `qbs` sets
 `--lossy-unification`.  Module names below are under `QBS.`.  `QBS.Example.PoissonModel` runs one counting experiment
 through the interfaces, unbinned and binned.
@@ -92,7 +92,7 @@ with `ratℚ-0`, `-1`, `-+`, `-neg`, `-*`, `-mono`, `-reflect`, `-injective`.  T
 | `exp⁻-0`, `exp⁻-+` | `NegExp.negExp-zero`; `NegExpAdd.negExp-⊕`, with no bound |
 | `Exp-cong`, `Exp-density` | `ExpM-cong`, `ExpM-density` |
 | `PPP-prob` | `PPP-prob`, with `Finite v` as `v ⊑ natE N` for some `N` |
-| `PPP-select` | `PPP-map` along `X ⇒ Y + 1`, `PPP-split`, `PPP-prob`; we have not tried it |
+| `PPP-select` | `PoissonSelect.PPP-select`, and `PPP-selectM` with the two measures constructed (your pull request, cspollard/qbs#2) |
 
 ## Open questions
 
@@ -100,6 +100,4 @@ Your answers to our three (`ℚ`; a partition as a map to a finite set; 3 or 4 f
 
 1. Your spaces are `DiscQ (List X)`, ours `ListQ (DiscQ X)`.  We have no morphisms between the two and have not checked
    that both directions exist.  Do you want us to do this?
-2. `PPP-select` as a library theorem (a partial map of the points of a Poisson process): would that help, or is it
-   yours to prove?
-3. Which hypothesis suits your `Finite`?  Ours is "at most some natural number", a `Σ`.
+2. Which hypothesis suits your `Finite`?  Ours is "at most some natural number", a `Σ`.
