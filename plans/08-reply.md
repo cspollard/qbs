@@ -5,6 +5,13 @@ have no postulates, and take excluded middle as a parameter (`lem₁`, or `lem` 
 `--lossy-unification`.  Module names below are under `QBS.`.  `QBS.Example.PoissonModel` runs one counting experiment
 through the interfaces, unbinned and binned.
 
+**One import.**  `open import QBS.Poisson`, then `open Poisson lem₁`, brings every name below into scope, with the
+vocabulary of `qbs` they need (`QBS`, `Hom`, `_×Q_`, `∫ᴹ`, `_≈ᴹ_`, `reweightPre`, `fixH`, …).  `Measureˢ X` is the type of
+s-finite measures on `X`, `Prob X` that of probability measures.  Arithmetic is not opened, because its names clash with
+the standard library's: `open Values using (_≈_; _*_; refl; …)` for `[0,∞]`, `open Signed using (…)` for signed values.
+The module names below say where each proof is; you need not import them, except `Analysis.SignedOrder` and `LogRat`
+(section 5).
+
 ## 1. The Poisson process and its density
 
 As in your prototype, in three modules.  We restated every public name of the prototype with its own type and proved it
@@ -23,6 +30,10 @@ from the library; that module typechecks.  To port:
 All other names and types are unchanged.  New: `ExpM-cong`, `PPP-map`, `PPPᵖ` (the process as a probability measure,
 for `μ` of bounded mass), `nilH`, `consH`, `_++_`.
 
+Data as points of `ListQ X` (`Continuous.ListEntries`): `fromList` from a list, `tupleL n x` from `x : Fin n → ∣ X ∣`,
+with `prodL-fromList` and `prodL-tupleL` for the product over the entries; `lengthL`, `entryL`, and `tupleL-entryL`
+(every sequence is the tuple of its entries).
+
 ## 2. Kernels and the likelihood as a function of `θ`
 
 - `Continuous.PoissonKernel`: `ExpK K`, `PPPK K : Θ ⇒ T (ListQ X)` for `K : Θ ⇒ T X`, with `ExpK-at`, `PPPK-at`.
@@ -31,7 +42,8 @@ for `μ` of bounded mass), `nilH`, `consH`, `_++_`.
   morphism), with `LK-at`, `PPP-likelihoodK` at each `θ`, `PPP-joint` for an s-finite prior, and `likAt`,
   `posteriorPPP`, `bayesPPP` for a probability prior and a normaliser `n` with `(∫ likAt dp) · n ≈ 1`.
 
-`LK` is abstract (comparing its unfolding does not finish): rewrite with `LK-at`.
+`LK` is abstract (comparing its unfolding does not finish): rewrite with `LK-at`, or with `LK-value`, which writes the
+value out as `negExp (∫ g(θ , ·) dρ) * prodL (g(θ , ·)) xs`.
 
 ## 3. Superposition, restriction, counts
 
@@ -40,10 +52,12 @@ for `μ` of bounded mass), `nilH`, `consH`, `_++_`.
   entries).  It is false without symmetry.
 - `PoissonRestrict.PPP-restrict`: the points in `A : X ⇒ BoolQ` and outside it are independent, at any mass.
   `PPP-filter`, one side alone, needs the other side to have bounded mass.
-- `PoissonDist.count-law`, `counts-joint`, `count-mean`, `count-var`; `counts-Indep` for bounded mass.
-  A partition is a map `c : X ⇒ FinQ k` (not `Fin k`; `FinQ k` is the coproduct of `k` points), used through
-  `PoissonPartition.{cell c, cell-disjoint c, cell-covers c}`.  Your `landing : X → Maybe (Fin n)` is the case
-  `k = n + 1`, after numbering `nothing`; we have not written that conversion.
+- `PoissonDist.count-law`, `count-mean`, `count-var`: the number of points.
+- `PoissonBinned`: a partition is a map `c : X ⇒ FinQ k` (not `Fin k`; `FinQ k` is the coproduct of `k` points).
+  `counts-joint-bins c μ ns` is the binned likelihood, `∏ᵢ e^{−lᵢ} lᵢ^{nᵢ}/nᵢ!` with `lᵢ = binMean c μ i`;
+  `counts-law-bins` is the law of the vector of counts; `counts-Indep-bins` needs bounded mass.  Your
+  `landing : X → Maybe (Fin n)` is the case `k = n + 1`, after numbering `nothing`; we have not written that
+  conversion.
 
 ## 4. Campbell's formulas
 

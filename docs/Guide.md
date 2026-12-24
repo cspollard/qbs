@@ -261,6 +261,9 @@ intensity `μ` is the measure `PPP μ = e^{−μ(X)} Σₙ μⁿ/n!` on it (`Con
 `Continuous.PoissonProcess`). Nothing is quotiented by permutations: a statement that needs the order to be irrelevant
 assumes a symmetric test.
 
+One import brings all of this into scope: `open import QBS.Poisson`, then `open Poisson lem₁`. Arithmetic is kept in the
+submodules `Values` (`[0,∞]`) and `Signed`, because its names clash with the standard library's.
+
 `Example.PoissonModel` is one experiment with signal `s` and background `b` against a base measure `ρ`, and a signal
 strength `m θ`. The intensity is one morphism on `Θ × X`:
 
@@ -290,7 +293,7 @@ It is the density of the process against `ExpM ρ`, the same reference measure f
 so Bayes' rule applies to it at fixed data (`posteriorPPP`, `bayesPPP` of `Inference.PoissonLikelihood`).
 
 **Binned.** A binning is a map `c : X ⇒ FinQ k`. The counts in the bins are independent Poisson variables with means
-`m(θ) Sᵢ + Bᵢ` (`Inference.PoissonDist.counts-joint`):
+`m(θ) Sᵢ + Bᵢ` (`Inference.PoissonBinned.counts-joint-bins`):
 
 ```agda
 -- from: src/QBS/Example/PoissonModel.agda
@@ -313,7 +316,8 @@ The factor can be 0 or ∞ (a bin of `ρ`-measure 0 or ∞); the identity still 
 |---|---|
 | the likelihood of any `g : Θ × X ⇒ WQ`, the joint law with a prior, Bayes' rule | `Inference.PoissonLikelihood` |
 | `PPP` of a kernel; a kernel with a density | `Continuous.PoissonKernel`, `KernelScale` |
-| the number of points; counts in the cells of a partition | `Inference.PoissonDist` |
+| the number of points; counts in the cells of a partition; the same for a map `c : X ⇒ FinQ k` | `Inference.PoissonDist`, `PoissonBinned` |
+| a sequence from its entries or from a list; its length | `Continuous.ListEntries` |
 | restriction to a set or a partition; splitting by side; superposition (symmetric tests) | `Continuous.PoissonRestrict`, `PoissonPartition`, `PoissonSplit`, `PoissonSuper` |
 | mean and covariance of `Σᵢ f(xᵢ)` (Campbell), also with signed weights | `Continuous.PoissonSum`, `Campbell` |
 | rationals as signed values | `Continuous.RationalSigned` |

@@ -54,7 +54,7 @@ Files live under `src/QBS/`. Roughly, each area builds on those above it in this
 | Information | `Continuous/Entropy`, `KLDiv`, `InfoProduct`, `SignedVar` | Variance, entropy and KL divergence. |
 | Examples | `Example/` | Programs in `do`-notation, conditioning, Bayes' rule, copy-and-paste set-ups (`Recipes`), a counting experiment (`PoissonModel`). |
 
-[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 399 modules; the
+[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 402 modules; the
 one-line index is [docs/Modules.md](docs/Modules.md).
 
 ## Headline results
@@ -109,7 +109,7 @@ Poisson processes:
 - Points in disjoint regions are independent Poisson processes (`Continuous.PoissonSplit`, `PoissonRestrict`,
   `PoissonPartition`); superposition, for tests that ignore the order of the points (`PoissonSuper`).
 - The number of points is Poisson, and counts in bins are independent: the binned likelihood
-  (`Inference.PoissonDist.counts-joint`).
+  (`Inference.PoissonDist.counts-joint`; for a map to a finite set of bins, `Inference.PoissonBinned`).
 - Campbell's formulas for the mean and covariance of `Σᵢ f(xᵢ)`, and the case of signed weights
   (`Continuous.Campbell`).
 - A worked example: one counting experiment unbinned and binned, where binning loses nothing for an intensity that
@@ -130,7 +130,8 @@ Information quantities:
 - For the abstract statement of probability: `Statistical.agda` and `IsStatisticalQBSLike.agda`.
 - For the continuous construction: `Continuous/FairCoin.agda`, then `Continuous/Uniform.agda`.
 - For statistics: `Inference/Frequentist.agda` and `Inference/Bayesian.agda`.
-- For likelihoods of counting experiments: `Example/PoissonModel.agda`.
+- For likelihoods of counting experiments: `Example/PoissonModel.agda`. One import, `QBS.Poisson`, brings in the
+  public names.
 - For tasks ("how do I condition on data?"): [docs/Guide.md](docs/Guide.md).
 
 ## Documentation

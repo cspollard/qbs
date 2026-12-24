@@ -18,8 +18,8 @@ instantiated inside Agda itself.
 
 | Parameter | Statement | Where |
 |---|---|---|
-| `lem : LEM₀` | `∀ (P : Set) → P ⊎ (P → ⊥)` | about 90 modules: most of `Analysis/` that is not pure algebra, `Borel/PiLambda`, `Borel/Lead`, the older half of `Continuous/*` |
-| `lem₁ : LEM₁` | the same at `Set₁` | 144 modules: almost all of `Inference/` (44 of 45) and most of `Continuous/` (92 of 133), plus `Analysis/{CutSum, CoinIntegral, Functional, Riesz}`, `Model/AdditiveSemiring`, `Example/{Probability, Recipes}`. See below |
+| `lem : LEM₀` | `∀ (P : Set) → P ⊎ (P → ⊥)` | 82 modules: most of `Analysis/` that is not pure algebra, `Borel/PiLambda`, `Borel/Lead`, the older half of `Continuous/*` |
+| `lem₁ : LEM₁` | the same at `Set₁` | 200 modules: almost all of `Inference/` (57 of 61) and most of `Continuous/` (133 of 185), plus `Analysis/{CutSum, CoinIntegral, Functional, Riesz}`, `Model/AdditiveSemiring`, `Example/{PoissonModel, Probability, Recipes}`, and the entry points `Poisson` and `Index`. See below |
 | `lemOf` | `lem₁ ⇒ lem` (by `Lift`) | `Classical`; `lem₁` modules use it to open the `lem` modules |
 | `NormalizableSemiring.invertible?` | a decision `(Σ n, m·n ≈ 1) ⊎ ¬(…)` as a record field | `Model/Semiring.agda:47` (`InvDec`, :37), consumed in `Model/StatInstance.agda` |
 | `dec` argument to `Mask` | a decision procedure for a Borel set | `Analysis/Fun.agda` (`module Mask`) |
@@ -51,7 +51,7 @@ Two points about the form of `lem`:
 
 ## 2. The part with no classical hypotheses
 
-Of 399 modules, about 100 do not mention `lem` at all:
+Of 402 modules, about 110 do not mention `lem` at all:
 
 * the abstract layer: `Core`, `Category`, `Limits`, `Colimits`, `Complete`, `Exponential`, `Probes`,
   `Probability`, `Statistical`, `StatisticalLemmas`, `IsQBSLike`, `IsStatisticalQBSLike`, `Instance`;
@@ -165,17 +165,19 @@ use `lem`.
 
 These areas (`Continuous/Signed*`, `Continuous/{Entropy, KLDiv, InfoProduct, Log*, XLog}`, `Inference/Gauss*`,
 `Inference/{Frequentist, UniformExperiment}`; see `Interface.md`) all take `lem₁` and add few new uses of it.
-Most of the work is algebra over an abstract ω-semiring, which needs nothing. The direct uses are of three kinds.
+Most of the work is algebra over an abstract ω-semiring, which needs nothing. The uses are of four kinds.
 
 * **Is a value finite or infinite?** `Continuous/SignedInf` (`≃∞-trans`, `≤∞-trans`) and `SignedSq`
   (`sq-alg`, `sum-top`) split on `Bnd x` by `lem₁`. A value in `[0, ∞]` that is not bounded is `∞`, and
   the laws of `(−∞, ∞]` are proved by cases on that. `Continuous/MonusAlg.cut-total` compares any two lower reals
   (a rational in one but not the other), which truncated subtraction and Gibbs' inequality (`XLog`, `KLDiv`) use.
+* **The exponential of a sum.** `Analysis/NegExpAdd.negExp-zero-or-bounded` decides by `lem` whether `x` is bounded by a
+  rational, so that `e^{−(x+y)} = e^{−x} e^{−y}` holds with no bound. The splitting of a Poisson process rests on it.
 * **The logarithm.** `Continuous/LogCore` (with `LogRat`, `LogRecip`, `LogNeg`) proves `e^{log⁺ x} ≈ x` using
   near-suprema (`LowerRealsNear.near-sup-bnd`, §3.1) and decisions on membership of rationals. `SignedLog`,
   `Entropy`, `KLDiv` and `InfoProduct` inherit this.
-* **Everything else is inherited.** The Gaussian modules (`GaussScale`, `GaussShift`, `GaussVar*`), the variance
-  (`SignedVar`) and the frequentist layer pass `lem₁` on to the integral and the exponential. `Inference/Bayesian`
+* **Everything else is inherited.** The Poisson modules, the Gaussian modules (`GaussScale`, `GaussShift`,
+  `GaussVar*`), the variance (`SignedVar`) and the frequentist layer pass `lem₁` on to the integral and the exponential. `Inference/Bayesian`
   takes only a `NormalizableSemiring` (so `invertible?`, §3.5; `CoinBias` takes `lem₁` only in its `Additive` instance),
   and `Continuous/SignedVarRing` takes no hypothesis.
 

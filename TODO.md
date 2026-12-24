@@ -9,7 +9,7 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 
 ## Open
 
-- [ ] Poisson processes for `agda-hep` (plan 08, `plans/08-for-hep.md`): items 67–78 and the close are done. Left, in order: a green CI run on `dev/for-hep` (the first cold check of the new modules), then a pull request into `main`; send the reply drafted in `plans/08-reply.md`; refresh the `lem₁` breakdown in `docs/Classical.md` (its "144 modules" and "92 of 133" are stale); the follow-ups in the "Outcome, close" log (a module that re-exports the user-facing names, sequences from their entries and their length, `counts-joint` for a map `X ⇒ FinQ k`, `ListQ` of a discrete space against lists). Deferred there: symmetric tests determined by products `∏ g`, a central limit theorem, finitely supported measures over any commutative ring. Optional: move `IID.fⁿ` and `mapM-prodⁿ` to a lighter module (about 3 s and 440 MB per importer).
+- [ ] Poisson processes for `agda-hep` (plan 08, `plans/08-for-hep.md`): items 67–78 and the close are done. Merged into the local `main` on 2026-12-24 (pull request cspollard/qbs#1; pushing `main` closes it), and the interfaces have one import, `QBS.Poisson` (log, "Outcome, use from outside"). Left, in order: push, then send the reply drafted in `plans/08-reply.md`; `ListQ` of a discrete space against lists, if `agda-hep` wants it; implicit arguments that have to be passed by hand. Deferred there: symmetric tests determined by products `∏ g`, a central limit theorem, finitely supported measures over any commutative ring. Optional: move `IID.fⁿ` and `mapM-prodⁿ` to a lighter module (about 3 s and 440 MB per importer).
 - [ ] Small gaps noted in earlier items: `restrictM` (`Analysis/Restrict`) as a morphism of the continuous monad, like `scoreH`; Riesz for sub-probability measures (needs `μ-⊤ ≤ 1` in `BorelMeasure` and `mass` in place of `μ-⊤ ≈ 1` in `Daniell.Simple.∫-sconst`, `Ind`, `L-one`); disintegration along a continuous observation.
 - [ ] Exponential families and PAIRS (plan 07, `plans/ExpFam.md`): phase A (items 56–60) is done; items 61–66 (information geometry, Cauchy's functional equation, the PAIRS theorem, polynomial families) are not started. Left over from phase A, see "Out of reach" there: the Gaussian family at η ≠ 0, Exp(λ) for an arbitrary real rate, the N-draw results without finite statistics, the link from item 60 to `CondIID`.
 - [ ] Future directions (`plans/06-future-directions.md`, possibilities, not commitments): bias–variance decomposition and consistency; a higher-order showcase; a computable fragment; correctness of inference algorithms.
@@ -26,7 +26,7 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 
 - [ ] A small shared prelude for the import/open preamble repeated in `Inference/` and `Continuous/` (time its effect on check cost first).
 - [ ] Share `hp≤1`: near-identical copies in `Analysis/{GeometricNorm, TailFTC, Unbounded}` and `Continuous/{LebesgueInterval, UniformMomentN}`.
-- [ ] Importable entry points: `src/QBS.agda` exports nothing (qualified imports only) and reaches 229 of the 399 modules.
+- [ ] Importable entry points: `src/QBS.agda` exports nothing (qualified imports only) and reaches 232 of the 402 modules. For Poisson processes there is one: `QBS.Poisson`.
 
 ## The `simple` branch (future work, not the current focus)
 
@@ -39,6 +39,8 @@ Before merging: fill or drop the hole, port the discrete model, then the s-finit
 Newest first within each group.
 
 ### Poisson processes (plan 08, 2026-12-23)
+
+- [x] Use from outside (2026-12-24): DONE. One import (`QBS.Poisson`), sequences from their entries (`Continuous/ListEntries`), counts for a binning map (`Inference/PoissonBinned`), and the likelihood written out (`PoissonLikelihood.LK-value`).
 
 - [x] Close: DONE. A counting experiment unbinned and binned (`Example/PoissonModel`, with `Continuous/PoissonBins`, `Analysis/FinProducts`), the Guide section, and the draft reply (`plans/08-reply.md`).
 

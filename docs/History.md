@@ -512,5 +512,5 @@ witnesses `abstract`.
   continuous observation. [Still open.]
 - Riesz for sub-probability measures. [Still open.]
 - Signed values, higher moments, iid products, Gaussian, statistical models and estimators. [Done since: the signed
-  layer (`Continuous/Signed*`), moments, `Inference/Sampler`, Gaussians, KL divergence and entropy. Open: random
-  vectors, Fisher information, KL between Gaussians; see `plans/03-bayesian-frequentist.md`, "Directions".]
+  layer (`Continuous/Signed*`), moments, `Inference/Sampler`, Gaussians, KL divergence and entropy. Random
+  vectors: done in plan 05. Open: Fisher information, KL between Gaussians; see `plans/03-bayesian-frequentist.md`, "Directions".]

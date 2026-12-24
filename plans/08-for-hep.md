@@ -4,8 +4,9 @@ Goal: fill the requests that [`agda-hep`](https://github.com/cspollard/agda-hep)
 (2026-12-23).  They want the likelihood of a parameter θ as a density between two Poisson processes, and proofs of
 what weighted simulated samples estimate.  Item numbers continue plan 07 (last: 66).  Branch: `dev/for-hep`.
 
-**Status:** done 2026-12-23: items 67–78 (requests 1–5) and the close (order of work, step 4).  The reply to `agda-hep`
-is drafted in [08-reply.md](08-reply.md) and not sent.  Request 6 stays deferred (below).
+**Status:** done 2026-12-23: items 67–78 (requests 1–5) and the close (order of work, step 4); 2026-12-24: one import and
+easier interfaces (log, "Outcome, use from outside"), merged into the local `main`.  The reply to `agda-hep` is
+drafted in [08-reply.md](08-reply.md) and not sent.  Request 6 stays deferred (below).
 
 ## Tracker
 
@@ -249,3 +250,16 @@ Answered in their `docs/qbs-requests.md` (seen 2026-12-23): stdlib `ℚ`; a map 
     6. `∏ⁿ` has no public lemmas (they are now in `FinProducts`, with a bridge).
     7. Nothing relates `ListQ` of a discrete space to the discrete space on lists, which `agda-hep` would need.
     8. Implicit `{X}`, `{Θ}` have to be passed almost everywhere.
+- 2026-12-24: **Outcome, use from outside** (the follow-ups above).  CI passed on `8742b46`, the first cold check, and
+  the pull request into `main` is cspollard/qbs#1.  The work below came after
+  that run: all 402 modules check together with dependencies built, but there has been no cold check of it.
+  - 1: `QBS.Poisson`, one import for the public names.  The example now has one `QBS` import.  Arithmetic stays in the
+    submodules `Values` and `Signed`, since `refl`, `_+_`, … clash with the standard library.
+  - 2: `massP-reweight` and `LK-value` in `PoissonLikelihood`.
+  - 3: `Continuous/ListEntries`: `tupleL` (moved from `PoissonBins`), `fromList`, `lengthL`, `entryL`, their laws.
+  - 4: `Inference/PoissonBinned`: `binMean`, `counts-law-bins`, `counts-joint-bins`, `counts-Indep-bins` for
+    `c : X ⇒ FinQ k`, with no side conditions.
+  - 5, in part: `atQ-same`, `atQ-other`, and `countEvent-own` (the data lie in the event of their own counts).  The case
+    split on `BoolQ` is still private.
+  - Left: 6 (the bridge `∏ⁿ≈∏ᵛ` is re-exported), 7 (waits for `agda-hep`'s answer) and 8.
+  - Checked alone, dependencies built: `ListEntries` 8 s, `PoissonBinned` 12 s, `Poisson` 10 s, `PoissonModel` 13 s.
