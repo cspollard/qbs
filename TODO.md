@@ -26,7 +26,7 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 
 - [ ] A small shared prelude for the import/open preamble repeated in `Inference/` and `Continuous/` (time its effect on check cost first).
 - [ ] Share `hp≤1`: near-identical copies in `Analysis/{GeometricNorm, TailFTC, Unbounded}` and `Continuous/{LebesgueInterval, UniformMomentN}`.
-- [ ] Importable entry points: `src/QBS.agda` exports nothing (qualified imports only) and reaches 232 of the 402 modules. For Poisson processes there is one: `QBS.Poisson`.
+- [ ] Importable entry points: `src/QBS.agda` exports nothing (qualified imports only) and reaches 233 of the 403 modules. For Poisson processes there is one: `QBS.Poisson`.
 
 ## The `simple` branch (future work, not the current focus)
 
@@ -39,6 +39,8 @@ Before merging: fill or drop the hole, port the discrete model, then the s-finit
 Newest first within each group.
 
 ### Poisson processes (plan 08, 2026-12-23)
+
+- [x] Lemmas from `agda-hep` (2026-12-24): DONE. Keeping and relabelling the points (`Continuous/PoissonSelect`), `natE≈nat` for signed values, `rc-⊕-sub` and `rc-⊗ˡ`, and `uncurryDisc` for a morphism out of a discrete space with a parameter.
 
 - [x] Use from outside (2026-12-24): DONE. One import (`QBS.Poisson`), sequences from their entries (`Continuous/ListEntries`), counts for a binning map (`Inference/PoissonBinned`), and the likelihood written out (`PoissonLikelihood.LK-value`).
 
@@ -89,7 +91,7 @@ Newest first within each group.
 
 ## Compile time
 
-The pathologies that once made single modules take 10 to 70 minutes are fixed, and the lessons are the durable part of this section. The numbers are from 2026-10-25 to 2026-10-30 (117 modules); the library now has 399.
+The pathologies that once made single modules take 10 to 70 minutes are fixed, and the lessons are the durable part of this section. The numbers are from 2026-10-25 to 2026-10-30 (117 modules); the library now has 403.
 
 **Library-wide flag.** `qbs.agda-lib` has `flags: --lossy-unification` (sound; unification of `f a₁…aₙ =?= f b₁…bₙ` tries the arguments first). It took `SFiniteStrong` from 193 s to 5 s, `JSum` 140 s → 4 s, and made `SFiniteStat` check. One fallout: `SFiniteStrong.strength-assoc` needed an explicit implicit argument.  The library now depends on it:
 on 2026-11-06, a cold check without the flag stopped at the third module, `QBS.Limits`, with unsolved constraints

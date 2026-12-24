@@ -19,7 +19,7 @@ instantiated inside Agda itself.
 | Parameter | Statement | Where |
 |---|---|---|
 | `lem : LEM₀` | `∀ (P : Set) → P ⊎ (P → ⊥)` | 82 modules: most of `Analysis/` that is not pure algebra, `Borel/PiLambda`, `Borel/Lead`, the older half of `Continuous/*` |
-| `lem₁ : LEM₁` | the same at `Set₁` | 200 modules: almost all of `Inference/` (57 of 61) and most of `Continuous/` (133 of 185), plus `Analysis/{CutSum, CoinIntegral, Functional, Riesz}`, `Model/AdditiveSemiring`, `Example/{PoissonModel, Probability, Recipes}`, and the entry points `Poisson` and `Index`. See below |
+| `lem₁ : LEM₁` | the same at `Set₁` | 201 modules: almost all of `Inference/` (57 of 61) and most of `Continuous/` (134 of 186), plus `Analysis/{CutSum, CoinIntegral, Functional, Riesz}`, `Model/AdditiveSemiring`, `Example/{PoissonModel, Probability, Recipes}`, and the entry points `Poisson` and `Index`. See below |
 | `lemOf` | `lem₁ ⇒ lem` (by `Lift`) | `Classical`; `lem₁` modules use it to open the `lem` modules |
 | `NormalizableSemiring.invertible?` | a decision `(Σ n, m·n ≈ 1) ⊎ ¬(…)` as a record field | `Model/Semiring.agda:47` (`InvDec`, :37), consumed in `Model/StatInstance.agda` |
 | `dec` argument to `Mask` | a decision procedure for a Borel set | `Analysis/Fun.agda` (`module Mask`) |
@@ -51,7 +51,7 @@ Two points about the form of `lem`:
 
 ## 2. The part with no classical hypotheses
 
-Of 402 modules, about 110 do not mention `lem` at all:
+Of 403 modules, about 110 do not mention `lem` at all:
 
 * the abstract layer: `Core`, `Category`, `Limits`, `Colimits`, `Complete`, `Exponential`, `Probes`,
   `Probability`, `Statistical`, `StatisticalLemmas`, `IsQBSLike`, `IsStatisticalQBSLike`, `Instance`;

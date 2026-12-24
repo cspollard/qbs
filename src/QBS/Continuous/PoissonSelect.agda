@@ -16,7 +16,6 @@
 module QBS.Continuous.PoissonSelect where
 
 open import Function.Bundles using (Func; _⟨$⟩_)
-open import Data.Nat.Base using (ℕ)
 open import Data.Product.Base using (_,_; proj₁)
 open import Data.Sum.Base using (inj₁; inj₂)
 open import Relation.Binary.Bundles using (Setoid)
@@ -24,7 +23,7 @@ import Relation.Binary.Reasoning.Setoid as SetoidReasoning
 
 open import QBS.Core
 open import QBS.Category
-open import QBS.Limits using (_×Q_; fstQ; 1Q; !Q)
+open import QBS.Limits using (fstQ; 1Q; !Q)
 open import QBS.Colimits using (_+Q_; copair)
 open import QBS.BoolQ using (module BoolOn)
 open import QBS.Classical using (LEM₁; lemOf)
@@ -50,7 +49,7 @@ open import QBS.Continuous.PoissonSplit using (module PoissonSplit)
 module PoissonSelect (lem₁ : LEM₁) where
   open Lebesgue (lemOf lem₁) using (A)
   open OmegaSemiring A
-    using (_≈_; _≤_; _+_; _*_; 0#; 1#; refl; sym; trans; +-cong; +-identityˡ; +-identityʳ; *-cong; *-identityˡ;
+    using (_≈_; _+_; _*_; 0#; 1#; refl; sym; trans; +-cong; +-identityˡ; +-identityʳ; *-cong; *-identityˡ;
            ≤-trans; ≤-reflexive; ≤-+ʳ; +-comm; setoid)
   open Exp A using (natE)
   open BoolOn S using (constQ)
@@ -65,7 +64,7 @@ module PoissonSelect (lem₁ : LEM₁) where
   open PoissonProcess lem₁ using (PPP; PPP-map; PPP-prob; massP-map)
   open PoissonKernel lem₁ using (PPP-cong)
   open SumMeasure lem₁ using (_⊕ᴹ_; ∫-⊕; massP-⊕; inlQ; inrQ)
-  open ListSplit lem₁ using (LL; consS; consX; part)
+  open ListSplit lem₁ using (LL; consS; part)
   open PoissonSplit lem₁ using (PPP-split)
   open QBS
   open Hom
