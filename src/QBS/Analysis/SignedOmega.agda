@@ -11,12 +11,15 @@ open import Data.Product.Base using (Σ; _,_)
 
 open import QBS.Analysis.Omega
 open import QBS.Analysis.Signed
+open import QBS.Analysis.Exp using (module Exp)
 
 module Bounded (A : OmegaSemiring (L.suc L.zero)) where
   open OmegaSemiring A renaming (Carrier to ∣A∣)
   open import Algebra.Solver.Ring.NaturalCoefficients.Default commutativeSemiring
 
   open import Algebra.Properties.Semiring.Mult semiring using (_×_; ×-homo-+; idem-×-homo-*)
+
+  open Exp A using (natE)
 
   -- the natural number n as an element of A
   nat : ℕ → ∣A∣
@@ -27,6 +30,11 @@ module Bounded (A : OmegaSemiring (L.suc L.zero)) where
 
   nat-* : ∀ n m → nat (n ℕ.* m) ≈ nat n * nat m
   nat-* n m = sym (idem-×-homo-* n m (*-identityˡ 1#))
+
+  -- the natural numbers of `Exp`, which the bounds on masses use
+  natE≈nat : ∀ n → natE n ≈ nat n
+  natE≈nat ℕ.zero = refl
+  natE≈nat (ℕ.suc n) = trans (+-cong (natE≈nat n) refl) (+-comm _ _)
 
   -- bounded by a natural number
   Bnd : ∣A∣ → Set (L.suc L.zero)

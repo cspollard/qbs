@@ -30,7 +30,7 @@ Contents:
 - `glueₛ`, `constₛ`, `⇑`, `_∘ₛ_`, `ℕˢ` — gluing a family of setoid maps along an index map, constant maps, any function out of a `≡`-setoid, composition, discrete ℕ.
 
 ### `QBS.Category`, `QBS.Limits`, `QBS.Colimits`, `QBS.Complete`, `QBS.Exponential`
-- `QBSCat` — `QBSCat S`, the category (agda-categories `Category`); `QBS.Category.Forget`: `Forget` and `Forget-faithful`, the faithful forgetful functor to `Setoids`; `QBS.Category.Concrete`: `QBSSub` (the `SubCategory` of `Setoids` of probe-preserving maps) with the strong equivalence `QBS≃Sub`, the codiscrete and discrete QBS `CodiscQ`/`DiscQ`, the adjoint triple `Disc⊣Forget`, `Forget⊣Codisc`, and the preservation theorems `Forget-continuous`, `Forget-cocontinuous`, `Codisc-continuous`, `Disc-cocontinuous`; `QBS.Category.Cartesian`: `cartesian`, `V`, `braided`, the cartesian, cartesian-monoidal and braided structures of `QBSCat S` (module parameter `S`); `QBS.Category.Measurable`: `MeasCat` (measurable maps as a one-object `SubCategory`) and `yoneda : MeasCat → QBSCat S` (object ↦ `ℛQ`), full and faithful, with `Forget∘yoneda≡Sub`.
+- `QBSCat` — `QBSCat S`, the category (agda-categories `Category`); `QBS.Category.Forget`: `Forget` and `Forget-faithful`, the faithful forgetful functor to `Setoids`; `QBS.Category.Concrete`: `QBSSub` (the `SubCategory` of `Setoids` of probe-preserving maps) with the strong equivalence `QBS≃Sub`, the codiscrete and discrete QBS `CodiscQ`/`DiscQ`, the adjoint triple `Disc⊣Forget`, `Forget⊣Codisc`, and the preservation theorems `Forget-continuous`, `Forget-cocontinuous`, `Codisc-continuous`, `Disc-cocontinuous`, and `uncurryDisc` (a family `A → Hom S B Y` respecting the equality of the setoid `A` is a morphism `DiscQ A × B ⇒ Y`); `QBS.Category.Cartesian`: `cartesian`, `V`, `braided`, the cartesian, cartesian-monoidal and braided structures of `QBSCat S` (module parameter `S`); `QBS.Category.Measurable`: `MeasCat` (measurable maps as a one-object `SubCategory`) and `yoneda : MeasCat → QBSCat S` (object ↦ `ℛQ`), full and faithful, with `Forget∘yoneda≡Sub`.
 - `QBS.Exponential`: `cartesianClosed` — `CartesianClosed (QBSCat S)`; `QBS.Limits`: terminal object and products; `QBS.Colimits`: coproducts.
 - `QBS.Complete`: `countableProduct`, `countableCoproduct` — indexed products and coproducts.
 - `QBS.CoproductParam`: `copairΣ₂`, `copairΣ₂-pt` — a map out of `C × ΣQ P` by cases on the summand, and its value.
@@ -144,7 +144,7 @@ The exponential on `[0,∞]` (groundwork for `e^{−x}` and exponential distribu
 Signed values and signed integrals (plan 2, step 1). No cancellation or classical principle in `Signed`.
 - `SubSemiring` (`Signed`) — a subsemiring of "finite" elements; `Signed` — `module Signed R F`: the ring of differences of finite elements (Grothendieck construction).
 - `Sg` — a signed value `pos − neg` with finite parts; `_≃_` equality (`p + n′ + k ≈ p′ + n + k` for finite `k`); `_+S_`, `_*S_`, `-S_`, `0S`, `1S`, `ι` (embedding), `signedRing` (a `CommutativeRing`), `ι-+`, `ι-*`.
-- `Bounded` (`SignedOmega`) — `module Bounded A`: finite = bounded by a natural number (`Bnd`, `nat`); re-exports `Signed` at that subsemiring.
+- `Bounded` (`SignedOmega`) — `module Bounded A`: finite = bounded by a natural number (`Bnd`, `nat`, with `natE≈nat`: the `natE` of `Exp` is `nat`); re-exports `Signed` at that subsemiring.
 - `Var pm f b`, `var-formula` (`Variance`) — variance `E[(f−E f)²]` of a bounded signed function, and `Var f ≃ E[f²] − (E f)²` (`_*SF_[_]` multiplies bounded signed functions).
 - `SF m` (`SignedIntegral`) — a signed integrable function against `m`: measurable parts `f⁺`, `f⁻` with bounded integrals; `E` — its signed integral; `_≈SF_`, `E-cong`.
 - `_+SF_`, `E-+` — sum and additivity; `-SF_`, `E-neg`; `scaleSF`, `E-scale` — scaling by a signed constant; `constSF`, `E-const`, `J-const` — constants against a probability measure.
@@ -155,6 +155,7 @@ The order on `Sg`, and the rationals inside it.
 - `ratS`, `ratS-cong`, `ratS-0`, `ratS-1`, `ratS-+`, `ratS-neg`, `ratS-*`, `ratS-mono`, `ratS-reflect`, `ratS-injective` (`RationalSigned`, `module RationalSigned lem`) — an ordered ring embedding `ℚᵘ → Sg`.
 - `ratℚ`, `ratℚ-0`, `ratℚ-1`, `ratℚ-+`, `ratℚ-neg`, `ratℚ-*`, `ratℚ-mono`, `ratℚ-reflect`, `ratℚ-injective` (`RationalSigned`) — the same for stdlib's normalised `ℚ`.
 - `rc-cong`, `rc-nonpos`, `rc-1`, `rc-⊕`, `rc-⊗`, `rc-reflect`, `rc-nat`, `rc-fin` (`RationalSigned`) — the clipped rational cuts under sums, products and order.
+- `rc-⊕-sub`, `rc-⊗ˡ` (`RationalSigned`) — `rc (a + b) ⊑ rc a ⊕ rc b` for all `a`, `b`; `rc a ⊗ rc b ≋ rc (a b)` for `a ≥ 0` and any `b`.
 
 ### `QBS.Continuous.Monad`, `QBS.Continuous.ProbInstance`, `QBS.Continuous.SubProb`, `QBS.Continuous.RealModel`
 - `Continuous` (`Monad`) — `module Continuous A lem K` (value semiring, `lem`, measure class such as `Integration.probClass`): the probability monad: `Pre`, `mk`, `∫`, `joinPre`, `∫-join`.
@@ -231,6 +232,7 @@ Two layers with the same shape: the probability monad (`Monad`, `Strong`) and th
 One import for the sections on Poisson processes below: `open import QBS.Poisson`, then `open Poisson lem₁`.
 - `Measureˢ`, `Prob` — the s-finite measures `C.Pre (XW X)` and the probability measures `C.Pre X` on `X`.
 - `Values`, `Signed` — arithmetic on `[0,∞]` and on signed values, not opened: `open Values using (_≈_; _*_; refl)`.
+- It also gives `∫ᴹ-monoX` (`SupTest`, monotonicity of `∫ᴹ`), and `DiscQ`, `uncurryDisc` (`Category.Concrete`).
 
 ### `QBS.Continuous.ListEntries`
 Points of `ListQ X` from their entries, and their length (module parameter `lem₁ : LEM₁`).
@@ -301,6 +303,12 @@ Restriction and superposition (module parameter `lem₁ : LEM₁`; s-finite inte
 - `FinQ`, `finQ`, `isQ`, `cell`, `cell-disjoint`, `cell-true`, `cell-covers` (`PoissonPartition`) — a partition given by a map to the finite discrete space.
 - `SymT`, `sumL-sym`, `prodL-sym`, `move` (`PoissonSuper`) — tests invariant under swapping adjacent entries.
 - `_+ᴹ_`, `∫-+ᴹ`, `massP-+`, `ExpM-super`, `PPP-super` (`PoissonSuper`) — `∫ F d(PPP (μ + ν)) ≈ ∫ F(xs ++ ys) d(PPP μ ⊗ PPP ν)` for symmetric `F` (false for general `F`).
+
+### `QBS.Continuous.PoissonSelect`
+Keeping and relabelling points (module parameter `lem₁ : LEM₁`; `k : X ⇒ Y + Z` keeps a point under a name in `Y` or sets it aside in `Z`, `μ` s-finite on `X`).
+- `keepˡ`, `selectL`, `selectL-nil`, `selectL-in`, `selectL-out` — the sequence of the points kept, `selectL k : ListQ X ⇒ ListQ Y`.
+- `PPP-select-joint`, `PPP-select` — if `k₊ μ ≈ᴹ ν ⊕ᴹ ρ` then the two sides of `PPP μ` are `PPP ν ⊗ PPP ρ`, and if `ρ` has bounded mass, `(selectL k)₊ (PPP μ) ≈ᴹ PPP ν`.
+- `onˡ`, `onʳ`, `selectM`, `restM`, `∫-selectM`, `∫-restM`, `select-⊕`, `PPP-selectM` — for `Z = 1Q` and a point of `Y`: `ν` and `ρ` constructed from `μ`; `PPP-selectM` only asks that `μ` has bounded mass.
 
 ### `QBS.Inference.PoissonDist`
 The number of points and the binned likelihood (module parameter `lem₁ : LEM₁`).

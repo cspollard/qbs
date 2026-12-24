@@ -13,6 +13,7 @@ module QBS.Poisson where
 open import QBS.Core public using (QBS; module QBS; Hom; module Hom; idH; _∘H_)
 open import QBS.Limits public using (1Q; _×Q_; fstQ; sndQ; pairQ)
 open import QBS.Classical public using (LEM₁; lemOf)
+open import QBS.Category.Concrete public using (DiscQ; uncurryDisc)
 open import QBS.Continuous.Sample public using (S)
 open import QBS.Analysis.LowerReals public using (_⊑_)
 
@@ -31,6 +32,7 @@ open import QBS.Continuous.SFiniteIncl using (module SFiniteIncl)
 open import QBS.Continuous.SFiniteReweight using (module SFiniteReweight)
 open import QBS.Continuous.SFiniteNorm using (module SFiniteNorm)
 open import QBS.Continuous.FatouAux using (module FatouAux)
+open import QBS.Continuous.SupTest using (module SupTest)
 open import QBS.Continuous.Product using (module Product)
 open import QBS.Continuous.FinProd using (module FinProd)
 open import QBS.Continuous.IID using (module IID)
@@ -54,7 +56,9 @@ open import QBS.Continuous.PoissonPartition using (module PoissonPartition)
 open import QBS.Continuous.PoissonSuper using (module PoissonSuper)
 open import QBS.Continuous.PoissonBins using (module PoissonBins)
 open import QBS.Continuous.PoissonSum using (module PoissonSum)
+open import QBS.Continuous.PoissonSelect using (module PoissonSelect)
 open import QBS.Continuous.Campbell using (module Campbell)
+open import QBS.Continuous.LogRat public using (rc)
 open import QBS.Continuous.RationalSigned using (module RationalSigned)
 open import QBS.Inference.PoissonLikelihood using (module PoissonLikelihood)
 open import QBS.Inference.PoissonDist using (module PoissonDist)
@@ -78,6 +82,7 @@ module Poisson (lem₁ : LEM₁) where
   open SFiniteStrong (lemOf lem₁) public using (fixH)
   open SFiniteReweight (lemOf lem₁) public using (mulH; reweightPre; ∫ᴹ-reweight)
   open FatouAux lem₁ public using (addX; ∫ᴹ-addX)
+  open SupTest (lemOf lem₁) public using (∫ᴹ-monoX)
   open Product (lemOf lem₁) public using (cmul; prodPre)
 
   -- s-finite measures and probability measures on X; the inclusion, and the total mass
@@ -120,6 +125,11 @@ module Poisson (lem₁ : LEM₁) where
     using (notH; ind; restrict; filterL; filterL-in; filterL-out; PPP-restrict; PPP-filter; restrict-Indep₂)
   open PoissonSuper lem₁ public using (SymT; sumL-sym; prodL-sym; _+ᴹ_; ∫-+ᴹ; ExpM-super; PPP-super)
 
+  -- keeping and relabelling the points
+  open PoissonSelect lem₁ public
+    using (keepˡ; selectL; selectL-nil; selectL-in; selectL-out; PPP-select-joint; PPP-select; onˡ; onʳ; selectM; restM;
+           ∫-selectM; ∫-restM; select-⊕; PPP-selectM)
+
   -- the number of points
   open PoissonDist lem₁ public
     using (ℕQ; numQ; count; atQ; atQ-same; atQ-other; poissonW; PoissonM; ∫-PoissonM; PoissonM-at; Poisson;
@@ -143,7 +153,7 @@ module Poisson (lem₁ : LEM₁) where
   open Campbell lem₁ public
     using (sumT; sumT-Int; sumT-Int₂; campbell₁; campbell₂; campbell-var; wT; sqW; compound-mean; compound-cov)
 
-  -- signed values, not opened, and the rationals among them
+  -- signed values (with `Signed.natE≈nat`), not opened, and the rationals among them
   module Signed = Bounded A
   open RationalSigned (lemOf lem₁) public
-    using (ratS; ratℚ; ratℚ-0; ratℚ-1; ratℚ-+; ratℚ-neg; ratℚ-*; ratℚ-mono; ratℚ-reflect; ratℚ-injective)
+    using (rc-⊕-sub; rc-⊗ˡ; ratS; ratℚ; ratℚ-0; ratℚ-1; ratℚ-+; ratℚ-neg; ratℚ-*; ratℚ-mono; ratℚ-reflect; ratℚ-injective)

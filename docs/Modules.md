@@ -9,7 +9,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 202 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS` | 203 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
 | `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
@@ -21,7 +21,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.CartesianAlgebra` | 161 |  | Algebra in a cartesian closed category, for the symmetric monoidal structure of its products (`Categories.Category.Monoidal.Symmetric.Algebra`), so that instances state the familiar pointwise laws and need no monoidal... |
 | `QBS.Category` | 38 |  | `QBSCat S`: quasi-Borel spaces and homs as an agda-categories `Category` (homs equal when pointwise equal). |
 | `QBS.Category.Cartesian` | 26 |  | The cartesian, cartesian-monoidal and braided structures of `QBSCat S`, named once. |
-| `QBS.Category.Concrete` | 181 |  | `QBSCat S` is a concrete category over setoids, in three precise senses. |
+| `QBS.Category.Concrete` | 199 |  | `QBSCat S` is a concrete category over setoids, in three precise senses. |
 | `QBS.Category.Forget` | 33 |  | The forgetful functor `QBSCat S → Setoids`. |
 | `QBS.Category.Measurable` | 58 |  | The measurable maps R → R as a one-object `SubCategory` of `Setoids`, and the Yoneda-style embedding of that one-object site into `QBSCat S` (the object goes to `ℛQ`): a full and faithful functor, compatible with `For... |
 | `QBS.Classical` | 30 | lem | Excluded middle, named once. |
@@ -100,7 +100,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.IsQBSLike` | 36 |  | `IsQBSLike ℓ C`: what a category `C` must provide for QBS-style probabilistic programming: cartesian closure (higher-order programs), binary and ℕ-indexed coproducts (branching, discrete data), ℕ-indexed products (inf... |
 | `QBS.IsStatisticalQBSLike` | 21 |  | `IsStatisticalQBSLike`: `IsQBSLike` plus a `StatisticalInterface` (soft conditioning and normalisation). |
 | `QBS.Limits` | 132 |  | Finite limits in QBSCat S: terminal object, binary products, equalizers (`FinitelyComplete`). |
-| `QBS.Poisson` | 150 | lem | One import for Poisson processes, their likelihoods and their counts (plan 08, close; an index, no new results). |
+| `QBS.Poisson` | 160 | lem | One import for Poisson processes, their likelihoods and their counts (plan 08, close; an index, no new results). |
 | `QBS.Probability` | 160 |  | `ProbabilityInterface`: an abstract probability monad over a cartesian closed category with a probe object ℛ. |
 | `QBS.Probes` | 32 |  | The space ℛQ of random sources, and the correspondence between random elements of X and probes ℛQ ⇒ X. |
 | `QBS.Statistical` | 197 |  | `StatisticalInterface`: abstract soft conditioning on top of a `ProbabilityInterface`, assembled from small structures, each with the laws it needs and the operations derivable from it: `Weights`        weights W: a c... |
@@ -226,7 +226,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Analysis.SgLinAlg` | 125 |  | Vectors and matrices over a commutative ring (plan 05, item 51), for mean vectors and covariance matrices of random vectors; instantiated at the signed values (`Analysis/Signed.signedRing`). |
 | `QBS.Analysis.Signed` | 244 |  | Signed values: the ring of differences of "finite" elements of a commutative semiring. |
 | `QBS.Analysis.SignedIntegral` | 181 | lem | The integral of signed functions against a measure, with values in the signed ring of `Analysis/Signed`. |
-| `QBS.Analysis.SignedOmega` | 48 |  | Signed values over an `OmegaSemiring` (for the extended non-negative reals): the "finite" elements are those bounded by a natural number, and `Analysis/Signed` gives the ring of their differences. |
+| `QBS.Analysis.SignedOmega` | 56 |  | Signed values over an `OmegaSemiring` (for the extended non-negative reals): the "finite" elements are those bounded by a natural number, and `Analysis/Signed` gives the ring of their differences. |
 | `QBS.Analysis.SignedOrder` | 87 |  | The order on the signed values `Sg` of `SignedOmega.Bounded` over any ω-semiring (plan 08, item 78): * `x ≤S y`, the cross-added inequality pos x + neg y + k ≤ pos y + neg x + k with a finite witness k (as `SignedInf.... |
 | `QBS.Analysis.TailFTC` | 195 |  | A derivative-free fundamental theorem of calculus in tail form (part 1: the algebra). |
 | `QBS.Analysis.TailFTCLip` | 116 |  | A tail-form fundamental theorem of calculus with Lipschitz errors (part 1: the algebra). |
@@ -359,6 +359,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.PoissonPartition` | 423 | lem | The Poisson process on the cells of a finite partition (plan 08, item 74). |
 | `QBS.Continuous.PoissonProcess` | 149 | lem | The Poisson process with intensity μ, an s-finite measure on X, as a measure on the finite sequences `ListQ X`, and its likelihood (plan 08, item 69): * `PPP μ = e^{−μ(X)} · ExpM μ`, with its integrals `PPP-∫`; * `PPP... |
 | `QBS.Continuous.PoissonRestrict` | 294 | lem | Restricting the Poisson process to a decidable set (plan 08, item 74). |
+| `QBS.Continuous.PoissonSelect` | 246 | lem | Keeping and relabelling the points of a Poisson process. |
 | `QBS.Continuous.PoissonSplit` | 237 | lem | Splitting the Poisson process (plan 08, item 73). |
 | `QBS.Continuous.PoissonSum` | 309 | lem | Sums of a test over a finite sequence, and their first two moments: Campbell's formulas for [0,∞]-valued tests (plan 08, item 76). |
 | `QBS.Continuous.PoissonSuper` | 206 | lem | Superposition of Poisson processes (plan 08, item 74). |
@@ -376,7 +377,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.RandomVectorRing` | 52 |  | Ring identities on parts of signed values for random vectors (used by `RandomVectorAlg`). |
 | `QBS.Continuous.RandomVectorSum` | 82 | lem | Expectations of sums and of products of sums of signed tests (used by `RandomVector`). |
 | `QBS.Continuous.RandomVectorSumRing` | 89 |  | Ring identities for sums of covariances (used by `RandomVector`), over an abstract commutative ring (instantiated at the signed values), with the finite sums of `Analysis/SgLinAlg`. |
-| `QBS.Continuous.RationalSigned` | 285 | lem | The rationals as an ordered ring inside the signed values `Sg` over the extended non-negative reals (plan 08, item 78). |
+| `QBS.Continuous.RationalSigned` | 308 | lem | The rationals as an ordered ring inside the signed values `Sg` over the extended non-negative reals (plan 08, item 78). |
 | `QBS.Continuous.RealAffine` | 398 | lem | Addition and signed scaling on the real line `RQ = WQ +Q WQ` as morphisms, and affine maps RQⁿ ⇒ RQᵐ, each a QBS morphism. |
 | `QBS.Continuous.RealAffineAlg` | 194 | lem | The value-level algebra behind the `idT` laws of `RealAffine`, over [0, ∞]. |
 | `QBS.Continuous.RealDensity` | 87 | lem | Densities on the whole real line `RQ = WQ +Q WQ` (`Continuous/RealLine`) built from half-line densities. |

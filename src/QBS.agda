@@ -161,6 +161,7 @@ import QBS.Continuous.PoissonKernel as PoissonKernel
 -- Splitting by side, restriction to a set and to the cells of a partition, superposition.
 import QBS.Continuous.PoissonSplit as PoissonSplit
 import QBS.Continuous.PoissonRestrict as PoissonRestrict
+import QBS.Continuous.PoissonSelect as PoissonSelect
 import QBS.Continuous.PoissonPartition as PoissonPartition
 import QBS.Continuous.PoissonSuper as PoissonSuper
 
