@@ -7,11 +7,14 @@
 --   * `expW-logS`: e^{log x} ≈ x for 0 < x < ∞ (the converse of `ExpWeight.log-expW`), so e^{Aᵢ} ≈ Zᵢ, and
 --     `expW-neg-logS`: e^{−log x} ≈ n if x · n ≈ 1, so e^{−Aᵢ} ≈ nᵢ;
 --   * `density-expFam`: p · P₂ ≈ᴹ P₁;
---   * `KLInt-expFam` (P₂ is a probability) and `KL-expFam`: KL(P₁ ‖ P₂) ≃ A₂ − A₁ − ⟨η₂ − η₁, E_{P₁}[T]⟩, for each
+--   * `KLInt-expFam` (P₂ is a probability), `KL-expFam-nonneg`, `KL-exponent` (the divergence is
+--     E_{P₁} of the exponent) and `KL-expFam`: KL(P₁ ‖ P₂) ≃ A₂ − A₁ − ⟨η₂ − η₁, E_{P₁}[T]⟩, for each
 --     Tⱼ integrable under P₁ (`SignedExpect.Int`);
 --   * `convex-A`: A₁ + ⟨η₂ − η₁, E_{P₁}[T]⟩ ≤ A₂ in the order of `Analysis/SignedOrder`, from Gibbs' inequality
 --     (`KLDiv.KL-nonneg`).
--- Route: `density-expFam` moves all constants under ∫ dh (`Product.cmul`) and compares the weights pointwise, from
+--   * for `Continuous/ExpFamilyProj`: `∫probPre`, the integral against a member as one against h, and `Mass`,
+--     expectations under a measure of mass 1.
+-- Route: `density-expFam` moves all constants under ∫ dh (`∫probPre`) and compares the weights pointwise, from
 -- e^{s+t} ≈ e^{s} e^{t} at the signed values (`ExpFamilyPostAux.atSg-dot`; `ExpFamilyKLAlg.exponent-sum`,
 -- `change`); log p is the exponent at each point (`ExpWeight.log-expW-eq`), which is integrated as it stands, so no
 -- integrability of log p is assumed; the expectation of the exponent from `Ex-+`, `Ex-scale` by induction on k.
@@ -118,40 +121,47 @@ module ExpFamilyKL (lem₁ : LEM₁) where
       e⁻ = expW (-S l)
 
   ----------------------------------------------------------------------------
+  -- the integral against a member, as an integral against h
+
+  ∫probPre : ∀ {X : QBS S} (h : Pre (XW X)) (w g : Hom S X WQ) (n : Cut) →
+    ∫ᴹ {X} (scalePre {X} n (reweightPre {X} w h)) g ≈ ∫ᴹ {X} h (mulH {X} (constW {X} n) (mulH {X} w g))
+  ∫probPre {X} h w g n = trans (∫ᴹ-scale {X} n (reweightPre {X} w h) g)
+    (trans (*-cong refl (∫ᴹ-reweight {X} w h g)) (sym (cmul h n (mulH {X} w g))))
+
+  ----------------------------------------------------------------------------
   -- expectations under a measure of mass 1
 
-  private
-    module Mass {X : QBS S} (P : Pre (XW X)) (P1 : ∫ᴹ {X} P (constW {X} 1#) ≈ 1#) where
+  module Mass {X : QBS S} (P : Pre (XW X)) (P1 : ∫ᴹ {X} P (constW {X} 1#) ≈ 1#) where
 
-      ∫const : ∀ a → ∫ᴹ {X} P (constW {X} a) ≈ a
-      ∫const a = trans (∫ᴹ-cong {X} P {constW {X} a} {mulH {X} (constW {X} a) (constW {X} 1#)}
-          (λ x → sym (*-identityʳ a)))
-        (trans (cmul P a (constW {X} 1#)) (trans (*-cong refl P1) (*-identityʳ a)))
+    ∫const : ∀ a → ∫ᴹ {X} P (constW {X} a) ≈ a
+    ∫const a = trans (∫ᴹ-cong {X} P {constW {X} a} {mulH {X} (constW {X} a) (constW {X} 1#)}
+        (λ x → sym (*-identityʳ a)))
+      (trans (cmul P a (constW {X} 1#)) (trans (*-cong refl P1) (*-identityʳ a)))
 
-      Int-const : ∀ c → Int P (constT {X} c)
-      Int-const c = bnd≈ {X} {∫ᴹ {X} P (constW {X} (pos c))} {pos c} (∫const (pos c)) (pos-fin c)
-                  , bnd≈ {X} {∫ᴹ {X} P (constW {X} (neg c))} {neg c} (∫const (neg c)) (neg-fin c)
+    Int-const : ∀ c → Int P (constT {X} c)
+    Int-const c = bnd≈ {X} {∫ᴹ {X} P (constW {X} (pos c))} {pos c} (∫const (pos c)) (pos-fin c)
+                , bnd≈ {X} {∫ᴹ {X} P (constW {X} (neg c))} {neg c} (∫const (neg c)) (neg-fin c)
 
-      Ex-const : ∀ c → Ex P (constT {X} c) (Int-const c) ≃ c
-      Ex-const c = mk≃ 0# Is-0 (+-cong (+-cong (∫const (pos c)) (sym (∫const (neg c)))) refl)
+    Ex-const : ∀ c → Ex P (constT {X} c) (Int-const c) ≃ c
+    Ex-const c = mk≃ 0# Is-0 (+-cong (+-cong (∫const (pos c)) (sym (∫const (neg c)))) refl)
 
-      -- E⟨η, T⟩ = ⟨η, E T⟩
-      Int-dot : ∀ k (η : Vec k) (T : Fin k → SgT X) → (∀ j → Int P (T j)) → Int P (dotT k η T)
-      Int-dot zero η T i = Int-const 0S
-      Int-dot (suc k) η T i = Int-+ P {scaleT (η zero) (T zero)} {dotT k (λ j → η (suc j)) (λ j → T (suc j))}
-        (Int-scale P (η zero) {T zero} (i zero))
-        (Int-dot k (λ j → η (suc j)) (λ j → T (suc j)) (λ j → i (suc j)))
+    -- E⟨η, T⟩ = ⟨η, E T⟩
+    Int-dot : ∀ k (η : Vec k) (T : Fin k → SgT X) → (∀ j → Int P (T j)) → Int P (dotT k η T)
+    Int-dot zero η T i = Int-const 0S
+    Int-dot (suc k) η T i = Int-+ P {scaleT (η zero) (T zero)} {dotT k (λ j → η (suc j)) (λ j → T (suc j))}
+      (Int-scale P (η zero) {T zero} (i zero))
+      (Int-dot k (λ j → η (suc j)) (λ j → T (suc j)) (λ j → i (suc j)))
 
-      Ex-dot : ∀ k (η : Vec k) (T : Fin k → SgT X) (i : ∀ j → Int P (T j)) →
-        Ex P (dotT k η T) (Int-dot k η T i) ≃ η · (λ j → Ex P (T j) (i j))
-      Ex-dot zero η T i = Ex-const 0S
-      Ex-dot (suc k) η T i = ≃-trans (Ex-+ P (scaleT (η zero) (T zero)) (dotT k η′ T′)
-          (Int-scale P (η zero) {T zero} (i zero)) (Int-dot k η′ T′ i′))
-        (+S-cong (Ex-scale P (η zero) (T zero) (i zero)) (Ex-dot k η′ T′ i′))
-        where
-          η′ = λ j → η (suc j)
-          T′ = λ j → T (suc j)
-          i′ = λ j → i (suc j)
+    Ex-dot : ∀ k (η : Vec k) (T : Fin k → SgT X) (i : ∀ j → Int P (T j)) →
+      Ex P (dotT k η T) (Int-dot k η T i) ≃ η · (λ j → Ex P (T j) (i j))
+    Ex-dot zero η T i = Ex-const 0S
+    Ex-dot (suc k) η T i = ≃-trans (Ex-+ P (scaleT (η zero) (T zero)) (dotT k η′ T′)
+        (Int-scale P (η zero) {T zero} (i zero)) (Int-dot k η′ T′ i′))
+      (+S-cong (Ex-scale P (η zero) (T zero) (i zero)) (Ex-dot k η′ T′ i′))
+      where
+        η′ = λ j → η (suc j)
+        T′ = λ j → T (suc j)
+        i′ = λ j → i (suc j)
 
   ----------------------------------------------------------------------------
   -- the two orders
@@ -239,12 +249,6 @@ module ExpFamilyKL (lem₁ : LEM₁) where
         expW (sDot η₁ x) * (Z₂ * n₁)          ∎
         where open SetoidReasoning setoid
 
-      -- the integral against a member, as an integral against h
-      ∫member : (w g : Hom S X WQ) (n : Cut) →
-        ∫ᴹ {X} (scalePre {X} n (reweightPre {X} w h)) g ≈ ∫ᴹ {X} h (mulH {X} (constW {X} n) (mulH {X} w g))
-      ∫member w g n = trans (∫ᴹ-scale {X} n (reweightPre {X} w h) g)
-        (trans (*-cong refl (∫ᴹ-reweight {X} w h g)) (sym (cmul h n (mulH {X} w g))))
-
       changed : ∀ f → ∫ᴹ {X} h (mulH {X} (constW {X} n₂) (mulH {X} w₂ (mulH {X} density f))) ≈
                       ∫ᴹ {X} h (mulH {X} (constW {X} n₁) (mulH {X} w₁ f))
       changed f = ∫ᴹ-cong {X} h {mulH {X} (constW {X} n₂) (mulH {X} w₂ (mulH {X} density f))}
@@ -254,8 +258,8 @@ module ExpFamilyKL (lem₁ : LEM₁) where
 
     -- ∫ d P₂-density = ∫ dP₁
     density-expFam : _≈ᴹ_ {X} (densPre P₂ density) P₁
-    density-expFam f = trans (∫-dens P₂ density f) (trans (∫member w₂ (mulH {X} density f) n₂)
-      (trans (changed f) (sym (∫member w₁ f n₁))))
+    density-expFam f = trans (∫-dens P₂ density f) (trans (∫probPre h w₂ (mulH {X} density f) n₂)
+      (trans (changed f) (sym (∫probPre h w₁ f n₁))))
 
     private
       P₁-mass : ∫ᴹ {X} P₁ (constW {X} 1#) ≈ 1#
@@ -270,6 +274,27 @@ module ExpFamilyKL (lem₁ : LEM₁) where
 
     KLInt-expFam : KLInt P₂ density
     KLInt-expFam = KLInt-fin P₂ density (bnd≈ {X} {∫ᴹ {X} P₂ (constW {X} 1#)} {1#} P₂-mass (SubSemiring.Is-1 finite))
+
+    -- KL(P₁ ‖ P₂) ≥ 0, with no integrability of T
+    KL-expFam-nonneg : (i : KLInt P₂ density) → fromPos 0# ≤∞ KL P₂ density i
+    KL-expFam-nonneg i = KL-nonneg P₂ density i P₂-mass density-norm
+
+    -- KL(P₁ ‖ P₂) is the expectation under P₁ of the exponent
+    KL-exponent : (i : KLInt P₂ density) (ie : Int P₁ exponent) → KL P₂ density i ≃∞ ι∞ (Ex P₁ exponent ie)
+    KL-exponent i ie = mk≃∞ 0# Is-0 (+-cong integrated refl)
+      where
+        l⁺ = _∘H_ S logPH density
+        l⁻ = _∘H_ S logNH density
+        e⁺ = posT exponent
+        e⁻ = negT exponent
+        -- log p is the exponent at each point; integrate the cross-added equality
+        pt : ∀ x → map (addX l⁺ e⁻) ⟨$⟩ x ≈ map (addX e⁺ l⁻) ⟨$⟩ x
+        pt x = log-expW-eq (atSg exponent fe x)
+        integrated : ∫ᴹ {X} (densPre P₂ density) l⁺ + ∫ᴹ {X} P₁ e⁻ ≈
+                     ∫ᴹ {X} P₁ e⁺ + ∫ᴹ {X} (densPre P₂ density) l⁻
+        integrated = trans (+-cong (density-expFam l⁺) refl) (trans (sym (∫ᴹ-addX {X} P₁ l⁺ e⁻))
+          (trans (∫ᴹ-cong {X} P₁ {addX l⁺ e⁻} {addX e⁺ l⁻} pt) (trans (∫ᴹ-addX {X} P₁ e⁺ l⁻)
+          (+-cong refl (sym (density-expFam l⁻))))))
 
     module _ (int : ∀ j → Int P₁ (T j)) where
 
@@ -291,22 +316,8 @@ module ExpFamilyKL (lem₁ : LEM₁) where
           (≃-trans (+S-cong (Ex-dot k δ T int) (Ex-const c)) (kl-value k η₁ η₂ ET c))
 
       KL-expFam : (i : KLInt P₂ density) → KL P₂ density i ≃∞ ι∞ ((A₂ +S (-S A₁)) +S (-S D))
-      KL-expFam i = ≃∞-trans {KL P₂ density i} {ι∞ (Ex P₁ exponent Int-exponent)} KL-exponent (ι∞-cong Ex-exponent)
-        where
-          l⁺ = _∘H_ S logPH density
-          l⁻ = _∘H_ S logNH density
-          e⁺ = posT exponent
-          e⁻ = negT exponent
-          -- log p is the exponent at each point; integrate the cross-added equality
-          pt : ∀ x → map (addX l⁺ e⁻) ⟨$⟩ x ≈ map (addX e⁺ l⁻) ⟨$⟩ x
-          pt x = log-expW-eq (atSg exponent fe x)
-          integrated : ∫ᴹ {X} (densPre P₂ density) l⁺ + ∫ᴹ {X} P₁ e⁻ ≈
-                       ∫ᴹ {X} P₁ e⁺ + ∫ᴹ {X} (densPre P₂ density) l⁻
-          integrated = trans (+-cong (density-expFam l⁺) refl) (trans (sym (∫ᴹ-addX {X} P₁ l⁺ e⁻))
-            (trans (∫ᴹ-cong {X} P₁ {addX l⁺ e⁻} {addX e⁺ l⁻} pt) (trans (∫ᴹ-addX {X} P₁ e⁺ l⁻)
-            (+-cong refl (sym (density-expFam l⁻))))))
-          KL-exponent : KL P₂ density i ≃∞ ι∞ (Ex P₁ exponent Int-exponent)
-          KL-exponent = mk≃∞ 0# Is-0 (+-cong integrated refl)
+      KL-expFam i = ≃∞-trans {KL P₂ density i} {ι∞ (Ex P₁ exponent Int-exponent)}
+        (KL-exponent i Int-exponent) (ι∞-cong Ex-exponent)
 
       convex-A : A₁ +S D ≤S A₂
       convex-A = 0≤-sub (A₁ +S D) A₂ (≤S-resp {0S} {0S} {(A₂ +S (-S A₁)) +S (-S D)} {A₂ +S (-S (A₁ +S D))}
@@ -315,5 +326,5 @@ module ExpFamilyKL (lem₁ : LEM₁) where
           nonneg : 0S ≤S (A₂ +S (-S A₁)) +S (-S D)
           nonneg = ι∞≤⇒≤S 0S ((A₂ +S (-S A₁)) +S (-S D))
             (≤∞-trans {fromPos 0#} {KL P₂ density KLInt-expFam} {ι∞ ((A₂ +S (-S A₁)) +S (-S D))}
-              (KL-nonneg P₂ density KLInt-expFam P₂-mass density-norm)
+              (KL-expFam-nonneg KLInt-expFam)
               (≤∞-refl {KL P₂ density KLInt-expFam} {ι∞ ((A₂ +S (-S A₁)) +S (-S D))} (KL-expFam KLInt-expFam)))

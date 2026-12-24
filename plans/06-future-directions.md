@@ -4,7 +4,7 @@ Directions suggested by an outside review of the library, recorded with what alr
 planned, and a plausible first step.  None is scheduled.  Item numbers, when these become plans, continue after
 plan 05 (last: 55).
 
-**Status (2026-12-23):** plan 05 is finished, including the weak law (item 50), so directions 1, 2 and 4 are no longer blocked on it.  Exponential families became plan 07 (`ExpFam.md`, items 56–66), which is the plan to continue first (2026-12-24: item 62 is next).  Text below is as collected on 2026-11-05.
+**Status (2026-12-23):** plan 05 is finished, including the weak law (item 50), so directions 1, 2 and 4 are no longer blocked on it.  Exponential families became plan 07 (`ExpFam.md`, items 56–66), which is the plan to continue first (2026-12-24: item 66 (a) is next).  Text below is as collected on 2026-11-05.
 
 ## 1. Consistency and the bias–variance decomposition
 

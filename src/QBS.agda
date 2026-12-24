@@ -126,6 +126,8 @@ import QBS.Continuous.UniformVariance as UniformVariance
 
 -- The KL divergence between two members of an exponential family, and convexity of the log-partition.
 import QBS.Continuous.ExpFamilyKL as ExpFamilyKL
+-- The member of the family with matching moments is the closest one in KL divergence.
+import QBS.Continuous.ExpFamilyProj as ExpFamilyProj
 
 ------------------------------------------------------------------------
 -- Poisson processes (continuous model)

@@ -5,36 +5,37 @@ theorem of Wehenkel, Kagan, Heinrich and Pollard (2026).  The half about embedde
 be factored out of `agda-MLIR` (its `UAT.*` modules are the start of it).  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md)
 has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
-**Status (2026-12-24):** items 56–61 are done.  **Next: item 62.**  Item numbers are fixed, since headers and other
+**Status (2026-12-24):** items 56–62 are done.  **Next: item 66, part (a).**  Item numbers are fixed, since headers and other
 plans cite them.  Numbers 67–78 are plan 08's, so new items here start at 79.
 
 | Item | What | Where | Needs | State |
 |---|---|---|---|---|
 | 56–60 | the families, conjugate updating, sufficiency | `qbs` | – | done |
 | 61 | KL inside a family; A is convex | `qbs`, `Continuous/ExpFamilyKL` | 59 | done |
-| 62 | the moment-matching member is the closest | `qbs`, `Continuous/ExpFamilyProj` | 61 | **next** |
+| 62 | the moment-matching member is the closest | `qbs`, `Continuous/ExpFamilyProj` | 61 | done |
 | 63 | additive and continuous on a ball ⇒ linear (Cauchy's equation) | `agda-reals` | – | moved (proposed) |
 | 64 | the pair condition makes the embedder affine | `agda-nn` | 63 | moved (proposed) |
 | 65 | affine embedder ⇒ sufficient at every N | `qbs`, `Inference/PairsTheorem` | 60 | open, small |
-| 66 | KL from a sup-norm error; polynomial families (Barron–Sheu without the rate) | `qbs`, `Continuous/ExpSieve` | 61, 62; 81 for the density theorem | open |
+| 66 | KL from a sup-norm error; polynomial families (Barron–Sheu without the rate) | `qbs`, `Continuous/ExpSieve` | 61, 62; 81 for the density theorem | **next**: (a) |
 | 79 | the Gaussian family at every η | `qbs`, `Continuous/ExpFamilyGauss` | 59 | open |
 | 80 | Exp(λ) at every real rate | `qbs`, in `Continuous/ExpFamily` | 59 | open, small |
 | 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, a separate module | – | open, when needed |
 
-Order: 62, then 65, 66, 79, 80 in any order; 81 when 66 or the PAIRS theorem needs it.  79 with 61 gives
+Order: 66 (a), then 65, 66 (b), 79, 80 in any order; 81 when 66 or the PAIRS theorem needs it.  79 with 61 gives
 KL(N(μ,1) ‖ N(0,1)) = μ²/2, which `TODO.md` asks for.
 
-## Next: item 62
+## Next: item 66, part (a)
 
-The statement and route are under "The other items".  Item 61 supplies `ExpFamilyKL.Members.density-expFam`,
-`KL-expFam` and the lemmas `expW-logS`, `expW-neg-logS` (e^{Aᵢ} ≈ Zᵢ, e^{−Aᵢ} ≈ nᵢ).
+KL from a sup-norm error, in `Continuous/ExpSieve`.  Take two normalised densities e^{f}, e^{g} against the same base,
+with f and g finite signed tests.  If |f − g| ≤ ε pointwise, the KL divergence between them is at most ε.  If only the
+exponents before normalisation are within ε, it is at most 2ε: the two log-partitions then differ by at most ε as
+well.  Part (b), the polynomial families, is under "The other items"; its density theorem waits for item 81.
+
+Likely ingredients, not checked: `ExpFamilyProj.Against` and `ExpWeight.expWT` for the densities,
+`ExpWeight.log-expW-eq` for their logarithms, and `SignedExpect.Ex∞-mono` for the bound.
 
 ## The other items
 
-- **62 `Continuous/ExpFamilyProj`.**  Let P = f · h be a probability with T integrable, and P* a member of the family
-  with E_{P*}[T] ≃ E_P[T].  Then D(P ‖ P_η) ≃ D(P ‖ P*) + D(P* ‖ P_η) for every η (`pythagorean-expFam`), so P*
-  minimises D(P ‖ ·) over the family (`moment-matching-opt`, by `KL-nonneg`).  No derivatives: log p_η is affine in T, so
-  D(P ‖ P_η) − D(P ‖ P*) and D(P* ‖ P_η) are both A(η) − A(η*) − ⟨η − η*, E_P[T]⟩.  Existence of P* is not claimed.
 - **65 `Inference/PairsTheorem`.**  If t* ≈ A t_ω + b pointwise, then data sets of the same size N with equal
   Σᵢ t_ω(xᵢ) have equal posteriors, at every N.  Proof: Σᵢ t*(xᵢ) = A Σᵢ t_ω(xᵢ) + N b, then
   `ExpFamilyPost.posterior-data-sufficient` and its normalised form.  The affine relation is a hypothesis here; 64
@@ -142,7 +143,7 @@ densities, not moved code.
 - **The posterior of 60 as a conditional of the joint law.**  60 proves the density form of Bayes' rule.  A family as a
   kernel Θ ⇒ T X can now be built with `KernelScale._⊙_` (plan 08), but conditioning on the data needs disintegration.
 
-## Done: items 56–61 (56–60 on 2026-11-06, 61 on 2026-12-24)
+## Done: items 56–62 (56–60 on 2026-11-06, 61 and 62 on 2026-12-24)
 
 | Item | Module | Result |
 |---|---|---|
@@ -152,9 +153,10 @@ densities, not moved code.
 | 59 | `Continuous/ExpFamily` | Z(η), P_η, A(η); N draws form the family with Σᵢ T and partition Z(η)ᴺ; Exp(λ), the Gaussian at η = 0 |
 | 60 | `Continuous/ExpFamilyPost` | conjugate updating and Bayesian sufficiency for continuous parameters, also normalised |
 | 61 | `Continuous/ExpFamilyKL` | KL(P_{η₁} ‖ P_{η₂}) = A₂ − A₁ − ⟨η₂ − η₁, E_{η₁}[T]⟩; A₁ + ⟨η₂ − η₁, E_{η₁}[T]⟩ ≤ A₂ |
+| 62 | `Continuous/ExpFamilyProj` | D(P ‖ P_η) = D(P ‖ P*) + D(P* ‖ P_η) when E_{P*}[T] = E_P[T], so P* is the closest member |
 
 Helpers: `ExpWeightAlg`, `ExpFamilyAlg`, `ExpFamilyAux`, `ExpFamilyPostAlg`, `ExpFamilyPostAux`,
-`ProdReweight`, `ExpFamilyKLAlg`.  Each module checked in 14 s or less with dependencies built.  The full log of the round is in the
+`ProdReweight`, `ExpFamilyKLAlg`, `ExpFamilyProjAux`.  Each module checked in 14 s or less with dependencies built.  The full log of the round is in the
 history of this file (commit `29c73c6`).
 
 ## Conventions
