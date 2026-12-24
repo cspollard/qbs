@@ -5,7 +5,9 @@
 --   * `ratS-cong`, `ratS-0`, `ratS-1`, `ratS-+`, `ratS-neg`, `ratS-*`: a ring homomorphism from `ℚᵘ`;
 --   * `ratS-mono`, `ratS-reflect`: it preserves and reflects the order `SignedOrder._≤S_`, hence `ratS-injective`;
 --   * the same for the normalised `ℚ` through `toℚᵘ`: `ratℚ` with `ratℚ-0`, `-1`, `-+`, `-neg`, `-*`, `-mono`,
---     `-reflect`, `-injective`.
+--     `-reflect`, `-injective`;
+--   * on the cuts themselves: `rc-⊕`, `rc-⊗` on non-negative arguments, `rc-⊕-sub`: rc (a + b) ⊑ rc a ⊕ rc b for all
+--     a, b, and `rc-⊗ˡ`: rc a ⊗ rc b ≋ rc (a b) for a ≥ 0 and any b.
 -- Route: every rational is a − b with a, b ≥ 0, rc p = rc a and rc (−p) = rc b (`Parts`), and on non-negative arguments
 -- `rc` preserves sums and products (`LowerRealsArch.qC-add`, `ExpLower.qC-mul`; zero apart).  Each law then reduces to
 -- an identity of rationals, by the ring solver.  Reflection cancels the finite witness (`LowerRealsNear.cancel-bnd-⊑`)
@@ -13,13 +15,13 @@
 module QBS.Continuous.RationalSigned where
 
 open import Data.Nat.Base using (zero; suc)
-open import Data.Product.Base using (_,_; proj₁; proj₂)
+open import Data.Product.Base using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Sum.Base using (inj₁; inj₂)
 open import Data.Empty using (⊥-elim)
 open import Relation.Binary.PropositionalEquality.Core using (_≡_)
 open import Data.Rational.Base as ℚ using (ℚ; toℚᵘ; 0ℚ; 1ℚ)
 import Data.Rational.Properties as ℚ
-open import Data.Rational.Unnormalised.Base using (_+_; _*_; -_; _<_; _≤_; _≃_)
+open import Data.Rational.Unnormalised.Base using (ℚᵘ; _+_; _*_; -_; _<_; _≤_; _≃_)
 import Data.Rational.Unnormalised.Properties as ℚᵘ
 open import Data.Rational.Unnormalised.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; _:+_; _:*_; _:=_)
@@ -67,6 +69,13 @@ module RationalSigned (lem : LEM₀) where
     ⊗-zero {a} {b} a≤0 0≤a = ≋-trans (⊗-cong (rc-nonpos a≤0) ≋-refl) (≋-trans (⊗-zeroˡ (rc b))
       (≋-sym (rc-nonpos (≤-≃ (≃-trans (*-cong (≤-antisym a≤0 0≤a) ≃-refl) (*-zeroˡ b))))))
 
+  private
+    -- a non-negative rational above the given one, with the same cut
+    pos-part : ∀ p → Σ ℚᵘ (λ a → 0ℚᵘ ≤ a × p ≤ a × rc p ≋ rc a)
+    pos-part p with pos-or-nonpos p
+    ... | inj₁ 0<p = p , <-≤ 0<p , ≤-refl , ≋-refl
+    ... | inj₂ p≤0 = 0ℚᵘ , ≤-refl , p≤0 , ≋-trans (rc-nonpos p≤0) (≋-sym (rc-nonpos ≤-refl))
+
   rc-⊕ : ∀ {a b} → 0ℚᵘ ≤ a → 0ℚᵘ ≤ b → rc a ⊕ rc b ≋ rc (a + b)
   rc-⊕ {a} {b} 0≤a 0≤b with pos-or-nonpos a | pos-or-nonpos b
   ... | inj₂ a≤0 | _ = ⊕-zero a≤0 0≤a
@@ -80,6 +89,20 @@ module RationalSigned (lem : LEM₀) where
   ... | inj₁ _ | inj₂ b≤0 = ≋-trans (⊗-comm (rc a) (rc b)) (≋-trans (⊗-zero b≤0 0≤b) (rc-cong (*-comm b a)))
   ... | inj₁ 0<a | inj₁ 0<b = ≋-trans (⊗-cong (rc≋qC 0<a) (rc≋qC 0<b))
     (≋-trans (qC-mul 0<a 0<b) (≋-sym (rc≋qC (*-pos 0<a 0<b))))
+
+  -- `rc` is subadditive on all rationals: it keeps only the positive part of each argument
+  rc-⊕-sub : ∀ a b → rc (a + b) ⊑ rc a ⊕ rc b
+  rc-⊕-sub a b with pos-part a | pos-part b
+  ... | a′ , 0≤a′ , a≤a′ , ea | b′ , 0≤b′ , b≤b′ , eb = ⊑-trans (rc-mono (+-mono-≤ a≤a′ b≤b′))
+    (proj₁ (≋-trans (≋-sym (rc-⊕ 0≤a′ 0≤b′)) (⊕-cong (≋-sym ea) (≋-sym eb))))
+
+  -- multiplicative as soon as one factor is non-negative
+  rc-⊗ˡ : ∀ {a} b → 0ℚᵘ ≤ a → rc a ⊗ rc b ≋ rc (a * b)
+  rc-⊗ˡ {a} b 0≤a with pos-or-nonpos b
+  ... | inj₁ 0<b = rc-⊗ 0≤a (<-≤ 0<b)
+  ... | inj₂ b≤0 = ≋-trans (⊗-cong ≋-refl (rc-nonpos b≤0)) (≋-trans (⊗-comm (rc a) zeroC)
+    (≋-trans (⊗-zeroˡ (rc a)) (≋-sym (rc-nonpos (≤-resp ≃-refl (ℚᵘ.*-zeroʳ a)
+      (ℚᵘ.*-monoʳ-≤-nonNeg a {{nonneg 0≤a}} b≤0))))))
 
   rc-reflect : ∀ {x y} → 0ℚᵘ ≤ y → rc x ⊑ rc y → x ≤ y
   rc-reflect {x} {y} 0≤y le with ≤-or-> x y

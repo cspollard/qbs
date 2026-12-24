@@ -10,12 +10,14 @@
 --   3. Forget sits in an adjoint triple  Disc ⊣ Forget ⊣ Codisc  with the discrete and the codiscrete QBS
 --      on a setoid.  Consequently Forget preserves all limits and all colimits, Codisc preserves limits,
 --      Disc preserves colimits, and Disc and Codisc are faithful.
+-- Also `uncurryDisc`: a family `F : A → Hom S B Y` that respects A's equality is a morphism `DiscQ A × B ⇒ Y`.
 module QBS.Category.Concrete where
 
 open import Level using (suc)
 open import Function.Bundles using (Func; _⟨$⟩_)
 import Function.Construct.Identity as Id
 open import Data.Product.Base using (_,_; proj₁; proj₂)
+open import Data.Product.Function.NonDependent.Setoid using (proj₂ₛ)
 open import Data.Unit.Polymorphic.Base using (tt)
 open import Relation.Binary.Bundles using (Setoid)
 import Relation.Binary.PropositionalEquality.Core as ≡
@@ -36,6 +38,7 @@ open import Categories.NaturalTransformation.NaturalIsomorphism using (niHelper)
 open import QBS.Core
 open import QBS.Category
 open import QBS.Category.Forget
+open import QBS.Limits using (_×Q_)
 
 module _ {ℓ} (S : RandomSource ℓ) where
   open RandomSource S
@@ -158,6 +161,21 @@ module _ {ℓ} (S : RandomSource ℓ) where
         }
     ; zig = λ {A} → Setoid.refl A
     ; zag = λ {X} → Setoid.refl (Carrier X)
+    }
+
+  -- with a parameter: a family of morphisms indexed by A that respects its equality is one morphism on the
+  -- product with the discrete space (without the parameter this is `Disc⊣Forget`)
+  uncurryDisc : ∀ {A : Setoid ℓ ℓ} {B Y : QBS S} (F : Setoid.Carrier A → Hom S B Y) →
+    (∀ {a a′} → Setoid._≈_ A a a′ → ∀ b → Setoid._≈_ (Carrier Y) (map (F a) ⟨$⟩ b) (map (F a′) ⟨$⟩ b)) →
+    Hom S (_×Q_ S (DiscQ A) B) Y
+  uncurryDisc {A} {B} {Y} F resp = record
+    { map = record
+        { to = λ p → map (F (proj₁ p)) ⟨$⟩ proj₂ p
+        ; cong = λ {p} {q} (e , d) → Setoid.trans (Carrier Y) (Func.cong (map (F (proj₁ p))) d) (resp e (proj₂ q))
+        }
+    ; map-random = λ {γ} ((j , ix , a , h) , rb) →
+        random-resp Y (λ r → resp (Setoid.sym A (h r)) (proj₂ (γ ⟨$⟩ r)))
+          (glue-random Y ix (λ n → map (F (a n)) ∘ₛ (proj₂ₛ ∘ₛ γ)) (λ n → map-random (F (a n)) rb))
     }
 
   Codisc-faithful : Faithful Codisc
