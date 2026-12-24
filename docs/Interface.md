@@ -530,11 +530,16 @@ bounded, such as `x`, `x²` or `log x`. Every module below takes the parameter `
 - `cen`, `Ex-cen`, `Var-cen` — the centred test `f − c`; `E[(f − c)²] ≃ E[f²] − 2c E f + c²`; with `c = E f` this is the variance.
 - `Var-shift`, `Var-scale`, `Var-cong` — `Var (f + c) ≃ Var f`, `Var (c f) ≃ c² Var f`, respects `≐`.
 
-### Exponential families: `QBS.Continuous.ExpWeight`, `QBS.Continuous.ExpFamily`, `QBS.Continuous.ExpFamilyPost`
+### Exponential families: `QBS.Continuous.ExpWeight`, `QBS.Continuous.ExpFamily`, `QBS.Continuous.ExpFamilyPost`, `QBS.Continuous.ExpFamilyKL`, `QBS.Continuous.ExpFamilyProj`, `QBS.Continuous.ExpSieve`
 - `expW`, `expWT`, `log-expW` (`ExpWeight`) — `expW s = e^{s⁺} · e^{−s⁻}` as a weight in `WQ`, `expWT f` for a signed test, and `log (expW s) = s`.
 - `dotT`, `weight`, `partition`, `probPre` (`ExpFamily`) — `⟨η, T⟩ = Σⱼ ηⱼ Tⱼ`, `e^{⟨η, T⟩}`, `Z(η) = ∫ e^{⟨η, T⟩} dh` and its normalisation: the natural exponential family with base measure `h`, statistics `T` and parameter `η`.
 - `weight-sumTⁿ`, `partition-sumTⁿ`, `product-expFam` — N iid draws: for finite statistics (`FinT`) the weight of the summed statistic is the product of the weights, `Z_N(η) ≈ Z(η)ᴺ`, and the law of N independent draws is again the family on `Xᴺ`.
 - `priorPre`, `likWeight` (`ExpFamilyPost`) — conjugate updating: the conjugate prior `priorPre (χ, ν)` reweighted by the likelihood `likWeight T` is `priorPre (χ + ΣT, ν + N)`.
+- `density-expFam`, `KL-expFam`, `convex-A` (`ExpFamilyKL`) — for two members `P₁`, `P₂` of a family with finite statistics (submodule `Members`): `p = e^{⟨η₁ − η₂, T⟩ + (A₂ − A₁)}` is a density of `P₁` against `P₂`; if every `Tⱼ` is integrable under `P₁`, `KL (P₁ ‖ P₂) ≃ A₂ − A₁ − ⟨η₂ − η₁, E_{P₁}[T]⟩`, and hence `A₁ + ⟨η₂ − η₁, E_{P₁}[T]⟩ ≤ A₂`.
+- `expW-logS` (`ExpFamilyKL`) — `e^{log x} ≈ x` for `0 < x < ∞`.
+- `ratio-expFam`, `pythagorean-expFam`, `moment-matching-opt` (`ExpFamilyProj`) — for `P = q · h`, `q e^{−⟨η, T⟩ + A(η)}` is a density of `P` against the member `P_η` (submodule `Against`); if `q` has mass 1 and the member `P*` has the same finite expectations of `T` as `P`, then `KL (P ‖ P_η) ≃ KL (P ‖ P*) + KL (P* ‖ P_η)` for every `η`, so `P*` is the closest member to `P` (submodule `Projection`). `q` may vanish or be unbounded, and the divergences from `P` may be `+∞`.
+- `KL-le-exponent`, `KL-sup`, `KL-sup-norm` (`ExpSieve`) — `KL (p·Q ‖ Q) ≤ c` when `log p ≤ c` everywhere and `p·Q` is a probability; hence `KL (e^f·h ‖ e^g·h) ≤ ε` when `f − g ≤ ε` and both are probabilities (submodule `Exponents`), and `≤ 2ε` for the normalised measures when `|f − g| ≤ ε` (submodule `Normalised`). `f` and `g` are finite signed tests, not assumed bounded.
+- `logZ-sup`, `partition-pos-bnd` (`ExpSieve`) — `|f − g| ≤ ε` gives `|log Z_f − log Z_g| ≤ ε`, and `0 < Z_g < ∞` follows from `0 < Z_f < ∞`.
 
 ### Random vectors: `QBS.Continuous.RandomVector`, `QBS.Continuous.RandomVectorAff`, `QBS.Continuous.RandomVectorLaw`
 - `RV n X` — `n` signed tests with finite second moments on a probability `P`; `meanV`, `covM` — the mean vector and the covariance matrix over the signed ring.

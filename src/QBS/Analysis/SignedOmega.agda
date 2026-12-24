@@ -19,9 +19,9 @@ module Bounded (A : OmegaSemiring (L.suc L.zero)) where
 
   open import Algebra.Properties.Semiring.Mult semiring using (_×_; ×-homo-+; idem-×-homo-*)
 
-  -- the natural number n as an element of A
   open Exp A using (natE)
 
+  -- the natural number n as an element of A
   nat : ℕ → ∣A∣
   nat n = n × 1#
 

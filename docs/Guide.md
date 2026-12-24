@@ -233,7 +233,10 @@ divergence and entropy add over independent products (`KL-⊗`, `Ent-⊗`), for 
 **Exponential families, random vectors and sample estimators.** `Continuous.ExpFamily` builds the natural exponential
 family with base measure `h` and statistics `T` as `h` reweighted by `e^{⟨η, T⟩}`, normalised by the partition function
 `Z(η)`; `Continuous.ExpFamilyPost` proves conjugate updating: the prior `priorPre (χ, ν)` reweighted by the likelihood of
-`N` observations with summed statistic `ΣT` is `priorPre (χ + ΣT, ν + N)`. `Continuous.RandomVector` gives mean vectors
+`N` observations with summed statistic `ΣT` is `priorPre (χ + ΣT, ν + N)`. `Continuous.ExpFamilyKL` computes the KL
+divergence between two members, `A(η₂) − A(η₁) − ⟨η₂ − η₁, E_{η₁}[T]⟩`, and derives that `A` is convex. `Continuous.ExpFamilyProj` shows that the member whose
+statistics have the same expectations as under a distribution `P` with a density is the closest member to `P`. `Continuous.ExpSieve` bounds the KL divergence
+between two densities `e^f` and `e^g` by the sup-norm error of the exponents. `Continuous.RandomVector` gives mean vectors
 and covariance matrices of square-integrable signed tests, with `Cov (A X + b) = A Cov(X) Aᵀ`, and `Continuous.SgSample`
 proves that the sample mean and the sample variance are unbiased. See `Interface.md` for the names.
 
