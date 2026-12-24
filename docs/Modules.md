@@ -9,7 +9,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 191 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS` | 197 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
 | `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
@@ -269,8 +269,12 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.ExpFamily` | 452 | lem | Continuous exponential families on quasi-Borel spaces (used by `ExpFamilyPost`). |
 | `QBS.Continuous.ExpFamilyAlg` | 53 |  | Semiring identities for exponential families, used by `Continuous/ExpFamilyAux` and `Continuous/ExpFamily`, over an abstract commutative semiring. |
 | `QBS.Continuous.ExpFamilyAux` | 153 | lem | Signed tests, weights and product measures for exponential families (used by `Continuous/ExpFamily`). |
+| `QBS.Continuous.ExpFamilyBdd` | 249 | lem | Exponential families with bounded statistics on a probability base (plan 07, item 66 (b), first half). |
+| `QBS.Continuous.ExpFamilyDense` | 336 | lem | Polynomial exponential families approximate densities on [0,1] in KL (plan 07, item 66 (b), density, part 1). |
+| `QBS.Continuous.ExpFamilyDenseAlg` | 21 |  | The ring identity of `Continuous/ExpFamilyDense`, over an abstract commutative ring. |
 | `QBS.Continuous.ExpFamilyKL` | 331 | lem | KL divergence inside an exponential family, and convexity of the log-partition (plan 07, item 61). |
 | `QBS.Continuous.ExpFamilyKLAlg` | 120 |  | Ring algebra for the KL divergence inside an exponential family (plan 07, item 61; used by `Continuous/ExpFamilyKL`). |
+| `QBS.Continuous.ExpFamilyPoly` | 142 | lem | Polynomial exponential families on [0,1] (plan 07, item 66 (b), first half): p_η ∝ exp(η₁x + … + η_k x^k) against the uniform law. |
 | `QBS.Continuous.ExpFamilyPost` | 251 | lem | Continuous conjugate updating and Bayesian sufficiency: a conjugate prior times an exponential-family likelihood is again conjugate. |
 | `QBS.Continuous.ExpFamilyPostAlg` | 73 |  | Ring algebra of conjugate exponents (used by `Continuous/ExpFamilyPost`), over any commutative ring R (used at `Signed.signedRing`, the values of the natural-parameter and log-partition tests at a point): * `·-cong`, ... |
 | `QBS.Continuous.ExpFamilyPostAux` | 151 | lem | Finite signed tests, their values, and reweighting (used by `Continuous/ExpFamilyPost`). |

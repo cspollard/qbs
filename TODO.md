@@ -9,8 +9,8 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 
 ## Next (chosen 2026-12-24)
 
-**Item 79 of plan 07: the Gaussian family at every η** (`plans/ExpFam.md`, "Next: item 79"). New module `Continuous/ExpFamilyGauss`: the partition function of T = x against e^{−x²/2} dλ is e^{η²/2} times its value at 0, and the member at η is N(η, 1).
-Why this one: with item 61 it gives KL(N(μ,1) ‖ N(0,1)) = μ²/2, which the "Information quantities" entry below asks for, and what it needs (translation invariance of λ, the shifted Gaussian) is proved.
+**Item 66 (b) of plan 07, density theorem, part 2: Bernstein's theorem** (`plans/ExpFam.md`, "Next: item 66 (b), density theorem, part 2"). Part 1 (`Continuous/ExpFamilyDense`) shows that a density on [0, 1] is a limit, in KL, of members of the polynomial families, assuming that its logarithm has uniform polynomial approximations.
+Why this one: that assumption is the only gap. It needs a Bernstein theorem for uniformly continuous functions and the conversion of the Bernstein form into coefficients. To decide first: the route, through `agda-reals` (item 81), by coin flips and `WeakLaw.chebyshev`, or by the variance identity (untried).
 
 Before or alongside it, for plan 08: check that CI passed on `fb26cf3` (the first cold check of `QBS.Poisson`, `ListEntries` and `PoissonBinned`), then send `plans/08-reply.md` to `agda-hep`. Their answers may add work; nothing in plan 07 waits for them.
 
@@ -18,7 +18,7 @@ Before or alongside it, for plan 08: check that CI passed on `fb26cf3` (the firs
 
 - [ ] Poisson processes for `agda-hep` (plan 08, `plans/08-for-hep.md`): items 67–78 and the close are done. Merged into `main` on 2026-12-24 (cspollard/qbs#1), and the interfaces have one import, `QBS.Poisson` (log, "Outcome, use from outside"). Left, in order: send the reply drafted in `plans/08-reply.md`; `ListQ` of a discrete space against lists, if `agda-hep` wants it; implicit arguments that have to be passed by hand. Deferred there: symmetric tests determined by products `∏ g`, a central limit theorem, finitely supported measures over any commutative ring. Optional: move `IID.fⁿ` and `mapM-prodⁿ` to a lighter module (about 3 s and 440 MB per importer).
 - [ ] Small gaps noted in earlier items: `restrictM` (`Analysis/Restrict`) as a morphism of the continuous monad, like `scoreH`; Riesz for sub-probability measures (needs `μ-⊤ ≤ 1` in `BorelMeasure` and `mass` in place of `μ-⊤ ≈ 1` in `Daniell.Simple.∫-sconst`, `Ind`, `L-one`); disintegration along a continuous observation.
-- [ ] Exponential families and PAIRS (plan 07, `plans/ExpFam.md`): items 56–62 and 66 (a) are done (61, `Continuous/ExpFamilyKL`: KL inside a family and convexity of A; 62, `Continuous/ExpFamilyProj`: the moment-matching member is the closest; 66 (a), `Continuous/ExpSieve`: KL from a sup-norm error) and 79 (the Gaussian family at η ≠ 0) is next (above). Then: 65 (an affine embedder is sufficient at every N), 66 (b) (polynomial families) and 80 (Exp(λ) at every real rate). Item 63 (Cauchy's equation) is proposed for `agda-reals` and 64 (the pair condition makes the embedder affine) for `agda-nn`, split off from `agda-MLIR`; the plan has a table of which step goes where. Item 81 (the signed values as an ordered Heyting field of `agda-reals`, in a module outside `src/QBS.agda`) would let `qbs` use Bernstein's theorem and the analysis there. `OtherLibrariesPlan.md` has the planned chain `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, what moves where, and in which order.
+- [ ] Exponential families and PAIRS (plan 07, `plans/ExpFam.md`): items 56–62, 66 (a) and the polynomial families of 66 (b) are done (61, `Continuous/ExpFamilyKL`: KL inside a family and convexity of A; 62, `Continuous/ExpFamilyProj`: the moment-matching member is the closest; 66 (a), `Continuous/ExpSieve`: KL from a sup-norm error; 66 (b), `Continuous/ExpFamilyPoly`: the polynomial families on [0,1]; `Continuous/ExpFamilyDense`: the density theorem, assuming polynomial approximation) and part 2 of that theorem (Bernstein) is next. Then: 65 (an affine embedder is sufficient at every N), 79 (the Gaussian family at η ≠ 0) and 80 (Exp(λ) at every real rate). Item 63 (Cauchy's equation) is proposed for `agda-reals` and 64 (the pair condition makes the embedder affine) for `agda-nn`, split off from `agda-MLIR`; the plan has a table of which step goes where. Item 81 (the signed values as an ordered Heyting field of `agda-reals`, in a module outside `src/QBS.agda`) would let `qbs` use Bernstein's theorem and the analysis there. `OtherLibrariesPlan.md` has the planned chain `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, what moves where, and in which order.
 - [ ] Future directions (`plans/06-future-directions.md`, possibilities, not commitments): bias–variance decomposition and consistency; a higher-order showcase; a computable fragment; correctness of inference algorithms.
 - [ ] Cleanup left from the 2026-11 audit (`audit/SUMMARY.md`, "Overall implementation status", column "Remains", and the per-domain reports): duplicate proof routes (legacy `ExpRate*` packs, the uniform moments, the location–scale law), generic constructions (`withDensity`, double strength, abstract Bayes), `*Alg`/`*Aux` merges, renames (`CoinIntegral`, `Coin*`, `StatisticalLemmas`), splitting `Inference/`, and headers that still cite "plan N item M". The renames wait on the maintainer's questions listed there.
 - [ ] Simplification left from `plans/Simplify.md`: A.8; the rest of B.1 (commutativity is not generic, and the continuous model keeps its own `TM` and strength).
@@ -33,7 +33,7 @@ Before or alongside it, for plan 08: check that CI passed on `fb26cf3` (the firs
 
 - [ ] A small shared prelude for the import/open preamble repeated in `Inference/` and `Continuous/` (time its effect on check cost first).
 - [ ] Share `hp≤1`: near-identical copies in `Analysis/{GeometricNorm, TailFTC, Unbounded}` and `Continuous/{LebesgueInterval, UniformMomentN}`.
-- [ ] Importable entry points: `src/QBS.agda` exports nothing (qualified imports only) and reaches 233 of the 409 modules. For Poisson processes there is one: `QBS.Poisson`.
+- [ ] Importable entry points: `src/QBS.agda` exports nothing (qualified imports only) and reaches 233 of the 413 modules. For Poisson processes there is one: `QBS.Poisson`.
 
 ## The `simple` branch (future work, not the current focus)
 
@@ -98,7 +98,7 @@ Newest first within each group.
 
 ## Compile time
 
-The pathologies that once made single modules take 10 to 70 minutes are fixed, and the lessons are the durable part of this section. The numbers are from 2026-10-25 to 2026-10-30 (117 modules); the library now has 409.
+The pathologies that once made single modules take 10 to 70 minutes are fixed, and the lessons are the durable part of this section. The numbers are from 2026-10-25 to 2026-10-30 (117 modules); the library now has 413.
 
 **Library-wide flag.** `qbs.agda-lib` has `flags: --lossy-unification` (sound; unification of `f a₁…aₙ =?= f b₁…bₙ` tries the arguments first). It took `SFiniteStrong` from 193 s to 5 s, `JSum` 140 s → 4 s, and made `SFiniteStat` check. One fallout: `SFiniteStrong.strength-assoc` needed an explicit implicit argument.  The library now depends on it:
 on 2026-11-06, a cold check without the flag stopped at the third module, `QBS.Limits`, with unsolved constraints

@@ -130,6 +130,12 @@ import QBS.Continuous.ExpFamilyKL as ExpFamilyKL
 import QBS.Continuous.ExpFamilyProj as ExpFamilyProj
 -- A sup-norm error ε in the exponent gives KL divergence at most ε, or 2ε before normalisation.
 import QBS.Continuous.ExpSieve as ExpSieve
+-- Bounded statistics on a probability base: every parameter has a member; item 62 with no side conditions.
+import QBS.Continuous.ExpFamilyBdd as ExpFamilyBdd
+-- The polynomial exponential families on [0,1], against the uniform law.
+import QBS.Continuous.ExpFamilyPoly as ExpFamilyPoly
+-- KL approximation of densities by polynomial families, conditional on uniform polynomial approximation.
+import QBS.Continuous.ExpFamilyDense as ExpFamilyDense
 
 ------------------------------------------------------------------------
 -- Poisson processes (continuous model)
