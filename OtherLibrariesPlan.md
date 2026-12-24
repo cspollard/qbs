@@ -1,6 +1,6 @@
 # The other libraries, and how `qbs` should use them
 
-Date: 2026-12-24, read against `agda-logic` 9b4f95f, `agda-reals` b91b5f7, `agda-nn` f4442f0 and `agda-MLIR` e855eca.
+Date: 2026-12-24, read against `agda-logic` 9b4f95f, `agda-reals` b91b5f7, `agda-nn` b7cb3f3 and `agda-MLIR` 2ee0592.
 "Tested" means that Agda (or the command in question) was run; everything else was read from the sources.
 
 **Status**
@@ -8,7 +8,7 @@ Date: 2026-12-24, read against `agda-logic` 9b4f95f, `agda-reals` b91b5f7, `agda
 | Split | State | Left to do |
 |---|---|---|
 | `agda-logic` out of `agda-reals` | **done**: published, CI passes, and `agda-reals` uses it as the submodule `lib/agda-logic` | nothing |
-| `agda-nn` out of `agda-MLIR` | **published**; its first CI run had not finished on 2026-12-24 | make `agda-MLIR` use it ([steps](#splitting-off-agda-nn)) |
+| `agda-nn` out of `agda-MLIR` | **done**: published, and `agda-MLIR` uses it as the submodule `lib/agda-nn` | see that the CI of `agda-MLIR` passes on 2ee0592 |
 
 `qbs` has nothing to do for either.  Its next item is in [TODO.md](TODO.md).
 
@@ -19,7 +19,7 @@ Date: 2026-12-24, read against `agda-logic` 9b4f95f, `agda-reals` b91b5f7, `agda
 | Which code moves, and when? | [What moves where](#what-moves-where), [Order](#order) |
 | Should `qbs` use `agda-reals`? | [What `qbs` could use](#what-qbs-could-use) |
 | What is in `agda-reals` today? | [What `agda-reals` offers](#what-agda-reals-offers) |
-| What is left of the `agda-nn` split? | [Splitting off agda-nn](#splitting-off-agda-nn) |
+| How was `agda-nn` split off, and how is its pin moved? | [Splitting off agda-nn](#splitting-off-agda-nn) |
 
 ## The chain
 
@@ -32,7 +32,7 @@ Each library may import only those to its left:
 | `agda-logic` | the internal logic of a category: forcing, formulas, proof language | its own repository (38 modules, 7.6k lines) |
 | `agda-reals` | real numbers objects in a category; Bishop's reals; analysis over an abstract ordered field | its own repository (266 modules, 57k lines) |
 | `qbs` | quasi-Borel spaces, measures, probability, statistics | this repository |
-| `agda-nn` | networks as functions over an ordered field: universal approximation, embedders | its own repository (78 modules, 16.8k lines); `agda-MLIR` still has its own copy |
+| `agda-nn` | networks as functions over an ordered field: universal approximation, embedders | its own repository (78 modules, 16.8k lines) |
 | `agda-mlir` | the language, its emitter, AD, and the network programs `NN.*` | `agda-MLIR` |
 
 **The chain is a sound choice.**  No import in the five repositories points against it.  Two of its links are used by no
@@ -81,7 +81,7 @@ A lemma goes to the lowest library that can state it.
 | From | To | What | State |
 |---|---|---|---|
 | `agda-reals` | `agda-logic` | `Categories.Internal.*`, with its documents | done |
-| `agda-MLIR` | `agda-nn` | `UAT.*` except `UAT.Link.*`; the staged lemmas `Upstream.*` with their ledger | copied; not yet deleted in `agda-MLIR` |
+| `agda-MLIR` | `agda-nn` | `UAT.*` except `UAT.Link.*`; the staged lemmas `Upstream.*` with their ledger | done |
 | `agda-nn` | `agda-reals` | `Upstream.*`; then `UAT.Base` (box continuity), `UAT.PL.*`, `UAT.Poly.*`, and `UAT.Series` and `UAT.Family`, which they import | later |
 | new | `agda-reals` | Cauchy's functional equation on a ball (item 63) | open |
 | new | `agda-nn` | the pair condition makes the embedder affine (item 64); then the PAIRS theorem, with item 65 of `qbs` | open |
@@ -90,8 +90,8 @@ A lemma goes to the lowest library that can state it.
 ## Order
 
 1. ~~Split off `agda-logic`.~~  *Done.*
-2. Finish splitting off `agda-nn`: make `agda-MLIR` use it.  *Next.*
-3. Offer the staged `Upstream.*` lemmas to `agda-reals`; then update the pins of `agda-nn` and `agda-MLIR`.
+2. ~~Split off `agda-nn`, and make `agda-MLIR` use it.~~  *Done.*
+3. Offer the staged `Upstream.*` lemmas to `agda-reals`; then update the pins of `agda-nn` and `agda-MLIR`.  *Next.*
 4. Move `UAT.Base`, `UAT.PL.*`, `UAT.Poly.*` to `agda-reals`.  This brings Bernstein's theorem below `qbs`, which the
    density theorem of item 66 (b) needs.  Two things to do first: define `relu` lower down, since `UAT.PL.Interval` takes it
    from `UAT.Net.Shallow`; and show that box continuity agrees with that of `agda-reals` in dimension 1.
@@ -100,7 +100,7 @@ A lemma goes to the lowest library that can state it.
 
 The staged lemmas went along to `agda-nn` because `agda-nn` uses all 11 of those modules and `agda-MLIR` only a few.  The split
 then needed no change to `agda-reals` and renamed no module.  From step 2 to step 3, a few modules of
-`agda-MLIR` will import a lemma from `agda-nn`.
+`agda-MLIR` import a lemma from `agda-nn`.
 
 ## What `qbs` could use
 
@@ -166,11 +166,12 @@ Weak points, from its own audit (2026-12-22):
 
 ## Splitting off agda-nn
 
-Working notes for the session doing the split; nothing in this section is work for `qbs`.
+Done on 2026-12-24.  Notes on what was done and on working with the pin; nothing in this section is work for `qbs`.
 
-### Done: the library `agda-nn`
+### The library `agda-nn`
 
-[`agda-nn`](https://github.com/cspollard/agda-nn) is complete and published, at f4442f0.
+[`agda-nn`](https://github.com/cspollard/agda-nn) was published at f4442f0, where its CI passed; b7cb3f3 only
+updates a document.
 
 - **In it**: 66 modules `UAT.*`, 11 modules `Upstream.*`, `AgdaNN.Everything`, their documents, and their history from
   `agda-MLIR`.  No module was renamed and no proof changed.
@@ -182,34 +183,17 @@ Working notes for the session doing the split; nothing in this section is work f
 - *Tested*, according to its commit message: `make check` from cold (9 min, at most 2.0 GB), `make docs-check` and
   `make test-harness`.
 
-### To do: use it in `agda-MLIR`
+### Its use in `agda-MLIR`
 
-First see that the CI of `agda-nn` passes.  The rest is one commit in `agda-MLIR`, not begun (only three documents there
-mention the plan, uncommitted).
+One commit, 2ee0592.  The 77 modules and their documents are deleted there, and `agda-nn` is the submodule `lib/agda-nn` at
+b7cb3f3.
 
-*Tested* on scratch copies: `AgdaMLIR.Everything`, `AgdaMLIR.Models` and `Driver.Main` check with the 77 modules deleted and
-`agda-nn` as a library; Agda rechecked only `Everything` itself.  *Not tested*: the build of the generator, the emitted
-programs, CI.
-
-1. `git submodule add https://github.com/cspollard/agda-nn.git lib/agda-nn`, at f4442f0 or later.  (HTTPS as for
-   `agda-reals`, so that CI can clone it without a key.)  Delete what moved.
-2. Library and build:
-   - `agda-mlir.agda-lib`: `agda-nn` on the `depend` line;
-   - `Makefile`: a second line in `build/libraries`, and a rule that initialises the submodule (not recursively);
-   - `scripts/check-each.py`: `lib/agda-nn` in `PROJECTS`;
-   - `test/docs_check.py`: `lib/agda-nn` in `modules`;
-   - `AgdaMLIR.Everything`: remove the 77 imports.
-3. A target `make pins`, part of `docs-check`: the commit recorded in `git -C lib/agda-nn ls-tree HEAD lib/agda-reals` is
-   the one of `lib/agda-reals`.  It replaces `make upstream`.
-4. CI:
-   - both workflows: `submodules: recursive` becomes `true`;
-   - `check.yml`: `lib/agda-nn/_build` joins the cached paths and both `hashFiles`; call `make pins` here, since the image
-     used by `test.yml` has no `.git`;
-   - `test.yml`: remove `make upstream` from the `docker run`.
-5. Documents: the links to `UAT.md` and `UPSTREAM.md` in `README.md`, `CLAUDE.md`, `PLAN.md`, `Factorization.md`,
-   `docs/STYLE.md` and `docs/TRUST.md` become GitHub URLs, since GitHub does not follow a path into a submodule.  In
-   `STYLE.md`, the staging rule goes (it is in `agda-nn` now), and a rule for moving the pin (below) comes in.
-6. The checklist of `docs/STYLE.md`.  The emitted programs must not change: compare the generator's output before and after.
+- `make pins`, part of `docs-check`, replaces `make upstream`: the submodules are at their pins, and both repositories pin
+  the same `agda-reals`.  Submodules are never initialised recursively, in CI either.
+- Links to `UAT.md` and `UPSTREAM.md` are GitHub URLs, since GitHub does not follow a path into a submodule.
+- *Tested*: the checklist of its `docs/STYLE.md`, with a from-scratch check of three processes at once in place of
+  `make profile` (slowest module 52 s, at most 3.2 GB).  The generator's 40 outputs are byte-identical before and after.
+- *Not tested* when committed: the changed CI workflows and the Docker image.
 
 ### Working with the pin
 
