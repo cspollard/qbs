@@ -1,8 +1,9 @@
 # Plan 07: exponential families, information geometry, and PAIRS
 
 Exponential families in the continuous model, the KL divergence inside them, and the statistical half of the PAIRS
-theorem of Wehenkel, Kagan, Heinrich and Pollard (2026).  The half about embedders belongs in `agda-NN`, the library to
-be factored out of `agda-MLIR` (its `UAT.*` modules are the start of it; `Factorization.md` there, §1d).
+theorem of Wehenkel, Kagan, Heinrich and Pollard (2026).  The half about embedders belongs in `agda-nn`, the library to
+be factored out of `agda-MLIR` (its `UAT.*` modules are the start of it).  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md)
+has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
 **Status (2026-12-24):** items 56–60 are done.  **Next: item 61.**  Item numbers are fixed, since headers and other
 plans cite them.  Numbers 67–78 are plan 08's, so new items here start at 79.
@@ -13,14 +14,15 @@ plans cite them.  Numbers 67–78 are plan 08's, so new items here start at 79.
 | 61 | KL inside a family; A is convex | `qbs`, `Continuous/ExpFamilyKL` | 59 | **next** |
 | 62 | the moment-matching member is the closest | `qbs`, `Continuous/ExpFamilyProj` | 61 | open |
 | 63 | additive and continuous on a ball ⇒ linear (Cauchy's equation) | `agda-reals` | – | moved (proposed) |
-| 64 | the pair condition makes the embedder affine | `agda-NN` | 63 | moved (proposed) |
+| 64 | the pair condition makes the embedder affine | `agda-nn` | 63 | moved (proposed) |
 | 65 | affine embedder ⇒ sufficient at every N | `qbs`, `Inference/PairsTheorem` | 60 | open, small |
 | 66 | KL from a sup-norm error; polynomial families (Barron–Sheu without the rate) | `qbs`, `Continuous/ExpSieve` | 61, 62; 81 for the density theorem | open |
 | 79 | the Gaussian family at every η | `qbs`, `Continuous/ExpFamilyGauss` | 59 | open |
 | 80 | Exp(λ) at every real rate | `qbs`, in `Continuous/ExpFamily` | 59 | open, small |
-| 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, a separate module | – | open, needs a decision |
+| 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, a separate module | – | open, when needed |
 
-Order: 61, 62, then 65, 66, 79, 80 in any order; 81 when 66 or the PAIRS theorem needs it.  79 with 61 gives KL(N(μ,1) ‖ N(0,1)) = μ²/2, which `TODO.md` asks for.
+Order: 61, 62, then 65, 66, 79, 80 in any order; 81 when 66 or the PAIRS theorem needs it.  79 with 61 gives
+KL(N(μ,1) ‖ N(0,1)) = μ²/2, which `TODO.md` asks for.
 
 ## Next: item 61
 
@@ -77,8 +79,8 @@ Done means: both modules check with no holes, each in about 15 s or less with de
   To prove: those three structures.  The ring is done (`Signed.isCommutativeRing`), and `LogRecip.recC-mul` and
   `MonusAlg.cut-total` should give inverses and comparison.  The strict order (not y ≤ x), the lattice and the
   Archimedean property are to be written, from `lem₁`.  `IsCauchyComplete` is separate and not needed for Bernstein.
-  To decide first: `qbs` would depend on `agda-reals`.  Keep the instance out of `src/QBS.agda`, so that the main library
-  does not.
+  This is what makes `qbs` depend on `agda-reals`.  Keep the instance out of `src/QBS.agda`, so that the main library
+  does not.  More in [OtherLibrariesPlan.md](../OtherLibrariesPlan.md).
 
 ## PAIRS: what goes where
 
@@ -87,18 +89,19 @@ proof, sufficiency at N = 1 gives t* = g ∘ t_ω; sufficiency at N = 2 gives th
 g(y₁) + g(y₂) depends only on y₁ + y₂; Cauchy's functional equation then makes g affine.
 
 **The rule.**  A lemma goes to the lowest library that can state it: real analysis to `agda-reals`, networks and
-embedders to `agda-NN`, probability and statistics to `qbs`.  Neither `agda-NN` nor `qbs` depends on the other.
+embedders to `agda-nn`, probability and statistics to `qbs`.  `agda-nn` will be able to use `qbs`, so the whole theorem
+can be stated there; `qbs` never uses `agda-nn`.
 
 | Step of PAIRS | Mathematics | Home | Item |
 |---|---|---|---|
 | sufficient at N = 1 ⇒ t* = g ∘ t_ω | conditional laws | `qbs` | out of reach, assumed |
 | sufficient at N = 2 ⇒ the pair condition | conditional laws | `qbs` | out of reach, assumed |
 | additive and continuous on a ball ⇒ linear | real analysis | `agda-reals` | 63 |
-| the pair condition ⇒ t* = A t_ω + b on a box | embedders | `agda-NN` | 64 |
-| the same for the compiled networks | networks | `agda-MLIR`, as `UAT.Link.Set` | after 64 |
+| the pair condition ⇒ t* = A t_ω + b on a box | embedders | `agda-nn` | 64 |
+| the same for the compiled networks | network programs | `agda-MLIR`, as `UAT.Link.Set` | after 64 |
 | t* = A t_ω + b ⇒ equal posteriors at every N | statistics | `qbs` | 65 |
 | exponential families, KL, moment matching, Barron–Sheu | statistics | `qbs` | 56–62, 66, 79, 80 |
-| the whole theorem for a network, 64 with 65 | both | `agda-MLIR`, the one place that may depend on both | after 64, 65, 81 |
+| the whole theorem, 64 with 65 | both | `agda-nn`, in its statistical part | after 64, 65, 81 |
 
 Items 63 and 64 are proposed; nothing is written in the other repositories.  They fit there because uniform continuity
 on boxes with a modulus (`UAT.Base`), Archimedean fields and the networks (`UAT.Net.Deep`, `UAT.Net.Set`) exist there,
@@ -129,13 +132,13 @@ assumptions (v2, Appendix A); a box is connected, so 64 is safe.
 | `UAT.Poly.Bernstein.bernstein` | polynomials are uniformly dense on [0, 1]ᵈ | the approximation half of 66 |
 
 **Should any of it move to `qbs`?**  No.  The candidates are all analysis over an ordered field, so they belong lower
-down, in `agda-reals`, where both `agda-NN` and (through 81) `qbs` can use them:
+down, in `agda-reals`, where both `agda-nn` and (through 81) `qbs` can use them:
 
 - `UAT.Poly.Bernstein`, `UAT.PL.*` and the box continuity of `UAT.Base`, as `UPSTREAM.md` there already proposes;
 - the staged `Upstream.*` lemmas (mean-value inequality, antiderivative, Riemann sums, finite sums and products).
   `qbs` has its own derivative certificates and FTC on cuts, and does not need them.
 
-`UAT.Set*`, `UAT.Net.*`, `UAT.Act.*`, `UAT.ReLU.*`, `UAT.Graph.*` and `UAT.Transformer.*` are the core of `agda-NN`.
+The rest of `UAT.*`, except `UAT.Link.*`, is the core of `agda-nn`.
 What `qbs` should supply in the other direction, later: the laws of the samplers in `NN.Random` (uniform, Bernoulli,
 normal), and cross-entropy as a negative log-likelihood.  Both would be statements here about ideal samplers and
 densities, not moved code.
