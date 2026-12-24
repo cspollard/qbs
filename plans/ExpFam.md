@@ -5,14 +5,14 @@ theorem of Wehenkel, Kagan, Heinrich and Pollard (2026).  The half about embedde
 be factored out of `agda-MLIR` (its `UAT.*` modules are the start of it).  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md)
 has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
-**Status (2026-12-24):** items 56–60 are done.  **Next: item 61.**  Item numbers are fixed, since headers and other
+**Status (2026-12-24):** items 56–61 are done.  **Next: item 62.**  Item numbers are fixed, since headers and other
 plans cite them.  Numbers 67–78 are plan 08's, so new items here start at 79.
 
 | Item | What | Where | Needs | State |
 |---|---|---|---|---|
 | 56–60 | the families, conjugate updating, sufficiency | `qbs` | – | done |
-| 61 | KL inside a family; A is convex | `qbs`, `Continuous/ExpFamilyKL` | 59 | **next** |
-| 62 | the moment-matching member is the closest | `qbs`, `Continuous/ExpFamilyProj` | 61 | open |
+| 61 | KL inside a family; A is convex | `qbs`, `Continuous/ExpFamilyKL` | 59 | done |
+| 62 | the moment-matching member is the closest | `qbs`, `Continuous/ExpFamilyProj` | 61 | **next** |
 | 63 | additive and continuous on a ball ⇒ linear (Cauchy's equation) | `agda-reals` | – | moved (proposed) |
 | 64 | the pair condition makes the embedder affine | `agda-nn` | 63 | moved (proposed) |
 | 65 | affine embedder ⇒ sufficient at every N | `qbs`, `Inference/PairsTheorem` | 60 | open, small |
@@ -21,32 +21,13 @@ plans cite them.  Numbers 67–78 are plan 08's, so new items here start at 79.
 | 80 | Exp(λ) at every real rate | `qbs`, in `Continuous/ExpFamily` | 59 | open, small |
 | 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, a separate module | – | open, when needed |
 
-Order: 61, 62, then 65, 66, 79, 80 in any order; 81 when 66 or the PAIRS theorem needs it.  79 with 61 gives
+Order: 62, then 65, 66, 79, 80 in any order; 81 when 66 or the PAIRS theorem needs it.  79 with 61 gives
 KL(N(μ,1) ‖ N(0,1)) = μ²/2, which `TODO.md` asks for.
 
-## Next: item 61
+## Next: item 62
 
-The route was read off the sources and has not been typechecked.  Fix one family (h, k, T) with finite statistics
-(`FinTs T`) and parameters η₁, η₂, with partitions Zᵢ, normalisers nᵢ (`Zᵢ · nᵢ ≈ 1`) and log-partitions Aᵢ.
-
-1. **Statement** (`KL-expFam`).  `KL Q p i` takes a base Q and a density p.  Take Q = P_{η₂} (`ExpFamily.probPre`) and
-   p = e^{⟨η₁ − η₂, T⟩ + (A₂ − A₁)}, that is `expWT (dotT k (η₁ − η₂) T +T constT (A₂ − A₁))`.  Then
-   KL ≃∞ ι∞ (A₂ − A₁ − ⟨η₂ − η₁, E_{η₁}[T]⟩), if each Tⱼ is integrable under P_{η₁} (`SignedExpect.Int`).
-2. **The density is right:** `densPre P_{η₂} p ≈ᴹ P_{η₁}`, by `ExpFamilyPostAux.reweight-reweight` and
-   `ExpFamilyAux.expWT-+T`.  It needs e^{A} ≈ Z, the converse of `ExpWeight.log-expW`: not stated yet, but short from
-   `LogNeg.UD` (x · e^{log⁻ x} ≈ e^{log⁺ x}) and `ExpWeight.exp-inv`.
-3. **Its logarithm** is the exponent, by `ExpWeight.log-expW` at each point (`atSg`).
-4. **Integrate:** `Ex-+`, `Ex-scale`, `Ex-const`, and `Ex∞-ι` to pass from `Sg∞` to `Sg` (`SignedExpect`).  `KLInt`
-   comes from `KLInt-fin`, since P_{η₂} has mass 1 (`probPre-mass`).
-5. **Convexity** (`convex-A`): A₂ ≥ A₁ + ⟨η₂ − η₁, E_{η₁}[T]⟩, from `KL-nonneg` and step 4, in the order `_≤S_` of
-   `Analysis/SignedOrder`.  A lemma from `ι∞ x ≤∞ ι∞ y` to `x ≤S y` is probably needed; both are the same cross-added
-   inequality.
-
-To prove first: `dotT` is linear in T (`dotT-+`), but ⟨η₁ − η₂, T⟩ = ⟨η₁, T⟩ − ⟨η₂, T⟩ is not stated.  Use `atSg-dot`
-(`ExpFamilyPostAux`) and `ExpFamAlg`.  Keep the algebra over an abstract ring, in `Continuous/ExpFamilyKLAlg`.
-
-Done means: both modules check with no holes, each in about 15 s or less with dependencies built; `docs/Interface.md`,
-`docs/Modules.md`, `src/QBS.agda`, and the status here and in `TODO.md` are updated.
+The statement and route are under "The other items".  Item 61 supplies `ExpFamilyKL.Members.density-expFam`,
+`KL-expFam` and the lemmas `expW-logS`, `expW-neg-logS` (e^{Aᵢ} ≈ Zᵢ, e^{−Aᵢ} ≈ nᵢ).
 
 ## The other items
 
@@ -161,7 +142,7 @@ densities, not moved code.
 - **The posterior of 60 as a conditional of the joint law.**  60 proves the density form of Bayes' rule.  A family as a
   kernel Θ ⇒ T X can now be built with `KernelScale._⊙_` (plan 08), but conditioning on the data needs disintegration.
 
-## Done: items 56–60 (2026-11-06)
+## Done: items 56–61 (56–60 on 2026-11-06, 61 on 2026-12-24)
 
 | Item | Module | Result |
 |---|---|---|
@@ -170,9 +151,10 @@ densities, not moved code.
 | 58 | `Continuous/ExpWeight` | e^{s} for signed s: e^{s+t} ≈ e^{s} e^{t}, log e^{s} ≃ s, positive and finite |
 | 59 | `Continuous/ExpFamily` | Z(η), P_η, A(η); N draws form the family with Σᵢ T and partition Z(η)ᴺ; Exp(λ), the Gaussian at η = 0 |
 | 60 | `Continuous/ExpFamilyPost` | conjugate updating and Bayesian sufficiency for continuous parameters, also normalised |
+| 61 | `Continuous/ExpFamilyKL` | KL(P_{η₁} ‖ P_{η₂}) = A₂ − A₁ − ⟨η₂ − η₁, E_{η₁}[T]⟩; A₁ + ⟨η₂ − η₁, E_{η₁}[T]⟩ ≤ A₂ |
 
 Helpers: `ExpWeightAlg`, `ExpFamilyAlg`, `ExpFamilyAux`, `ExpFamilyPostAlg`, `ExpFamilyPostAux`,
-`ProdReweight`.  Each module checked in 14 s or less with dependencies built.  The full log of the round is in the
+`ProdReweight`, `ExpFamilyKLAlg`.  Each module checked in 14 s or less with dependencies built.  The full log of the round is in the
 history of this file (commit `29c73c6`).
 
 ## Conventions

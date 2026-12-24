@@ -522,11 +522,13 @@ bounded, such as `x`, `x²` or `log x`. Every module below takes the parameter `
 - `cen`, `Ex-cen`, `Var-cen` — the centred test `f − c`; `E[(f − c)²] ≃ E[f²] − 2c E f + c²`; with `c = E f` this is the variance.
 - `Var-shift`, `Var-scale`, `Var-cong` — `Var (f + c) ≃ Var f`, `Var (c f) ≃ c² Var f`, respects `≐`.
 
-### Exponential families: `QBS.Continuous.ExpWeight`, `QBS.Continuous.ExpFamily`, `QBS.Continuous.ExpFamilyPost`
+### Exponential families: `QBS.Continuous.ExpWeight`, `QBS.Continuous.ExpFamily`, `QBS.Continuous.ExpFamilyPost`, `QBS.Continuous.ExpFamilyKL`
 - `expW`, `expWT`, `log-expW` (`ExpWeight`) — `expW s = e^{s⁺} · e^{−s⁻}` as a weight in `WQ`, `expWT f` for a signed test, and `log (expW s) = s`.
 - `dotT`, `weight`, `partition`, `probPre` (`ExpFamily`) — `⟨η, T⟩ = Σⱼ ηⱼ Tⱼ`, `e^{⟨η, T⟩}`, `Z(η) = ∫ e^{⟨η, T⟩} dh` and its normalisation: the natural exponential family with base measure `h`, statistics `T` and parameter `η`.
 - `weight-sumTⁿ`, `partition-sumTⁿ`, `product-expFam` — N iid draws: for finite statistics (`FinT`) the weight of the summed statistic is the product of the weights, `Z_N(η) ≈ Z(η)ᴺ`, and the law of N independent draws is again the family on `Xᴺ`.
 - `priorPre`, `likWeight` (`ExpFamilyPost`) — conjugate updating: the conjugate prior `priorPre (χ, ν)` reweighted by the likelihood `likWeight T` is `priorPre (χ + ΣT, ν + N)`.
+- `density-expFam`, `KL-expFam`, `convex-A` (`ExpFamilyKL`) — for two members `P₁`, `P₂` of a family with finite statistics (submodule `Members`): `p = e^{⟨η₁ − η₂, T⟩ + (A₂ − A₁)}` is a density of `P₁` against `P₂`; if every `Tⱼ` is integrable under `P₁`, `KL (P₁ ‖ P₂) ≃ A₂ − A₁ − ⟨η₂ − η₁, E_{P₁}[T]⟩`, and hence `A₁ + ⟨η₂ − η₁, E_{P₁}[T]⟩ ≤ A₂`.
+- `expW-logS` (`ExpFamilyKL`) — `e^{log x} ≈ x` for `0 < x < ∞`.
 
 ### Random vectors: `QBS.Continuous.RandomVector`, `QBS.Continuous.RandomVectorAff`, `QBS.Continuous.RandomVectorLaw`
 - `RV n X` — `n` signed tests with finite second moments on a probability `P`; `meanV`, `covM` — the mean vector and the covariance matrix over the signed ring.

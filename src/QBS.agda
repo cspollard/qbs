@@ -124,6 +124,9 @@ import QBS.Continuous.UniformMean as UniformMean
 import QBS.Continuous.UniformCDF as UniformCDF
 import QBS.Continuous.UniformVariance as UniformVariance
 
+-- The KL divergence between two members of an exponential family, and convexity of the log-partition.
+import QBS.Continuous.ExpFamilyKL as ExpFamilyKL
+
 ------------------------------------------------------------------------
 -- Poisson processes (continuous model)
 

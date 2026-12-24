@@ -2,7 +2,8 @@
 
 Date: 2026-12-24.  This replaces `RealsAudit.md` (2026-12-11 and 12), which asked whether `qbs` should depend on
 `agda-reals`.  Read against `agda-reals` 16bace1 and `agda-MLIR` e855eca.  "Tested" means that Agda was run on it;
-everything else was read from the sources and documents.
+everything else was read from the sources and documents.  Reviewed the same day from the side of `agda-MLIR`: the chain
+stands, `agda-nn` can be split off first, and [the steps](#splitting-off-agda-nn) are worked out below.
 
 ## Summary
 
@@ -25,7 +26,7 @@ everything else was read from the sources and documents.
 | `agda-logic` | the internal logic of a category: forcing, formulas, proof language, theories | `agda-internal-logic/` in `agda-reals` (`Categories.Internal.*`, 7.6k lines) | separable: imports only `agda-categories` and stdlib, which `make layout` enforces |
 | `agda-reals` | real numbers objects in a category; Bishop's reals; analysis over an abstract ordered field | its own repository (266 modules, 57k lines without the logic) | active |
 | `qbs` | quasi-Borel spaces, measures, probability, statistics | this repository | active |
-| `agda-nn` | networks as functions over an ordered field, and theorems about them: universal approximation, embedders | `UAT.*` except `UAT.Link.*` in `agda-MLIR` (15.0k lines) | separable once its staged lemmas have a home (below) |
+| `agda-nn` | networks as functions over an ordered field, and theorems about them: universal approximation, embedders | `UAT.*` except `UAT.Link.*` in `agda-MLIR` (15.0k lines) | separable now, taking the staged `Upstream.*` along ([below](#splitting-off-agda-nn)) |
 | `agda-mlir` | the language, its emitter, AD, and the network programs `NN.*` | `agda-MLIR` | active |
 
 The names `agda-logic` and `agda-nn` are the planned ones.  The free cartesian category and the AD library, which
@@ -39,7 +40,10 @@ The names `agda-logic` and `agda-nn` are the planned ones.  The free cartesian c
    are constructive.  `qbs` takes excluded middle as a parameter and is slow to check from cold (29 minutes for 322
    modules in November; 402 now).  What needs both is the PAIRS theorem and, later, losses as likelihoods.  Keep those in
    one folder of `agda-nn`, and let a layout check forbid `qbs` in the rest, as `agda-reals` does for its layers.  Agda
-   checks only what is imported, so the approximation theorems then cost no more than now.
+   checks only what is imported, so the approximation theorems then cost no more to check than now.
+   That folder needs **its own `.agda-lib`** (say `agda-nn-stats`).  *Tested:* Agda refuses to load a library if any name
+   on its `depend` line is not registered, whether or not it is imported.  With `qbs` in `agda-nn.agda-lib`, everyone who
+   checks `agda-mlir` would have to install `qbs`, which is the objection of point 2.
    The alternative is to make `qbs` and `agda-nn` siblings and to join them in `agda-mlir`.  It avoids this link, but puts
    a theorem about abstract networks in a compiler repository.  The chain is better.
 2. **`agda-reals` < `qbs` makes every user of `qbs` install `agda-reals` and `agda-logic`**, `agda-hep` included, as soon
@@ -49,8 +53,9 @@ The names `agda-logic` and `agda-nn` are the planned ones.  The free cartesian c
    `NN` in their names; `agda-nn` should keep a different top-level namespace (`UAT`, or a new one).
 4. **One version of each library.**  `agda-MLIR` holds `agda-reals` as a submodule, pinned at 8ef11fb (2026-12-13).  With
    nested submodules a chain of five can bring in two copies of `agda-reals`.  Register each library once, and let the
-   consumer at the end list one commit for each.  The pins of `agda-categories` already differ: `agda-reals`' CI uses
-   `c2e7c13`, `qbs` uses `02be9337` (v0.3.0).
+   consumer at the end list one commit for each.  For `agda-nn` this means: submodules are not initialised recursively, and
+   `agda-MLIR` checks that its pin of `agda-reals` is the one `agda-nn` was checked against (step B3 below).
+   The pins of `agda-categories` already differ: `agda-reals`' CI uses `c2e7c13`, `qbs` uses `02be9337` (v0.3.0).
 5. **`agda-logic` is for the categorical half of `agda-reals`.**  `Data.Real.*` imports neither the logic nor
    `agda-categories`, and it is all that `qbs` and `agda-nn` need.  If installing the rest becomes a burden, split off
    the abstract layer too (M28 in `agda-reals`' plan).  This is not needed now.
@@ -117,21 +122,88 @@ A lemma goes to the lowest library that can state it.
 | From | To | What |
 |---|---|---|
 | `agda-reals` | `agda-logic` | `agda-internal-logic/`, with `Logic.md`, `Tutorial.md`, `LogicDSL.md` |
-| `agda-MLIR` | `agda-reals` | the staged `Upstream.*` lemmas; box continuity (`UAT.Base`); `UAT.PL.*`, `UAT.Poly.*` |
-| `agda-MLIR` | `agda-nn` | the rest of `UAT.*` except `UAT.Link.*` |
+| `agda-MLIR` | `agda-nn` | `UAT.*` except `UAT.Link.*`, and the staged `Upstream.*` with its ledger |
+| `agda-nn` | `agda-reals` | later: the `Upstream.*` lemmas; then box continuity (`UAT.Base`), `UAT.PL.*`, `UAT.Poly.*`, with `UAT.Series` and `UAT.Family`, which they import |
 | new | `agda-reals` | Cauchy's functional equation on a ball (item 63 of plan 07) |
 | new | `agda-nn` | the pair condition makes the embedder affine (64); then the PAIRS theorem, with `qbs`'s item 65 |
 | – | `qbs` | nothing moves in; it gains the statistics of plan 07 and item 81 |
 
 ## Suggested order
 
-1. Offer the staged `Upstream.*` lemmas to `agda-reals`, and update the pin in `agda-MLIR`.  `agda-nn` cannot leave
-   before this, or it would have to take the staging folder with it.
-2. Move `UAT.Base`, `UAT.PL.*`, `UAT.Poly.*` to `agda-reals`.
-3. Split off `agda-nn`, depending on `agda-reals` only.
+1. Split off `agda-nn` with its staging folder, depending on `agda-reals` only ([next section](#splitting-off-agda-nn)).
+2. Offer the staged `Upstream.*` lemmas to `agda-reals`; then move the pins of `agda-nn` and `agda-MLIR`.
+3. Move `UAT.Base`, `UAT.PL.*`, `UAT.Poly.*` to `agda-reals`.  Needed before item 66 of plan 07, not before.
 4. Item 81 in `qbs`, when it is needed.  This adds `agda-reals` < `qbs`.
-5. The PAIRS theorem in `agda-nn`.  This adds `qbs` < `agda-nn`.
+5. The PAIRS theorem in `agda-nn`.  This adds `qbs` < `agda-nn`, for its statistical part only.
 6. `agda-logic`, when a second library wants it.
 
-Nothing here blocks the next item of `qbs` itself (61, see `TODO.md`).  The documents of the other repositories
-(`Factorization.md` and `UAT.md` in `agda-MLIR`, `LogiSplit.md` and `PLAN.md` in `agda-reals`) do not mention this chain yet.
+An earlier version put 2 and 3 before 1, so that `agda-nn` would not take the staging folder with it.  Taking it is the
+better choice: `agda-nn` uses all 11 staged modules, `agda-MLIR` only a few, and `agda-MLIR` can import them from
+`agda-nn` unchanged.  So the split needs no change to `agda-reals`, and no module is renamed.  The price is that a few
+`AD`, `Linear`, `NN` and `Semantics` modules import a lemma from `agda-nn` until step 2 is done.
+
+Step 3 is more than a move.  `UAT.PL.Interval` takes `relu` from `UAT.Net.Shallow`, so define `relu` lower down first; and
+show that box continuity agrees with that of `agda-reals` in dimension 1.
+
+Nothing here blocks the next item of `qbs` itself (62, see `TODO.md`).  `Factorization.md` and `UAT.md` in `agda-MLIR` point to
+this plan; `LogiSplit.md` and `PLAN.md` in `agda-reals` do not mention the chain yet.
+
+## Splitting off agda-nn
+
+**What moves**: 66 modules `UAT.*` (15.0k lines, all but `UAT.Link.*`), 11 modules `Upstream.*` (1.7k lines), `UAT.md`,
+`UPSTREAM.md`, `test/upstream.py`.  **What stays**: the 9 modules `UAT.Link.*` (2.1k lines).  Outside `UAT` nothing in
+`agda-MLIR` but `AgdaMLIR.Everything` imports the moved `UAT.*`.  All module names stay as they are; two libraries may
+share the prefix `UAT` as long as no full name occurs twice.
+
+@@TESTED@@
+
+**Decisions** (defaults, to confirm): the repository is `cspollard/agda-nn`, public like the other two; the history of the
+moved files is kept; the first version pins `agda-reals` at 8ef11fb, as `agda-MLIR` does now, so that the split changes no
+version.  Creating and pushing the repository needs the owner's go-ahead.
+
+### A. Make `agda-nn`
+
+1. Extract the history, in a fresh clone and never in a working copy (`git filter-repo` rewrites it):
+
+   ```
+   git clone --no-local <agda-MLIR> agda-nn && cd agda-nn
+   git filter-repo --path src/UAT --path src/Upstream --path UAT.md --path UPSTREAM.md --path test/upstream.py --path LICENSE
+   git filter-repo --force --invert-paths --path src/UAT/Link
+   ```
+
+   *Tested:* this leaves 17 commits.
+2. Add `agda-nn.agda-lib` (`depend: standard-library-2.3 agda-reals`), the submodule `lib/agda-reals` at 8ef11fb, and
+   `src/AgdaNN/Everything.agda`, which imports all 77 modules.  `agda-categories` is not imported, but must be registered,
+   since `agda-reals.agda-lib` names it.
+3. Copy from `agda-MLIR` and cut down: `scripts/check-each.py`, `test/docs_check.py` and its test, the hook, `docs/STYLE.md`
+   (Agda rules, resource limits, staging), `CLAUDE.md`, and a `Makefile` with `check`, `profile`, `upstream`, `docs-check`.
+4. Add a layout check: `UAT.*` and `Upstream.*` import only the standard library, `Data.Real.*` and each other.  Until now
+   this was a grep described in `UAT.md` §2.
+5. Write a `README.md`; in `UAT.md`, say that `UAT.Link.*` is in `agda-mlir` and mend the links to files that did not move.
+6. CI: the Agda half of `agda-MLIR`'s `check.yml`, with its cache.
+7. `make check`, `make upstream`, `make docs-check`; commit; push.
+
+### B. Use it in `agda-MLIR`, in one commit
+
+1. `git submodule add https://github.com/cspollard/agda-nn.git lib/agda-nn`, at the commit just pushed.  Delete what moved.
+2. Library and build: `agda-nn` on the `depend` line of `agda-mlir.agda-lib`; in the `Makefile`, a second line in
+   `build/libraries` and a rule that initialises the submodule (not recursively); `lib/agda-nn` in `PROJECTS` of
+   `scripts/check-each.py` and in `modules` of `test/docs_check.py`; the 77 imports out of `AgdaMLIR.Everything`.
+3. A target `make pins`, part of `docs-check`: the commit recorded in `git -C lib/agda-nn ls-tree HEAD lib/agda-reals` is
+   the one of `lib/agda-reals`.  It replaces `make upstream`.
+4. CI: `submodules: recursive` becomes `true` in both workflows; `lib/agda-nn/_build` joins the cached paths and both
+   `hashFiles` in `check.yml`; `make upstream` leaves the `docker run` of `test.yml`.  `make pins` cannot run in the image,
+   which has no `.git`, so call it from `check.yml`.
+5. Documents: the links to `UAT.md` and `UPSTREAM.md` in `README.md`, `CLAUDE.md`, `PLAN.md`, `Factorization.md`,
+   `docs/STYLE.md` and `docs/TRUST.md` become GitHub URLs, since GitHub does not follow a path into a submodule.  In
+   `STYLE.md`, the staging rule moves to `agda-nn`, and a rule for moving the pin (below) comes in.
+6. The checklist of `docs/STYLE.md`.  The emitted programs must not change: compare the generator's output before and after.
+
+### Working with the pin
+
+- To take a new version: check it out in `lib/agda-nn`, run `make pins check`, and commit the pin on its own, saying what it
+  brings.
+- To change both: edit `agda-nn` on a branch (the submodule is a normal checkout), and push it before committing the pin, or
+  CI cannot fetch the commit.
+- To move `agda-reals`: first in `agda-nn`, then both pins of `agda-MLIR` in one commit.
+- New lemmas for `agda-reals` are staged in `agda-nn`, also those that `agda-MLIR` needs.
