@@ -113,7 +113,7 @@ What it could gain is analysis over its signed values `Sg`.
 | exp and log on those values | `Exp`, `NegExp`, `Continuous/Log*`, `ExpWeight` | no: proved here on cuts |
 | derivatives, integrals and the theorem linking them | `Analysis/Deriv*`, `FTCDyadic`, `ChangeOfVariables` | no: it has no integral |
 | signed values as an ordered field | `Sg`: a commutative ring with a partial order | **yes**, through item 81 |
-| uniform continuity, polynomials, Bernstein's theorem | absent | **yes**, through item 81 and step 4 above |
+| Bernstein's theorem for uniformly continuous functions | absent; `Continuous/ExpFamilyDense` takes its conclusion as the hypothesis `PolyApprox` | **yes**, through item 81 and step 4 above |
 | dropping excluded middle | `docs/Classical.md` | in part: the fan theorem, the Borel case splits and resizing remain |
 
 ### Item 81: `Sg` as an ordered field
@@ -127,6 +127,18 @@ Bishop's reals and no conversion between ℚ and ℚᵘ.
 - *Proved:* the commutative ring (`Signed.isCommutativeRing`).
 - *To prove, from `lem₁`:* the strict order; inverses (from `LogRecip.recC-mul`); the lattice and comparison (from
   `MonusAlg.cut-total`); the Archimedean property.  Bernstein does not need Cauchy completeness.
+
+### From Bernstein's theorem to the density theorem
+
+`Continuous/ExpFamilyDense` proves the density theorem of item 66 (b) from `PolyApprox f`: for every m there are k, a₀ and η
+with |f − (a₀ + η₁x + … + η_k x^k)| ≤ ½ᵐ on [0, 1].  With item 81 in place, `UAT.Poly.Bernstein.bernstein` leaves two things
+to prove:
+
+- **Coefficients.**  Its polynomials are sums over the Bernstein basis, defined by recursion on the degree
+  (b (n+1) k = (1 − y)·b n k + y·b n (k − 1)).  They have to be rewritten as a₀ + Σⱼ ηⱼ xʲ, by the same recursion.  This needs only
+  a commutative ring, so it can go next to the theorem.
+- **Points.**  It is about functions on the field, and `f` is a test on the unit interval `AQ`, whose points are cuts x ≤ 1.
+  The two have to be matched on [0, 1], and so do the tolerances 1/(n+1) and ½ᵐ.
 
 ### Options considered
 
