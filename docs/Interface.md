@@ -175,7 +175,7 @@ The `QBS.Inference.*` modules (statistics on top of the discrete and continuous 
 | conditionally iid kernels, coin with unknown bias | `Inference.CondIID`, `CondIIDCoin`, `CoinUniformPriorN` |
 | unbiased estimators, Chebyshev, weak law of large numbers | `Inference.Frequentist`, `Sampler`, `IIDLaw`, `WeakLaw` |
 | exponential and half-normal moments | `Inference.ExpMomentN`, `HalfNormal`, `HalfNormalMean` |
-| Gaussian laws | `Inference.GaussShift`, `GaussVar`, `GaussVectorLaw` |
+| Gaussian laws | `Inference.GaussShift`, `GaussVar`, `GaussVectorLaw`, `GaussExpFamily` |
 
 Strands: expectation calculus (`Expectation*`, `Domination`, `Poly*`), named distributions (`Exp*`, `Gauss*`, `HalfNormal*`), Bayesian
 inference (`Bayesian`, `ExpFamily`, `Coin*`, `CondIID*`) and frequentist inference (`Frequentist`, `Sampler`, `Uniform*`, `IIDLaw`,
@@ -522,7 +522,7 @@ bounded, such as `x`, `x²` or `log x`. Every module below takes the parameter `
 - `cen`, `Ex-cen`, `Var-cen` — the centred test `f − c`; `E[(f − c)²] ≃ E[f²] − 2c E f + c²`; with `c = E f` this is the variance.
 - `Var-shift`, `Var-scale`, `Var-cong` — `Var (f + c) ≃ Var f`, `Var (c f) ≃ c² Var f`, respects `≐`.
 
-### Exponential families: `QBS.Continuous.ExpWeight`, `QBS.Continuous.ExpFamily`, `QBS.Continuous.ExpFamilyPost`, `QBS.Continuous.ExpFamilyKL`, `QBS.Continuous.ExpFamilyProj`, `QBS.Continuous.ExpSieve`, `QBS.Continuous.ExpFamilyBdd`, `QBS.Continuous.ExpFamilyPoly`, `QBS.Continuous.ExpFamilyDense`
+### Exponential families: `QBS.Continuous.ExpWeight`, `QBS.Continuous.ExpFamily`, `QBS.Continuous.ExpFamilyPost`, `QBS.Continuous.ExpFamilyKL`, `QBS.Continuous.ExpFamilyProj`, `QBS.Continuous.ExpSieve`, `QBS.Continuous.ExpFamilyBdd`, `QBS.Continuous.ExpFamilyPoly`, `QBS.Continuous.ExpFamilyDense`, `QBS.Continuous.ExpFamilyGauss`, `QBS.Continuous.ExpFamilyGaussKL`, `QBS.Inference.GaussExpFamily`
 - `expW`, `expWT`, `log-expW` (`ExpWeight`) — `expW s = e^{s⁺} · e^{−s⁻}` as a weight in `WQ`, `expWT f` for a signed test, and `log (expW s) = s`.
 - `dotT`, `weight`, `partition`, `probPre` (`ExpFamily`) — `⟨η, T⟩ = Σⱼ ηⱼ Tⱼ`, `e^{⟨η, T⟩}`, `Z(η) = ∫ e^{⟨η, T⟩} dh` and its normalisation: the natural exponential family with base measure `h`, statistics `T` and parameter `η`.
 - `weight-sumTⁿ`, `partition-sumTⁿ`, `product-expFam` — N iid draws: for finite statistics (`FinT`) the weight of the summed statistic is the product of the weights, `Z_N(η) ≈ Z(η)ᴺ`, and the law of N independent draws is again the family on `Xᴺ`.
@@ -535,6 +535,9 @@ bounded, such as `x`, `x²` or `log x`. Every module below takes the parameter `
 - `partition-bdd`, `member`, `int-member`, `int-density`, `Projection` (`ExpFamilyBdd`, submodule `Bdd`) — for a base of mass 1 and statistics with `|T_j| ≤ b`: `0 < Z(η) < ∞` for every `η`, the statistics are integrable under every member and every probability `q · h`, and the statements of `ExpFamilyProj` hold with no side conditions but `q` having mass 1 and the member `η*` having its moments (`pythagorean`, `moment-matching`).
 - `uniformH`, `powers`, `Poly.partition-poly`, `Poly.moments-uniform`, `Poly.PolyProjection` (`ExpFamilyPoly`) — the polynomial families `exp(η₁x + … + η_k x^k)` against the uniform law on [0,1]: every `η` has a member, `(j+2) · E[x^{j+1}] = 1` under the uniform law, and `pythagorean-poly`, `moment-matching-poly`. Existence of `η*` is not claimed.
 - `normalise-const`, `KL-bound`, `KL-limit`, `KL-limit-moments` (`ExpFamilyDense`, submodules `Constant`, `Approx`, `Density`) — a constant in the exponent does not change the member; if `q = e^f` has mass 1 and `|f − (a₀ + ⟨η, T⟩)| ≤ ε` everywhere then `KL (q·h ‖ P_η) ≤ 2ε`; hence, **assuming** `PolyApprox f` (uniform polynomial approximation of `f` within every `½ᵐ`, not proved here), for every `m` some polynomial member is within `½ᵐ` of `q` in KL.
+- `partition-shift`, `partition-pos`, `norm-mul`, `member-shift`, `logPartition-gauss`, `mean-gauss` (`ExpFamilyGauss`) — the Gaussian family `gaussFam` (`T = x`, base `e^{−x²/2} dλ`) at **every** signed η: `Z(η) ≈ e^{η²/2} · Z(0)` with `0 < Z(η) < ∞`, the member is the standard Gaussian translated by η, `A(η) ≃ η²/2 + A(0)` and `E_η[x] ≃ η`. No value is claimed for `Z(0)`.
+- `density-gauss`, `KL-gauss` (`ExpFamilyGaussKL`) — `KL (P_{η₁} ‖ P_{η₂}) ≃ (η₂ − η₁)²/2`, for any measures `≈ᴹ` to the two members.
+- `normal₊`, `normal₋`, `density-normal`, `KL-normal` (`GaussExpFamily`) — the member at `±μ` is `N(±μ, 1)`, and `KL (N(μ,1) ‖ N(0,1)) ≃ μ²/2` for finite `μ ≥ 0`.
 
 ### Random vectors: `QBS.Continuous.RandomVector`, `QBS.Continuous.RandomVectorAff`, `QBS.Continuous.RandomVectorLaw`
 - `RV n X` — `n` signed tests with finite second moments on a probability `P`; `meanV`, `covM` — the mean vector and the covariance matrix over the signed ring.

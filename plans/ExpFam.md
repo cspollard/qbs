@@ -5,8 +5,8 @@ theorem of Wehenkel, Kagan, Heinrich and Pollard (2026).  The half about embedde
 split off from `agda-MLIR` (its `UAT.*` modules are the start of it).  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md)
 has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
-**Status (2026-12-24):** items 56–62, 66 (a), the families of 66 (b) and part 1 of its density theorem are done.
-**Next: part 2, Bernstein's theorem.**  Item numbers are fixed, since headers and other plans cite them.
+**Status (2026-12-24):** items 56–62, 66 (a), the families of 66 (b) and part 1 of its density theorem are done, and so is 79.
+**Next: item 65.**  Part 2 of the density theorem, Bernstein's theorem, waits (below).  Item numbers are fixed, since headers and other plans cite them.
 Numbers 67–78 are plan 08's, so new items here start at 79.
 
 | Item | What | Where | Needs | State |
@@ -16,26 +16,31 @@ Numbers 67–78 are plan 08's, so new items here start at 79.
 | 62 | the moment-matching member is the closest | `qbs`, `Continuous/ExpFamilyProj` | 61 | done |
 | 63 | additive and continuous on a ball ⇒ linear (Cauchy's equation) | `agda-reals` | – | moved (proposed) |
 | 64 | the pair condition makes the embedder affine | `agda-nn` | 63 | moved (proposed) |
-| 65 | affine embedder ⇒ sufficient at every N | `qbs`, `Inference/PairsTheorem` | 60 | open, small |
+| 65 | affine embedder ⇒ sufficient at every N | `qbs`, `Inference/PairsTheorem` | 60 | **next**, small |
 | 66 (a) | KL from a sup-norm error | `qbs`, `Continuous/ExpSieve` | 61 | done |
 | 66 (b), families | polynomial families on [0, 1], and 62 for them | `qbs`, `Continuous/ExpFamilyPoly` | 62, 66 (a) | done |
 | 66 (b), density 1 | KL limits of members, assuming uniform polynomial approximation | `qbs`, `Continuous/ExpFamilyDense` | 66 (a) | done |
-| 66 (b), density 2 | Bernstein: `PolyApprox f` for uniformly continuous f (Barron–Sheu without the rate) | `qbs` | a route, below | **next** |
-| 79 | the Gaussian family at every η | `qbs`, `Continuous/ExpFamilyGauss` | 59 | open, small |
+| 66 (b), density 2 | Bernstein: `PolyApprox f` for uniformly continuous f (Barron–Sheu without the rate) | `qbs` | a route, below | waiting |
+| 79 | the Gaussian family at every η | `qbs`, `Continuous/ExpFamilyGauss` | 59 | done |
 | 80 | Exp(λ) at every real rate | `qbs`, in `Continuous/ExpFamily` | 59 | open, small |
 | 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, a separate module | – | open, when needed |
 
-Order: part 2 of the density theorem, then 65, 79, 80 in any order; 81 when 66 or the PAIRS theorem needs it.  79 with
-61 gives KL(N(μ,1) ‖ N(0,1)) = μ²/2, which `TODO.md` asks for.
+Order: 65, then 80; part 2 of the density theorem when `agda-reals` has the theorem; 81 with it, or when the PAIRS
+theorem needs it.
 
-## Next: item 66 (b), density theorem, part 2
+## Next: item 65, an affine embedder is sufficient at every N
+
+See the list below.  It is small, needs nothing new, and is the statistical end of the PAIRS theorem.
+
+## Waiting: item 66 (b), density theorem, part 2
 
 Part 1 (`ExpFamilyDense`) shows: a density q = e^{f} on [0, 1] is a limit, in KL, of members of the polynomial families
 (`ExpFamilyPoly`), **if** `Density.PolyApprox f` holds: for every m there are k, a₀ and η with
 |f − (a₀ + η₁x + … + η_k x^k)| ≤ ½ᵐ at every point.  This is Barron and Sheu's subject, without their rate.  Part 2 is a
 Bernstein theorem giving `PolyApprox f` for uniformly continuous f, including the conversion of the Bernstein form
 Σⱼ C(n,j) xʲ (1−x)ⁿ⁻ʲ f(j/n) into the coefficients a₀, η.  Three routes to the theorem, the choice being the user's:
-- through `agda-reals`: `UAT.Poly.Bernstein`, by item 81 (below);
+- through `agda-reals`, by item 81 (below): **recommended**, not yet confirmed; it waits for the theorem
+  (`UAT.Poly.Bernstein` in `agda-nn`) to move to `agda-reals`;
 - here, from n coin flips and `WeakLaw.chebyshev`;
 - here, from the identity Σⱼ C(n,j) xʲ yⁿ⁻ʲ (j − nx)² = n x y (with y = 1 − x), proved by induction over a commutative
   ring, which would need no coin model and no binomial law.  Untried.
@@ -46,9 +51,6 @@ Bernstein theorem giving `PolyApprox f` for uniformly continuous f, including th
   Σᵢ t_ω(xᵢ) have equal posteriors, at every N.  Proof: Σᵢ t*(xᵢ) = A Σᵢ t_ω(xᵢ) + N b, then
   `ExpFamilyPost.posterior-data-sufficient` and its normalised form.  The affine relation is a hypothesis here; 64
   supplies it.
-- **79 `Continuous/ExpFamilyGauss`.**  The Gaussian family with known variance at every η.  Z(η) = ∫ e^{ηx − x²/2} dx =
-  e^{η²/2} Z(0), by completing the square.  The translation invariance it needs is proved (`RealShift.∫-shiftR`).  Then
-  identify P_η with N(η, 1) (`GaussShift`).  The family is `ExpFamily.gaussFam`, so far only known at η = 0.
 - **80 Exp(λ) for 0 < λ < ∞.**  `ExpFamily.ExpRate` takes a rate with a reciprocal and natural bounds.  `LogRecip.recC-mul`
   gives the reciprocal and `ExpWeight.bnd-natE` the bounds, so this is an instantiation.
 - **81 The signed values as a field of `agda-reals`.**  `Data.Real.Abstract` there is about ordinary setoids at any
@@ -141,7 +143,7 @@ densities, not moved code.
 - **The posterior of 60 as a conditional of the joint law.**  60 proves the density form of Bayes' rule.  A family as a
   kernel Θ ⇒ T X can now be built with `KernelScale._⊙_` (plan 08), but conditioning on the data needs disintegration.
 
-## Done: items 56–62, 66 (a), and of 66 (b) the families and density part 1 (56–60 on 2026-11-06, the rest on 2026-12-24)
+## Done: items 56–62, 66 (a), 79, and of 66 (b) the families and density part 1 (56–60 on 2026-11-06, the rest on 2026-12-24)
 
 | Item | Module | Result |
 |---|---|---|
@@ -155,9 +157,11 @@ densities, not moved code.
 | 66 (a) | `Continuous/ExpSieve` | KL ≤ ε for normalised densities e^{f}, e^{g} with f − g ≤ ε; \|log Z_f − log Z_g\| ≤ ε; KL ≤ 2ε before normalisation |
 | 66 (b) | `Continuous/ExpFamilyBdd`, `ExpFamilyPoly` | every η has a member when the statistics are bounded; x, …, x^k against the uniform law, its moments 1/(j+2), and 62 with no side conditions |
 | 66 (b) | `Continuous/ExpFamilyDense` | \|f − p\| ≤ ε gives KL(q·h ‖ P_η) ≤ 2ε; KL limits of members, assuming `PolyApprox f` |
+| 79 | `Continuous/ExpFamilyGauss`, `ExpFamilyGaussKL`, `Inference/GaussExpFamily` | at every η: Z(η) = e^{η²/2} Z(0), P_η = N(η, 1), E_η[x] = η, KL(P_{η₁} ‖ P_{η₂}) = (η₂ − η₁)²/2 |
 
 Helpers: `ExpWeightAlg`, `ExpFamilyAlg`, `ExpFamilyAux`, `ExpFamilyPostAlg`, `ExpFamilyPostAux`,
-`ProdReweight`, `ExpFamilyKLAlg`, `ExpFamilyProjAux`, `ExpSieveAlg`, `ExpFamilyDenseAlg`.  Each module checked in 14 s or less with dependencies built.  The full log of the round is in the
+`ProdReweight`, `ExpFamilyKLAlg`, `ExpFamilyProjAux`, `ExpSieveAlg`, `ExpFamilyDenseAlg`, `ExpFamilyGaussAlg`, `ExpFamilyGaussTr`.  Each module checked in 14 s or less with
+dependencies built, except those of 79 (up to about 30 s).  The full log of the round is in the
 history of this file (commit `29c73c6`).
 
 ## Conventions

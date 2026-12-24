@@ -25,7 +25,7 @@
 -- `∫ᴹ-lebR-dens` and `Sym.∫-sym`.
 -- Limits: the N-draw results take finite statistics (`FinT`) as a hypothesis, since e^{a + b} ≈ e^{a} e^{b} needs
 -- bounded negative parts (`ExpWeight.expW-+`); Exp(λ) is for a rate given with reciprocal data (`ExpRateInt.Int`); the
--- Gaussian family at η ≠ 0 (completing the square) is left to a later `ExpFamilyGauss`.
+-- Gaussian family at η ≠ 0 (completing the square) is in `ExpFamilyGauss`.
 module QBS.Continuous.ExpFamily where
 
 open import Data.Fin.Base using (Fin; zero; suc)

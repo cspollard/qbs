@@ -9,7 +9,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 196 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS` | 202 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
 | `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
@@ -63,6 +63,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.ExpectationResp` | 136 | lem | `E-at` respects the equality of measures of the monad (`Continuous/Monad`): if `p ≈ᵖ q` (all integrals of [0,1]-valued tests agree) then the expectation of a bounded signed statistic is the same under `p` and `q`. |
 | `QBS.Inference.Frequentist` | 167 | lem | Frequentist inference, layer 1 (see `plans/03-bayesian-frequentist.md`): experiments, statistics, bias, variance, mean squared error and unbiasedness, built on the signed expectation of Plan 2. |
 | `QBS.Inference.GaussAffine` | 69 | lem | The Gaussian N(μ, σ²) from the standard one by the affine statistic `x ↦ μ + σx` (item B of `plans/03`), with no new integral. |
+| `QBS.Inference.GaussExpFamily` | 157 | lem | The members of the Gaussian exponential family (`Continuous/ExpFamilyGauss`) are the normal distributions of `Inference/GaussShift` at scale 1: `normal₊` (η = μ: N(μ, 1)) and `normal₋` (η = −μ: N(−μ, 1)), for every fi... |
 | `QBS.Inference.GaussReal` | 212 | lem | The standard Gaussian on the whole real line `RQ = WQ +Q WQ` (`Continuous/RealLine`), with `E[X] ≃ 0` and `E[X²] ≃ 1`, and no value for `π` (nor for `Z = ∫₀^∞ e^{−x²/2}`): the density is the symmetric `[φ , φ]`, `φ = ... |
 | `QBS.Inference.GaussRealAbs` | 97 | lem | The Gaussian absolute moment on the real line: `E\|X\| ≃ n′ (1 + 1)`, where `n′ = n · ½` is the normaliser of `gaussR` (`(Z + Z) · n′ ≈ 1`, `Inference/GaussReal`), so `(Z + Z) · E\|X\| ≃ 2` (`√(2/π)` classically). |
 | `QBS.Inference.GaussScale` | 131 | lem | Scaled symmetric distributions on the real line, and N(0, s²) (plan 03 "Tests and the real line"). |
@@ -272,6 +273,10 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.ExpFamilyBdd` | 249 | lem | Exponential families with bounded statistics on a probability base (plan 07, item 66 (b), first half). |
 | `QBS.Continuous.ExpFamilyDense` | 336 | lem | Polynomial exponential families approximate densities on [0,1] in KL (plan 07, item 66 (b), density, part 1). |
 | `QBS.Continuous.ExpFamilyDenseAlg` | 21 |  | The ring identity of `Continuous/ExpFamilyDense`, over an abstract commutative ring. |
+| `QBS.Continuous.ExpFamilyGauss` | 484 | lem | The Gaussian exponential family at every natural parameter (plan 07, item 79): `ExpFamily.gaussFam`, T = x on the real line, base h = e^{−x²/2} dλ (`gaussBase`), for EVERY signed η. |
+| `QBS.Continuous.ExpFamilyGaussAlg` | 96 |  | The ring identities of `Continuous/ExpFamilyGauss`, over an abstract commutative ring with h + h ≈ 1. |
+| `QBS.Continuous.ExpFamilyGaussKL` | 305 | lem | KL divergences in the Gaussian exponential family (`Continuous/ExpFamilyGauss`; plan 07, item 79): KL(P_{η₁} ‖ P_{η₂}) = (η₂ − η₁)²/2 (`KL-gauss`, with its density `density-gauss`), for every pair of signed η. |
+| `QBS.Continuous.ExpFamilyGaussTr` | 251 | lem | Translations of the real line `RQ` by a signed value (helper for `Continuous/ExpFamilyGauss`). |
 | `QBS.Continuous.ExpFamilyKL` | 331 | lem | KL divergence inside an exponential family, and convexity of the log-partition (plan 07, item 61). |
 | `QBS.Continuous.ExpFamilyKLAlg` | 120 |  | Ring algebra for the KL divergence inside an exponential family (plan 07, item 61; used by `Continuous/ExpFamilyKL`). |
 | `QBS.Continuous.ExpFamilyPoly` | 142 | lem | Polynomial exponential families on [0,1] (plan 07, item 66 (b), first half): p_η ∝ exp(η₁x + … + η_k x^k) against the uniform law. |

@@ -136,6 +136,12 @@ import QBS.Continuous.ExpFamilyBdd as ExpFamilyBdd
 import QBS.Continuous.ExpFamilyPoly as ExpFamilyPoly
 -- KL approximation of densities by polynomial families, conditional on uniform polynomial approximation.
 import QBS.Continuous.ExpFamilyDense as ExpFamilyDense
+-- The Gaussian family at every η: partition e^{η²/2} Z(0), mean η, members translates of the standard Gaussian.
+import QBS.Continuous.ExpFamilyGauss as ExpFamilyGauss
+-- KL(P_η₁ ‖ P_η₂) = (η₂ − η₁)²/2 in the Gaussian family.
+import QBS.Continuous.ExpFamilyGaussKL as ExpFamilyGaussKL
+-- The members are N(η, 1); KL(N(μ,1) ‖ N(0,1)) = μ²/2.
+import QBS.Inference.GaussExpFamily as GaussExpFamily
 
 ------------------------------------------------------------------------
 -- Poisson processes (continuous model)
