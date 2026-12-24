@@ -4,8 +4,7 @@
 --   * `massP-cells`: a family of sets that covers μ splits its mass, μ(X) ≈ ∑ᵢ μ(Pᵢ);
 --   * `massP-restrict-reweight`: the mass of P under g · ρ is ∫_P g dρ; `∫-restrict-const`: γ ρ(P) if g ≡ γ on P;
 --   * for a binning `c : X ⇒ FinQ k`: `binOf x`, the bin of a point, `binCount i xs`, the number of entries of xs
---     in bin i, and `prodL-bins`: ∏ⱼ h(xⱼ) ≈ ∏ᵢ γᵢ^(binCount i xs) for h constant, γᵢ, on the bins;
---   * `tupleL n x`, the sequence x₀ … x_{n−1}, with `prodL-tupleL`.
+--     in bin i, and `prodL-bins`: ∏ⱼ h(xⱼ) ≈ ∏ᵢ γᵢ^(binCount i xs) for h constant, γᵢ, on the bins.
 -- Route: `massP-cells` and the two integrals are linearity and pointwise identities; `prodL-bins` is an induction on
 -- the length, where one point raises the count of its own bin (`PoissonRestrict.filterL-in`/`filterL-out`,
 -- `PoissonPartition.cell-true`, `cell-disjoint`) and `FinProducts.∏ᵛ-bump` multiplies that factor.
@@ -17,7 +16,6 @@ open import Data.Nat.Base using (ℕ; zero; suc)
 open import Data.Fin.Base using (Fin; zero; suc)
 open import Data.Product.Base using (_,_; proj₁)
 open import Data.Sum.Base using (inj₁; inj₂)
-open import Data.Unit.Polymorphic.Base using (tt)
 open import Data.Empty using (⊥-elim)
 open import Relation.Binary.Bundles using (Setoid)
 open import Relation.Binary.PropositionalEquality.Core using (_≡_; _≢_; cong)
@@ -136,21 +134,6 @@ module PoissonBins (lem₁ : LEM₁) where
       ∫ᴹ {X} ρ (mulH {X} (constW γ) (ind P))          ≈⟨ cmul ρ γ (ind P) ⟩
       γ * ∫ᴹ {X} ρ (ind P)                            ≈⟨ *-cong refl (sym (massP-restrict-∫ P ρ)) ⟩
       γ * massP {X} (restrict P ρ) ∎
-
-    ----------------------------------------------------------------------------
-    -- sequences from tuples
-
-    tupleP : ∀ n → (Fin n → ∣ X ∣) → ∣ Pow X n ∣
-    tupleP zero x = tt
-    tupleP (suc n) x = x zero , tupleP n (λ i → x (suc i))
-
-    tupleL : ∀ n → (Fin n → ∣ X ∣) → ∣ ListQ X ∣
-    tupleL n x = lift n , tupleP n x
-
-    prodL-tupleL : ∀ (h : Hom S X WQ) n (x : Fin n → ∣ X ∣) →
-      map (prodL h) ⟨$⟩ tupleL n x ≈ ∏ⁿ n (λ i → map h ⟨$⟩ x i)
-    prodL-tupleL h zero x = refl
-    prodL-tupleL h (suc n) x = *-cong refl (prodL-tupleL h n (λ i → x (suc i)))
 
   ------------------------------------------------------------------------------
   -- the counts of a sequence in the bins

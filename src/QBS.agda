@@ -127,8 +127,12 @@ import QBS.Continuous.UniformVariance as UniformVariance
 ------------------------------------------------------------------------
 -- Poisson processes (continuous model)
 
+-- One import for the names below: `open import QBS.Poisson`, `open Poisson lem₁`.
+import QBS.Poisson as Poisson
+
 -- Finite sequences, the exponential measure `ExpM μ = Σₙ μⁿ/n!`, and the Poisson process with its likelihood.
 import QBS.Continuous.ListQ as ListQ
+import QBS.Continuous.ListEntries as ListEntries
 import QBS.Continuous.ExpMeasure as ExpMeasure
 import QBS.Continuous.PoissonProcess as PoissonProcess
 
@@ -160,6 +164,7 @@ import QBS.Inference.UniformExperiment as UniformExperiment
 -- counts in bins.
 import QBS.Inference.PoissonLikelihood as PoissonLikelihood
 import QBS.Inference.PoissonDist as PoissonDist
+import QBS.Inference.PoissonBinned as PoissonBinned
 
 ------------------------------------------------------------------------
 -- Examples

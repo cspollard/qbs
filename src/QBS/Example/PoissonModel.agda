@@ -15,8 +15,9 @@
 --     factor does not depend on θ, so where it is neither 0 nor ∞ the two likelihoods carry the same information:
 --     binning loses nothing for such a model.  The identity holds as it stands at 0 and ∞ (0 · ∞ = 0, x⁰ = 1).
 -- Route: `likelihood-at` from `PoissonLikelihood.LK-at` and linearity; `density` and `bayes-rule` are
--- `PPP-likelihoodK` and `bayesPPP`; `binned-joint` is `PoissonDist.counts-joint` at the cells of c; `binned-unbinned`
--- from `FinProducts.poisson-regroup`, `PoissonBins.massP-cells` and `prodL-bins`, and `NegExpAdd.negExp-⊕`.
+-- `PPP-likelihoodK` and `bayesPPP`; `binned-joint` is `PoissonBinned.counts-joint-bins`; `binned-unbinned` from
+-- `FinProducts.poisson-regroup`, `PoissonBinned.binMean-sum`, `PoissonBins.prodL-bins` and `NegExpAdd.negExp-⊕`.
+-- Everything from the library comes through the one import `QBS.Poisson`.
 module QBS.Example.PoissonModel where
 
 open import Data.Nat.Base using (ℕ)
@@ -27,65 +28,12 @@ open import Relation.Binary.PropositionalEquality.Core using (cong) renaming (sy
 open import Relation.Binary.Bundles using (Setoid)
 import Relation.Binary.Reasoning.Setoid as SetoidReasoning
 
-open import QBS.Core
-open import QBS.Category
-open import QBS.Limits using (_×Q_; fstQ; sndQ)
-open import QBS.BoolQ using (module BoolOn)
-open import QBS.Classical using (LEM₁; lemOf)
-open import QBS.Analysis.Omega using (module OmegaSemiring)
-open import QBS.Analysis.Lebesgue using (module Lebesgue)
-open import QBS.Analysis.Exp using (module Exp)
-open import QBS.Analysis.FinProducts using (module FinProducts)
-open import QBS.Analysis.NegExp using (module NegExp)
-open import QBS.Analysis.NegExpAdd using (module NegExpAdd)
-open import QBS.Continuous.Sample using (S)
-open import QBS.Continuous.Weights using (module Weights)
-open import QBS.Continuous.SFinite using (module SFinite)
-open import QBS.Continuous.SFiniteStrong using (module SFiniteStrong)
-open import QBS.Continuous.SFiniteIncl using (module SFiniteIncl)
-open import QBS.Continuous.SFiniteReweight using (module SFiniteReweight)
-open import QBS.Continuous.SFiniteNorm using (module SFiniteNorm)
-open import QBS.Continuous.FatouAux using (module FatouAux)
-open import QBS.Continuous.Product using (module Product)
-open import QBS.Continuous.FinProd using (module FinProd)
-open import QBS.Continuous.ListQ using (module ListQ)
-open import QBS.Continuous.ExpMeasure using (module ExpMeasure)
-open import QBS.Continuous.PoissonProcess using (module PoissonProcess)
-open import QBS.Continuous.PoissonRestrict using (module PoissonRestrict)
-open import QBS.Continuous.PoissonPartition using (module PoissonPartition)
-open import QBS.Continuous.PoissonBins using (module PoissonBins)
-open import QBS.Inference.PoissonLikelihood using (module PoissonLikelihood)
-open import QBS.Inference.PoissonDist using (module PoissonDist)
+open import QBS.Poisson
 
 module PoissonModel (lem₁ : LEM₁) where
-  open Lebesgue (lemOf lem₁) using (A)
-  open OmegaSemiring A using (_≈_; _+_; _*_; 1#; refl; sym; trans; +-cong; *-cong; *-identityʳ; setoid)
-    renaming (Carrier to ∣A∣)
+  open Poisson lem₁
+  open Values using (_≈_; _+_; _*_; 1#; refl; sym; trans; +-cong; *-cong; setoid) renaming (Carrier to ∣A∣)
   open SetoidReasoning setoid
-  open Exp A using (pw)
-  open FinProducts A using (∏ᵛ; ∏ᵛ-cong; ∑ⁿ; pw-cong; poisson-regroup)
-  open NegExp (lemOf lem₁) using (negExp; negExp-cong; negExp-zero)
-  open NegExpAdd (lemOf lem₁) using (negExp-⊕)
-  open BoolOn S using (BoolQ; trueQ)
-  open Weights (lemOf lem₁) using (WQ; constW)
-  open SFinite (lemOf lem₁) using (XW; ∫ᴹ; ∫ᴹ-cong; _≈ᴹ_; module C)
-  open SFiniteStrong (lemOf lem₁) using (fixH)
-  open SFiniteIncl (lemOf lem₁) using (ιPre)
-  open SFiniteReweight (lemOf lem₁) using (mulH; reweightPre; ∫ᴹ-reweight)
-  open SFiniteNorm (lemOf lem₁) using (massP)
-  open FatouAux lem₁ using (addX; ∫ᴹ-addX)
-  open Product (lemOf lem₁) using (cmul)
-  open FinProd lem₁ using (∏ⁿ; prodT)
-  open ListQ lem₁ using (ListQ; prodL)
-  open ExpMeasure lem₁ using (ExpM; fact⁻¹)
-  open PoissonProcess lem₁ using (PPP)
-  open PoissonRestrict lem₁ using (restrict)
-  open PoissonPartition lem₁ using (FinQ; cell; cell-disjoint; cell-covers; cell-true)
-  open PoissonBins lem₁
-    using (∏ⁿ≈∏ᵛ; massP-cells; massP-restrict-reweight; ∫-restrict-const; tupleL; prodL-tupleL; binOf; binCount;
-           prodL-bins)
-  open PoissonLikelihood lem₁ using (LK; LK-at; PPP-likelihoodK; likAt; posteriorPPP; bayesPPP)
-  open PoissonDist lem₁ using (ℕQ; atQ; counts; counts-joint; poissonW)
   open QBS
   open Hom
 
@@ -121,12 +69,7 @@ module PoissonModel (lem₁ : LEM₁) where
 
     -- the expected number of events
     expected : ∀ θ → massP {X} (intensity θ) ≈ strength θ * Sig + Bkg
-    expected θ = begin
-      massP {X} (intensity θ)                ≈⟨ ∫ᴹ-reweight {X} (gθ θ) ρ (constW 1#) ⟩
-      ∫ᴹ {X} ρ (mulH {X} (gθ θ) (constW 1#))
-        ≈⟨ ∫ᴹ-cong {X} ρ {mulH {X} (gθ θ) (constW 1#)} {gθ θ} (λ x → *-identityʳ _) ⟩
-      ∫ᴹ {X} ρ (gθ θ)                        ≈⟨ ∫-g θ ρ ⟩
-      strength θ * Sig + Bkg ∎
+    expected θ = trans (massP-reweight (gθ θ) ρ) (∫-g θ ρ)
 
     ----------------------------------------------------------------------------
     -- unbinned
@@ -175,14 +118,18 @@ module PoissonModel (lem₁ : LEM₁) where
 
       -- the expected count in bin i
       binMass : ∣ Θ ∣ → Fin k → ∣A∣
-      binMass θ i = massP {X} (restrict (bin i) (intensity θ))
+      binMass θ = binMean c (intensity θ)
 
       bin-mean : ∀ θ i → binMass θ i ≈ strength θ * Sᵢ i + Bᵢ i
-      bin-mean θ i = trans (massP-restrict-reweight (bin i) (gθ θ) ρ) (∫-g θ (restrict (bin i) ρ))
+      bin-mean θ i = trans (binMean-reweight c (gθ θ) ρ i) (∫-g θ (restrict (bin i) ρ))
 
       -- the indicator of the event "there are nᵢ events in bin i, for every i"
       binEvent : (Fin k → ℕ) → Hom S (ListQ X) WQ
-      binEvent ns = _∘H_ S (prodT k (λ _ → ℕQ) (λ i → atQ (ns i))) (counts k bin)
+      binEvent = countEvent c
+
+      -- the data lie in the event of their own counts
+      binEvent-own : ∀ xs → map (binEvent (λ i → binCount c i xs)) ⟨$⟩ xs ≈ 1#
+      binEvent-own = countEvent-own c
 
       binned-joint : ∀ θ (ns : Fin k → ℕ) → ∫ᴹ {ListQ X} (PPP (intensity θ)) (binEvent ns) ≈
         ∏ⁿ k (λ i → poissonW (strength θ * Sᵢ i + Bᵢ i) (ns i))
@@ -194,7 +141,7 @@ module PoissonModel (lem₁ : LEM₁) where
         ∏ᵛ k (λ i → poissonW (strength θ * Sᵢ i + Bᵢ i) (ns i))  ≈⟨ sym (∏ⁿ≈∏ᵛ k _) ⟩
         ∏ⁿ k (λ i → poissonW (strength θ * Sᵢ i + Bᵢ i) (ns i)) ∎
         where
-          joint = counts-joint k bin (intensity θ) (cell-disjoint c) (cell-covers c (intensity θ)) ns
+          joint = counts-joint-bins c (intensity θ) ns
           poisson-cong : ∀ n {l l′} → l ≈ l′ → poissonW l n ≈ poissonW l′ n
           poisson-cong n e = *-cong (negExp-cong e) (*-cong refl (pw-cong n e))
 
@@ -220,7 +167,7 @@ module PoissonModel (lem₁ : LEM₁) where
             (Setoid.reflexive setoid (cong γ (≡-sym (cell-disjoint c x i (binOf c x) e (cell-true c x)))))
 
         binMass-const : ∀ i → binMass θ i ≈ γ i * r i
-        binMass-const i = trans (massP-restrict-reweight (bin i) (gθ θ) ρ)
+        binMass-const i = trans (binMean-reweight c (gθ θ) ρ i)
           (∫-restrict-const (bin i) (gθ θ) (γ i) (on-bin i) ρ)
 
         private
@@ -228,7 +175,7 @@ module PoissonModel (lem₁ : LEM₁) where
           to-likelihood : ∀ xs →
             negExp (∑ⁿ k (binMass θ)) * ∏ᵛ k (λ i → pw (γ i) (countsOf xs i)) ≈ map likelihood ⟨$⟩ (θ , xs)
           to-likelihood xs = trans
-            (*-cong (negExp-cong (sym (massP-cells k bin (intensity θ) (cell-covers c (intensity θ)))))
+            (*-cong (negExp-cong (sym (binMean-sum c (intensity θ))))
               (sym (prodL-bins c (gθ θ) γ const xs)))
             (sym (LK-at g ρ θ xs))
 
@@ -245,4 +192,4 @@ module PoissonModel (lem₁ : LEM₁) where
           (map likelihood ⟨$⟩ (θ , xs)) * binFactor xs ∎
           where
             ns = countsOf xs
-            joint = counts-joint k bin (intensity θ) (cell-disjoint c) (cell-covers c (intensity θ)) ns
+            joint = counts-joint-bins c (intensity θ) ns

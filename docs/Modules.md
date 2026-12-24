@@ -9,7 +9,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 178 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS` | 183 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
 | `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
@@ -79,8 +79,9 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.MultiSample` | 116 | lem | Samples of random vectors: sample mean and covariance estimators (plan 05 item 54 in `plans/`). |
 | `QBS.Inference.MultiSampleAlg` | 148 | lem | Observations of iid random vectors, transported along their law (helper for `MultiSample`; plan 05 item 54). |
 | `QBS.Inference.MultiSampleRing` | 94 |  | Ring identities for samples of random vectors (helper for `MultiSample`; plan 05 item 54), over an abstract commutative ring (instantiated at the signed values), with the finite sums of `Analysis/SgLinAlg`. |
-| `QBS.Inference.PoissonDist` | 447 | lem | The number of points of a Poisson process, and the binned likelihood (plan 08, item 75). |
-| `QBS.Inference.PoissonLikelihood` | 193 | lem | The likelihood of a parameter θ given the points of a Poisson process of intensity g(θ , ·) · ρ, as a morphism in θ and the data together (plan 08, item 71). |
+| `QBS.Inference.PoissonBinned` | 112 | lem | The counts of a Poisson process in the bins of a map `c : X ⇒ FinQ k` (plan 08, close): the results of `PoissonDist` on families of sets, for the cells of c, where disjointness and covering hold for every measure. |
+| `QBS.Inference.PoissonDist` | 454 | lem | The number of points of a Poisson process, and the binned likelihood (plan 08, item 75). |
+| `QBS.Inference.PoissonLikelihood` | 205 | lem | The likelihood of a parameter θ given the points of a Poisson process of intensity g(θ , ·) · ρ, as a morphism in θ and the data together (plan 08, item 71). |
 | `QBS.Inference.PolyDomination` | 164 | lem | Polynomial growth gives integrability, by `Inference/Domination`. |
 | `QBS.Inference.PolyDominationOdd` | 108 | lem | Polynomial domination of every degree under the half-normal (extends `Inference/PolyDomination`, which has even degree only). |
 | `QBS.Inference.ProductMarginals` | 239 | lem | Marginals of the product measure `p ⊗ᵖ q` (`Inference/ExpectationProduct`), and the sum of two exponential draws. |
@@ -98,6 +99,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.IsQBSLike` | 36 |  | `IsQBSLike ℓ C`: what a category `C` must provide for QBS-style probabilistic programming: cartesian closure (higher-order programs), binary and ℕ-indexed coproducts (branching, discrete data), ℕ-indexed products (inf... |
 | `QBS.IsStatisticalQBSLike` | 21 |  | `IsStatisticalQBSLike`: `IsQBSLike` plus a `StatisticalInterface` (soft conditioning and normalisation). |
 | `QBS.Limits` | 132 |  | Finite limits in QBSCat S: terminal object, binary products, equalizers (`FinitelyComplete`). |
+| `QBS.Poisson` | 150 | lem | One import for Poisson processes, their likelihoods and their counts (plan 08, close; an index, no new results). |
 | `QBS.Probability` | 160 |  | `ProbabilityInterface`: an abstract probability monad over a cartesian closed category with a probe object ℛ. |
 | `QBS.Probes` | 32 |  | The space ℛQ of random sources, and the correspondence between random elements of X and probes ℛQ ⇒ X. |
 | `QBS.Statistical` | 197 |  | `StatisticalInterface`: abstract soft conditioning on top of a `ProbabilityInterface`, assembled from small structures, each with the laws it needs and the operations derivable from it: `Weights`        weights W: a c... |
@@ -324,6 +326,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.LebesgueShiftAlg` | 199 | lem | The interval computations for the translation of Lebesgue measure (`LebesgueShift`), at the level of the integrals of the tests `χ[a,b)` and `χ{∞}` against a pre-measure. |
 | `QBS.Continuous.LipTest` | 90 | lem | Locally Lipschitz functions are tests, and so is everything with `Deriv` data. |
 | `QBS.Continuous.LipTestAlg` | 247 | lem | Helper for `LipTest`: arithmetic of the tolerances ½ⁿ against a bounded Lipschitz constant, and the difference of cuts. |
+| `QBS.Continuous.ListEntries` | 124 | lem | Finite sequences from their entries, and their length (plan 08, close; the points of `ListQ`, for use from outside): * `tupleL n x`, the sequence x₀ … x_{n−1} of a family `x : Fin n → ∣ X ∣`, with `prodL-tupleL`, ∏ⱼ h... |
 | `QBS.Continuous.ListQ` | 165 | lem | Finite sequences in a quasi-Borel space: the countable coproduct of the powers Xⁿ (plan 08, item 67). |
 | `QBS.Continuous.ListSplit` | 72 | lem | Separating a sequence on a coproduct by side (plan 08, item 73): * `LL X Y = ListQ X × ListQ Y`, with `consX : X × LL ⇒ LL`, `consY : Y × LL ⇒ LL`, adding a point on one side; * `part : ListQ (X + Y) ⇒ LL X Y`, keepin... |
 | `QBS.Continuous.LogCore` | 280 | lem | The positive part of the logarithm, `logP x = log (x ⊔ 1)` as a lower real (used by `SignedLog`):  q ∈ logP x  iff  q < 0, or some p > q and s ∈ x have e^p ≤ s (`Le p s`, from `LogRat`). |
@@ -336,7 +339,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.Monus` | 121 | lem | Truncated subtraction of cuts, x ∸ t, and the tests x ↦ x ∸ t and x ↦ t ∸ x. |
 | `QBS.Continuous.MonusAlg` | 106 | lem | Algebra of rationally bounded lower reals and truncated subtraction. |
 | `QBS.Continuous.NatCancel` | 35 | lem | Cancelling a positive natural factor in the order of the lower reals (lower-real arithmetic, misfiled here; helper for `Inference/WeakLaw`). |
-| `QBS.Continuous.PoissonBins` | 202 | lem | Lemmas for binning a Poisson process (plan 08, close; helper for `Example/PoissonModel`): * `massP-cells`: a family of sets that covers μ splits its mass, μ(X) ≈ ∑ᵢ μ(Pᵢ); * `massP-restrict-reweight`: the mass of P un... |
+| `QBS.Continuous.PoissonBins` | 185 | lem | Lemmas for binning a Poisson process (plan 08, close; helper for `Example/PoissonModel`): * `massP-cells`: a family of sets that covers μ splits its mass, μ(X) ≈ ∑ᵢ μ(Pᵢ); * `massP-restrict-reweight`: the mass of P un... |
 | `QBS.Continuous.PoissonKernel` | 106 | lem | The exponential measure and the Poisson process as kernels in a parameter (plan 08, item 70). |
 | `QBS.Continuous.PoissonPartition` | 423 | lem | The Poisson process on the cells of a finite partition (plan 08, item 74). |
 | `QBS.Continuous.PoissonProcess` | 149 | lem | The Poisson process with intensity μ, an s-finite measure on X, as a measure on the finite sequences `ListQ X`, and its likelihood (plan 08, item 69): * `PPP μ = e^{−μ(X)} · ExpM μ`, with its integrals `PPP-∫`; * `PPP... |
@@ -432,7 +435,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Example.Bayes` | 55 |  | Bayes' rule for the discrete model, generic in the normalisable semiring. |
 | `QBS.Example.Conditioning` | 77 |  | Rejection-style conditioning with `do`-notation: the programs of `Example/Program.agda` over the sub-probability measures of `Model/SubProb.agda`, where `guard` discards runs and the missing mass is the probability of... |
 | `QBS.Example.HardConditioning` | 97 |  | Hard conditioning in the discrete model: restrict a sub-probability measure to the points where a Boolean observation holds (disintegration along a Boolean-valued function). |
-| `QBS.Example.PoissonModel` | 249 | lem | A counting experiment, unbinned and binned (plan 08, close). |
+| `QBS.Example.PoissonModel` | 196 | lem | A counting experiment, unbinned and binned (plan 08, close). |
 | `QBS.Example.Probability` | 85 | lem | Real probabilities with `do`-notation: the programs of `Example/Program.agda` over the additive semiring ([0,∞], +, ×) of lower cuts. |
 | `QBS.Example.Program` | 192 | lem | A worked example: probabilistic programs in Agda's `do`-notation on the discrete QBS model. |
 | `QBS.Example.Recipes` | 65 | lem | Copy-and-paste set-ups, referenced from docs/Guide.md: the imports and `open`s needed to state a result about (1) a Bernoulli coin in the discrete model (with a proof of its mean), and (2) the uniform distribution in ... |

@@ -2,7 +2,7 @@
 
 -- The number of points of a Poisson process, and the binned likelihood (plan 08, item 75).  For s-finite μ on X:
 --   * `ℕQ`, the natural numbers as the coproduct of countably many points; `count : ListQ X ⇒ ℕQ`; `atQ n`, the
---     indicator of {n}; `poissonW l n = e^{−l} lⁿ/n!`;
+--     indicator of {n} (`atQ-same`, `atQ-other`); `poissonW l n = e^{−l} lⁿ/n!`;
 --   * `PoissonM l`, the Poisson measure on ℕQ, with `∫-PoissonM`, `PoissonM-at`; `Poisson l` is the probability, for
 --     bounded l;
 --   * `count-law`: count₊ (PPP μ) ≈ᴹ PoissonM (μ(X)), at any mass (both sides vanish at μ(X) = ∞); `count-prob`, and
@@ -21,7 +21,7 @@ open import Function.Bundles using (Func; _⟨$⟩_)
 open import Data.Nat.Base using (ℕ; zero; suc)
 open import Data.Nat.Properties using (_≟_)
 open import Data.Fin.Base using (Fin; zero; suc)
-open import Data.Product.Base using (_×_; _,_; proj₁; proj₂)
+open import Data.Product.Base using (_,_; proj₁; proj₂)
 open import Data.Empty using (⊥-elim)
 open import Data.Unit.Polymorphic.Base using (tt)
 open import Relation.Nullary.Decidable.Core using (yes; no)
@@ -31,7 +31,7 @@ import Relation.Binary.Reasoning.Setoid as SetoidReasoning
 
 open import QBS.Core
 open import QBS.Category
-open import QBS.Limits using (_×Q_; 1Q)
+open import QBS.Limits using (1Q)
 open import QBS.Complete using (ΣQ; copairΣ)
 open import QBS.BoolQ using (module BoolOn)
 open import QBS.Classical using (LEM₁; lemOf)
@@ -135,6 +135,13 @@ module PoissonDist (lem₁ : LEM₁) where
 
   atQ : ℕ → Hom S ℕQ WQ
   atQ n = copairΣ S {I = Lift _ ℕ} (λ _ → 1Q S) (λ m → constW {1Q S} (δ n (lower m)))
+
+  -- the values of the indicator of {n}
+  atQ-same : ∀ n → map (atQ n) ⟨$⟩ numQ n ≈ 1#
+  atQ-same = δ-same
+
+  atQ-other : ∀ n m → m ≡.≢ n → map (atQ n) ⟨$⟩ numQ m ≈ 0#
+  atQ-other = δ-other
 
   poissonW : ∣A∣ → ℕ → ∣A∣
   poissonW l n = negExp l * (fact⁻¹ n * pw l n)

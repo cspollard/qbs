@@ -227,6 +227,18 @@ Two layers with the same shape: the probability monad (`Monad`, `Strong`) and th
 - `Exch`, `prodⁿ-exch`, `Exch-mix`, `condIID-exch` (`Exchangeable`) — invariance under adjacent transpositions; product laws and mixtures of them are exchangeable.
 - `coins-iid`, `coins-iidSeq`, `draws-iid` (`CoinCoordsJoint`) — the coordinates of the fair coin are mutually iid (`CoinCoords`: pairwise only).
 
+### `QBS.Poisson`
+One import for the sections on Poisson processes below: `open import QBS.Poisson`, then `open Poisson lem₁`.
+- `Measureˢ`, `Prob` — the s-finite measures `C.Pre (XW X)` and the probability measures `C.Pre X` on `X`.
+- `Values`, `Signed` — arithmetic on `[0,∞]` and on signed values, not opened: `open Values using (_≈_; _*_; refl)`.
+
+### `QBS.Continuous.ListEntries`
+Points of `ListQ X` from their entries, and their length (module parameter `lem₁ : LEM₁`).
+- `tupleP`, `tupleL`, `prodL-tupleL` — the sequence with entries `x₀ … x_{n−1}`, and the product over it.
+- `fromList`, `prodL-fromList`, `lengthL-fromList` — the sequence with the entries of a list.
+- `lengthL`, `entryL`, `lengthL-tupleL`, `entryL-tupleL`, `tupleL-entryL` — length and entries; every sequence is the tuple of its entries.
+- `lengthL-cong`, `lengthL-nil`, `lengthL-cons`, `lengthL-++`, `lengthL-mapL` — the length of equal sequences, of append and of `mapL`.
+
 ### `QBS.Continuous.ListQ`, `QBS.Continuous.ExpMeasure`, `QBS.Continuous.PoissonProcess`
 Finite sequences and the Poisson process (module parameter `lem₁ : LEM₁`; `μ`, `ρ` are s-finite measures on `X`).
 - `Pow`, `ListQ`, `inj`, `nilH`, `consH`, `_++_`, `mapL` (`ListQ`) — the sequences `ListQ X = Σₙ Xⁿ`, their constructors, append, and a map applied to every entry.
@@ -261,6 +273,7 @@ Kernels in a parameter `θ : Θ` (module parameter `lem₁ : LEM₁`; `K : Θ �
 - `_⊙_`, `⊙-at` (`KernelScale`) — the kernel with a density `g ⊙ ρ : θ ↦ g(θ , ·) · ρ`, and its value at each `θ`.
 - `massK`, `ExpK`, `ExpK-at`, `PPPK`, `PPPK-at`, `PPP-cong` (`PoissonKernel`) — `ExpM` and `PPP` as kernels in `θ`, equal at each `θ` to `ExpM (K θ)` and `PPP (K θ)`.
 - `LK`, `LK-at` (`PoissonLikelihood`) — the likelihood `Θ × ListQ X ⇒ WQ`, `e^{−∫g(θ,·)dρ} ∏ᵢ g(θ , xᵢ)`, equal at `θ` to `L (g θ) ρ`.
+- `massP-reweight`, `LK-value` (`PoissonLikelihood`) — the mass of `g · ρ` is `∫ g dρ`; the value of `LK` written out.
 - `PPP-likelihoodK`, `PPPK-likelihood`, `PPP-joint` (`PoissonLikelihood`) — `PPP (g θ · ρ) ≈ᴹ LK θ · ExpM ρ`, and the joint law `π ⋉ PPPK (g ⊙ ρ) ≈ᴹ LK · (π ⊗ ExpM ρ)`.
 - `likAt`, `likAt-at`, `posteriorPPP`, `bayesPPP` (`PoissonLikelihood`) — the likelihood of fixed data as a function of `θ`, and Bayes' rule for a probability prior.
 
@@ -291,24 +304,31 @@ Restriction and superposition (module parameter `lem₁ : LEM₁`; s-finite inte
 
 ### `QBS.Inference.PoissonDist`
 The number of points and the binned likelihood (module parameter `lem₁ : LEM₁`).
-- `ℕQ`, `numQ`, `count`, `atQ`, `poissonW`, `valQ`, `countS`, `massS` — the number of points and `e^{−l} lⁿ/n!`.
+- `ℕQ`, `numQ`, `count`, `atQ`, `atQ-same`, `atQ-other`, `poissonW`, `valQ`, `countS`, `massS` — the number of points and `e^{−l} lⁿ/n!`.
 - `PoissonM`, `∫-PoissonM`, `PoissonM-at`, `Poisson`, `∫-Poisson` — the Poisson distribution on `ℕQ`.
 - `count-law`, `count-prob`, `law-count` — the count of `PPP μ` is Poisson with mean `μ(X)`.
 - `counts`, `cellMass`, `counts-law`, `counts-joint`, `counts-Indep` — the counts in the cells are independent Poisson, `P(n₁ … n_k) = ∏ᵢ e^{−lᵢ} lᵢ^{nᵢ}/nᵢ!`.
 - `count-mean`, `count-var`, `countInt₂` — mean and variance of the count are both `μ(X)`.
 
+### `QBS.Inference.PoissonBinned`
+The counts in the bins of a map `c : X ⇒ FinQ k` (module parameter `lem₁ : LEM₁`).
+- `binCounts`, `binMean`, `binMean-sum`, `binMean-reweight` — the vector of counts, and the expected counts `μ(bin i)`.
+- `countEvent`, `countEvent-own` — the indicator of "`nᵢ` points in bin `i`, for every `i`", and its value 1 at a sequence with those counts.
+- `counts-law-bins`, `counts-joint-bins`, `counts-Indep-bins` — `counts-law`, `counts-joint` and `counts-Indep` for the cells of `c`, with no side conditions.
+- `count-lengthL` — `count` is the length.
+
 ### `QBS.Continuous.PoissonBins`, `QBS.Analysis.FinProducts`
 Lemmas for binning (module parameter `lem₁ : LEM₁`; `FinProducts` takes an ω-semiring).
 - `massP-cells`, `massP-restrict-reweight`, `∫-restrict-const` (`PoissonBins`) — the mass of `X` is the sum over the cells of a cover; the mass of `P` under `g · ρ` is `∫_P g dρ`.
 - `binOf`, `binCount`, `prodL-bins` (`PoissonBins`) — the bin of a point, the number of entries in a bin, and `∏ⱼ h(xⱼ) ≈ ∏ᵢ γᵢ^nᵢ` for `h` constant on the bins.
-- `tupleP`, `tupleL`, `prodL-tupleL`, `∏ⁿ≈∏ᵛ` (`PoissonBins`) — the sequence with entries `x₀ … x_{n−1}`, and the product over it.
+- `∏ⁿ≈∏ᵛ` (`PoissonBins`) — the product of `FinProd` is that of `FinProducts`.
 - `∑ⁿ`, `∏ᵛ`, `∑ⁿ-cong`, `∏ᵛ-cong`, `∏ᵛ-1`, `∏ᵛ-*`, `∏ᵛ-bump`, `pw-cong`, `pw-*`, `∏ᵛ-exp`, `poisson-regroup` (`FinProducts`) — finite sums and products, and the regrouping of a product of Poisson weights.
 
 ### `QBS.Example.PoissonModel`
 A counting experiment with intensity `m(θ) s(x) + b(x)` (module parameter `lem₁ : LEM₁`).
 - `Model`, `g`, `gθ`, `intensity`, `Sig`, `Bkg`, `∫-g`, `expected` — the model and its expected number of events.
 - `likelihood`, `likelihood-seq`, `likelihood-at`, `density`, `Posterior`, `posterior`, `bayes-rule` — the unbinned likelihood, written out, as a density, and in Bayes' rule.
-- `Binned`, `bin`, `binMass`, `bin-mean`, `binEvent`, `binned-joint` — the expected counts and the joint probability of the counts.
+- `Binned`, `bin`, `binMass`, `bin-mean`, `binEvent`, `binEvent-own`, `binned-joint` — the expected counts and the joint probability of the counts.
 - `countsOf`, `binFactor`, `Constant`, `binMass-const`, `binned-unbinned` — for an intensity constant on each bin, binned = unbinned × a factor without `θ`.
 
 ### `QBS.Continuous.SFinite`, `QBS.Continuous.SFiniteStat`
