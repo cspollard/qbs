@@ -8,7 +8,7 @@ Date: 2026-12-24, read against `agda-logic` 9b4f95f, `agda-reals` b91b5f7, `agda
 | Split | State | Left to do |
 |---|---|---|
 | `agda-logic` out of `agda-reals` | **done**: published, CI passes, and `agda-reals` uses it as the submodule `lib/agda-logic` | nothing |
-| `agda-nn` out of `agda-MLIR` | **made, but only on this machine** (`~/Math/agda-nn`, one commit after the extracted history); the GitHub repository exists and is empty | push it; then make `agda-MLIR` use it ([steps](#splitting-off-agda-nn)) |
+| `agda-nn` out of `agda-MLIR` | **published**; its first CI run had not finished on 2026-12-24 | make `agda-MLIR` use it ([steps](#splitting-off-agda-nn)) |
 
 `qbs` has nothing to do for either.  Its next item is in [TODO.md](TODO.md).
 
@@ -32,7 +32,7 @@ Each library may import only those to its left:
 | `agda-logic` | the internal logic of a category: forcing, formulas, proof language | its own repository (38 modules, 7.6k lines) |
 | `agda-reals` | real numbers objects in a category; Bishop's reals; analysis over an abstract ordered field | its own repository (266 modules, 57k lines) |
 | `qbs` | quasi-Borel spaces, measures, probability, statistics | this repository |
-| `agda-nn` | networks as functions over an ordered field: universal approximation, embedders | `~/Math/agda-nn` (78 modules, 16.8k lines), not pushed; `agda-MLIR` still has its own copy |
+| `agda-nn` | networks as functions over an ordered field: universal approximation, embedders | its own repository (78 modules, 16.8k lines); `agda-MLIR` still has its own copy |
 | `agda-mlir` | the language, its emitter, AD, and the network programs `NN.*` | `agda-MLIR` |
 
 **The chain is a sound choice.**  No import in the five repositories points against it.  Two of its links are used by no
@@ -90,7 +90,7 @@ A lemma goes to the lowest library that can state it.
 ## Order
 
 1. ~~Split off `agda-logic`.~~  *Done.*
-2. Finish splitting off `agda-nn`: push it, then make `agda-MLIR` use it.  *Next.*
+2. Finish splitting off `agda-nn`: make `agda-MLIR` use it.  *Next.*
 3. Offer the staged `Upstream.*` lemmas to `agda-reals`; then update the pins of `agda-nn` and `agda-MLIR`.
 4. Move `UAT.Base`, `UAT.PL.*`, `UAT.Poly.*` to `agda-reals`.  This brings Bernstein's theorem below `qbs`, which the
    density theorem of item 66 (b) needs.  Two things to do first: define `relu` lower down, since `UAT.PL.Interval` takes it
@@ -170,7 +170,7 @@ Working notes for the session doing the split; nothing in this section is work f
 
 ### Done: the library `agda-nn`
 
-`~/Math/agda-nn` at f4442f0 is complete, but its `main` has not been pushed to `git@github.com:cspollard/agda-nn.git`.
+[`agda-nn`](https://github.com/cspollard/agda-nn) is complete and published, at f4442f0.
 
 - **In it**: 66 modules `UAT.*`, 11 modules `Upstream.*`, `AgdaNN.Everything`, their documents, and their history from
   `agda-MLIR`.  No module was renamed and no proof changed.
@@ -180,18 +180,18 @@ Working notes for the session doing the split; nothing in this section is work f
   nothing imports it, since `agda-reals.agda-lib` names it.
 - **Rule for imports**: only the standard library, `Data.Real.*` and itself, enforced by `make layout`.
 - *Tested*, according to its commit message: `make check` from cold (9 min, at most 2.0 GB), `make docs-check` and
-  `make test-harness`.  Its CI has not run yet.
+  `make test-harness`.
 
-### To do: push, then use it in `agda-MLIR`
+### To do: use it in `agda-MLIR`
 
-First push `agda-nn`, and see that its CI passes.  The rest is one commit in `agda-MLIR`, not begun (only three documents there
+First see that the CI of `agda-nn` passes.  The rest is one commit in `agda-MLIR`, not begun (only three documents there
 mention the plan, uncommitted).
 
 *Tested* on scratch copies: `AgdaMLIR.Everything`, `AgdaMLIR.Models` and `Driver.Main` check with the 77 modules deleted and
 `agda-nn` as a library; Agda rechecked only `Everything` itself.  *Not tested*: the build of the generator, the emitted
 programs, CI.
 
-1. `git submodule add https://github.com/cspollard/agda-nn.git lib/agda-nn`, at the commit just pushed.  (HTTPS as for
+1. `git submodule add https://github.com/cspollard/agda-nn.git lib/agda-nn`, at f4442f0 or later.  (HTTPS as for
    `agda-reals`, so that CI can clone it without a key.)  Delete what moved.
 2. Library and build:
    - `agda-mlir.agda-lib`: `agda-nn` on the `depend` line;
