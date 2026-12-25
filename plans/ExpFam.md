@@ -65,17 +65,19 @@ The paper's own statements were read partly through a summary (its formal assump
 | Theorem 1: sufficient at 2 ⇒ t* affine in the embedding ⇒ sufficient at every N | done, for exponential families; *sufficient* means equal posteriors under every prior |
 | (A3), the image has interior | done for networks, under conditions on the weights |
 | connected data (step 3(d)) | a hypothesis; holds if the data are a box of inputs |
-| (A1), the embedders include every continuous map | no class of finite networks has this; to be replaced by approximation, (a) below |
+| (A1), the embedders include every continuous map | no class of finite networks has this; replaced by approximation, (a) below |
 | one fixed prior with full support | open: the contrasts then agree up to a null set |
 | (A2), (A4): a global optimum of the loss gives the true posterior | open; needs the equality case of Gibbs' inequality and a model of the loss |
 | Corollary 3: sizes 1 and M in place of 1 and 2 | open, short: fix M − 2 elements |
 | Corollary 2, "only if" (Koopman–Pitman–Darmois) | out of reach, see below |
 | Remark 4, approximate sufficiency | open, (b) below |
 
-**Next, proposed: (a) large networks are nearly sufficient.**  For every ε some ReLU network, with as many outputs as t* has coordinates, is within ε of t* on
-the box, so its mean pool is within ε of the mean of t* for every N at once.  The posterior error is then controlled by N ε; `ExpSieve` (66 (a)) has the step from a
-sup-norm error to KL.  Exact sufficiency cannot be had this way: it would make t* affine in the embedding, so for ReLU piecewise linear, and x² is not.
-Deep-set universality is not the tool, since it is for one fixed N, with a latent dimension that grows with N.
+**(a) Large networks are nearly sufficient: done in `agda-nn` (d8bff17), 2026-12-25.**  For every activation that is uniformly continuous on every interval and no
+polynomial, every hidden depth ≥ 1 and every ε, one network with as many outputs as t* has coordinates has its pooled sum within N ε of that of t*, for every N.
+If η is bounded by H in ℓ¹, its posterior is within KL 2 N H ε of the true one, both ways (`Stats.Pairs.Universal`; `ExpSieve`, 66 (a), has the step to KL).
+Exact sufficiency cannot be had this way: it would make t* affine in the embedding, so for ReLU piecewise linear, and x² is not.
+
+**In progress:** pooling in any commutative monoid, where sufficiency on pairs gives every N if sets with equal pools are linked by exchanges of two elements.
 
 **After that: (b) nearly sufficient at 2 ⇒ nearly sufficient at N.**  Needs a stability version of Cauchy's equation on a box (Hyers–Ulam), for `agda-reals`.
 
