@@ -52,15 +52,35 @@ inverse, Newton's iteration shows that the image contains a box (`jacobian-pairs
 Some condition on the weights is needed: with weights 0 a network is constant, whatever its activation.  It also forces every layer to be at least as wide as the
 embedding.  That generic or trained weights satisfy it is not shown.
 
-**Next: activations that are only continuous**, which `nonpoly-pairs` does not cover (ReLU among them, except through `jacobian-pairs` away from its kink).
-If every weight matrix has a right inverse, go layer by layer: a continuous activation that is not constant maps some interval onto an interval,
-by the intermediate value theorem, and that replaces the slope.  The section needs exact preimages, hence excluded middle, or an activation strictly
-monotone on that interval (`UAT.md`, "Next steps", 0).
+**Activations that are only continuous, such as ReLU: done on 2026-12-25** (`UAT.Pairs.Onto`, `continuous-pairs` in `Stats.Pairs.Network`, `Stats.Pairs.ReLU`).
+The activation is uniformly continuous on every interval and not constant, every weight matrix has a right inverse, and the theorem chooses the biases.
+It maps small intervals onto intervals, by an exact intermediate value theorem from excluded middle, and that replaces the slope, one layer at a time.
+
+### What is left of the paper
+
+The paper's own statements were read partly through a summary (its formal assumptions and Appendix A), so check them against the text before formalising more.
+
+| Part of the paper | State |
+|---|---|
+| Theorem 1: sufficient at 2 ⇒ t* affine in the embedding ⇒ sufficient at every N | done, for exponential families; *sufficient* means equal posteriors under every prior |
+| (A3), the image has interior | done for networks, under conditions on the weights |
+| connected data (step 3(d)) | a hypothesis; holds if the data are a box of inputs |
+| (A1), the embedders include every continuous map | no class of finite networks has this; to be replaced by approximation, (a) below |
+| one fixed prior with full support | open: the contrasts then agree up to a null set |
+| (A2), (A4): a global optimum of the loss gives the true posterior | open; needs the equality case of Gibbs' inequality and a model of the loss |
+| Corollary 3: sizes 1 and M in place of 1 and 2 | open, short: fix M − 2 elements |
+| Corollary 2, "only if" (Koopman–Pitman–Darmois) | out of reach, see below |
+| Remark 4, approximate sufficiency | open, (b) below |
+
+**Next, proposed: (a) large networks are nearly sufficient.**  For every ε some ReLU network, with as many outputs as t* has coordinates, is within ε of t* on
+the box, so its mean pool is within ε of the mean of t* for every N at once.  The posterior error is then controlled by N ε; `ExpSieve` (66 (a)) has the step from a
+sup-norm error to KL.  Exact sufficiency cannot be had this way: it would make t* affine in the embedding, so for ReLU piecewise linear, and x² is not.
+Deep-set universality is not the tool, since it is for one fixed N, with a latent dimension that grows with N.
+
+**After that: (b) nearly sufficient at 2 ⇒ nearly sufficient at N.**  Needs a stability version of Cauchy's equation on a box (Hyers–Ulam), for `agda-reals`.
 
 **To move here:** `Stats.Complete` in `agda-nn` proves that the signed values are Cauchy complete (`signed-complete`), from suprema of increasing cuts.  It is about
 `qbs` only and belongs in `reals/QBS/Reals/`, beside `SignedInstance`.
-
-Also open: sufficiency under one fixed prior only, where the contrasts agree up to a null set.
 
 Not planned: that a member with prescribed moments exists, which `kl-dense-moments` leaves as a hypothesis ;
 and the Barron–Sheu rate (below).

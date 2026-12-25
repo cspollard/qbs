@@ -37,7 +37,7 @@ Each library may import only those to its left:
 | `agda-logic` | the internal logic of a category: forcing, formulas, proof language | its own repository (38 modules, 7.6k lines) |
 | `agda-reals` | real numbers objects in a category; Bishop's reals; analysis over an abstract ordered field | its own repository (266 modules, 57k lines) |
 | `qbs` | quasi-Borel spaces, measures, probability, statistics | this repository |
-| `agda-nn` | networks as functions over an ordered field: universal approximation, embedders | its own repository (88 modules, 18.0k lines on 2026-12-25) |
+| `agda-nn` | networks as functions over an ordered field: universal approximation, embedders | its own repository (90 modules, 18.7k lines on 2026-12-25) |
 | `agda-mlir` | the language, its emitter, AD, and the network programs `NN.*` | `agda-MLIR` |
 
 **The chain is a sound choice.**  No import in the five repositories points against it.  Two of its links should stay confined
@@ -103,7 +103,7 @@ A lemma goes to the lowest library that can state it.
 4. ~~Bernstein's theorem to `agda-reals`.~~  *Done* (712c155, from [plans/request-agda-reals.md](plans/request-agda-reals.md)): `Approximation.Bernstein`, its
    coefficients, `Continuity.Box`, and Cauchy's equation in `Continuity.Additive`.
 5. ~~Item 81 in `qbs`.~~  *Done, in `reals/`.*
-6. ~~The PAIRS theorem in `agda-nn`.~~  *Done*, in the library `stats/` (`agda-nn-stats.agda-lib`), the only part of `agda-nn` that sees `qbs`.  It covers deep networks with differentiable activations; those that are only continuous are next.
+6. ~~The PAIRS theorem in `agda-nn`.~~  *Done*, in the library `stats/` (`agda-nn-stats.agda-lib`), the only part of `agda-nn` that sees `qbs`.  It covers deep networks with continuous activations, ReLU included; approximate sufficiency is next.
 
 The staged lemmas went along to `agda-nn` because `agda-nn` uses all 11 of those modules and `agda-MLIR` only a few.  The split
 then needed no change to `agda-reals` and renamed no module.  From step 2 to step 3, a few modules of
