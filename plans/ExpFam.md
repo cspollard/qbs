@@ -5,8 +5,8 @@ theorem of Wehenkel, Kagan, Heinrich and Pollard (2026).  The half about embedde
 split off from `agda-MLIR` on 2026-12-24.  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md)
 has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
-**Status (2026-12-24):** items 56–62, 66 (a), the families of 66 (b) and part 1 of its density theorem are done, and so is 79.
-**Next: item 65.**  Part 2 of the density theorem, Bernstein's theorem, waits (below).  Item numbers are fixed, since headers and other plans cite them.
+**Status (2026-12-25):** items 56–62, 65, 66 (a), the families of 66 (b) and part 1 of its density theorem are done, and so is 79.
+**Next: item 80.**  Part 2 of the density theorem, Bernstein's theorem, waits (below).  Item numbers are fixed, since headers and other plans cite them.
 Numbers 67–78 are plan 08's, so new items here start at 79.
 
 | Item | What | Where | Needs | State |
@@ -16,34 +16,30 @@ Numbers 67–78 are plan 08's, so new items here start at 79.
 | 62 | the moment-matching member is the closest | `qbs`, `Continuous/ExpFamilyProj` | 61 | done |
 | 63 | additive and continuous on a ball ⇒ linear (Cauchy's equation) | `agda-reals` | – | moved (proposed) |
 | 64 | the pair condition makes the embedder affine | `agda-nn` | 63 | moved (proposed) |
-| 65 | affine embedder ⇒ sufficient at every N | `qbs`, `Inference/PairsTheorem` | 60 | **next**, small |
+| 65 | affine embedder ⇒ sufficient at every N | `qbs`, `Inference/PairsTheorem` | 60 | done |
 | 66 (a) | KL from a sup-norm error | `qbs`, `Continuous/ExpSieve` | 61 | done |
 | 66 (b), families | polynomial families on [0, 1], and 62 for them | `qbs`, `Continuous/ExpFamilyPoly` | 62, 66 (a) | done |
 | 66 (b), density 1 | KL limits of members, assuming uniform polynomial approximation | `qbs`, `Continuous/ExpFamilyDense` | 66 (a) | done |
 | 66 (b), density 2 | Bernstein: `PolyApprox f` for uniformly continuous f (Barron–Sheu without the rate) | `qbs` | a route, below | waiting |
 | 79 | the Gaussian family at every η | `qbs`, `Continuous/ExpFamilyGauss` | 59 | done |
-| 80 | Exp(λ) at every real rate | `qbs`, in `Continuous/ExpFamily` | 59 | open, small |
+| 80 | Exp(λ) at every real rate | `qbs`, a new module | 59 | **next**, small |
 | 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, a separate module | – | open, when needed |
 
-Order: 65, then 80; part 2 of the density theorem when `agda-reals` has the theorem; 81 with it, or when the PAIRS
+Order: 80; part 2 of the density theorem when `agda-reals` has the theorem; 81 with it, or when the PAIRS
 theorem needs it.
 
-## Next: item 65, an affine embedder is sufficient at every N
+## Next: item 80, Exp(λ) at every real rate
 
-It is small, needs nothing new, and is the statistical end of the PAIRS theorem.
+**Statement.**  For every cut λ with 0 < λ < ∞ (`PosQ` and `Bnd`), Exp(λ) is the member at η = −λ of the family with T = x
+and Lebesgue base on [0, ∞): the partition is `recC λ` (1/λ), and the member has density λ e^{−λx}.
 
-**Statement.**  Let t* have k components and the embedder t_ω have m, both finite at every point, and suppose
-t*(x) ≈V A *Mv t_ω(x) +V b at every x, for a k × m matrix A and a vector b.  If two data sets of the same size N have
-Σᵢ t_ω(xᵢ) ≈V Σᵢ t_ω(x′ᵢ), their posteriors agree (`≈ᴹ`), for every N and every conjugate prior; and so do the normalised ones.
-The affine relation is a hypothesis here, and item 64 supplies it.
+**Proof.**  `ExpFamily.ExpRate l c μ ν` proves this from l · c ≈ 1, l ≤ natE (suc μ) and c ≤ natE (suc ν).  Take
+c = `LogRecip.recC l`:
+1. `LogRecip.recC-mul` gives l · c ≈ 1 from a rational bound on l and a positive element of it;
+2. `ExpWeight.bnd-natE` gives a natural bound on l, and on c once `Bnd c` is known.  c is finite because l has a positive
+   element s₀ (c ≤ 1/s₀); no lemma says this yet, so it is the one thing to prove.
 
-**Proof.**
-1. Over any commutative ring: `sumV (λ i → A *Mv y i +V b) ≈V A *Mv sumV y +V N b`, with N b the N-fold sum of b.  By
-   `SgLinAlg.Σ-+`, `Σ-scale`, `Σ-swap`; `ExpFamAlg.·-sumV` is the same computation for one row.
-2. So equal sums of t_ω give equal sums of t*, by congruence of `*Mv`.  Equal sizes are needed for the term N b.
-3. `ExpFamilyPost.Posteriors.posterior-data-sufficient`, with `statAt` for the statistic at a data point.
-4. The normalised form for `likData` does not exist yet: `posterior-sufficient-norm` is about `likWeight`.  It is
-   `ExpFamilyPostAux.norm-cong` applied to step 3.
+`ExpRate` stays as it is.  Put the instance in a module of its own, since many modules import `ExpFamily`.
 
 ## Waiting: item 66 (b), density theorem, part 2
 
@@ -60,8 +56,6 @@ Bernstein theorem giving `PolyApprox f` for uniformly continuous f, including th
 
 ## The other items
 
-- **80 Exp(λ) for 0 < λ < ∞.**  `ExpFamily.ExpRate` takes a rate with a reciprocal and natural bounds.  `LogRecip.recC-mul`
-  gives the reciprocal and `ExpWeight.bnd-natE` the bounds, so this is an instantiation.
 - **81 The signed values as a field of `agda-reals`.**  `Data.Real.Abstract` there is about ordinary setoids at any
   universe level, imports only the standard library, and mentions no ℚ.  So `Sg` can be made an instance directly, with
   no map to Bishop's reals and no conversion between ℚ and ℚᵘ.
@@ -152,7 +146,7 @@ densities, not moved code.
 - **The posterior of 60 as a conditional of the joint law.**  60 proves the density form of Bayes' rule.  A family as a
   kernel Θ ⇒ T X can now be built with `KernelScale._⊙_` (plan 08), but conditioning on the data needs disintegration.
 
-## Done: items 56–62, 66 (a), 79, and of 66 (b) the families and density part 1 (56–60 on 2026-11-06, the rest on 2026-12-24)
+## Done: items 56–62, 65, 66 (a), 79, and of 66 (b) the families and density part 1 (56–60 on 2026-11-06, 65 on 2026-12-25, the rest on 2026-12-24)
 
 | Item | Module | Result |
 |---|---|---|
@@ -163,13 +157,14 @@ densities, not moved code.
 | 60 | `Continuous/ExpFamilyPost` | conjugate updating and Bayesian sufficiency for continuous parameters, also normalised |
 | 61 | `Continuous/ExpFamilyKL` | KL(P_{η₁} ‖ P_{η₂}) = A₂ − A₁ − ⟨η₂ − η₁, E_{η₁}[T]⟩; A₁ + ⟨η₂ − η₁, E_{η₁}[T]⟩ ≤ A₂ |
 | 62 | `Continuous/ExpFamilyProj` | D(P ‖ P_η) = D(P ‖ P*) + D(P* ‖ P_η) when E_{P*}[T] = E_P[T], so P* is the closest member |
+| 65 | `Inference/PairsTheorem` | t* = A t_ω + b at every point (a hypothesis) ⇒ equal Σᵢ t_ω(xᵢ) give equal posteriors, also normalised, at every N |
 | 66 (a) | `Continuous/ExpSieve` | KL ≤ ε for normalised densities e^{f}, e^{g} with f − g ≤ ε; \|log Z_f − log Z_g\| ≤ ε; KL ≤ 2ε before normalisation |
 | 66 (b) | `Continuous/ExpFamilyBdd`, `ExpFamilyPoly` | every η has a member when the statistics are bounded; x, …, x^k against the uniform law, its moments 1/(j+2), and 62 with no side conditions |
 | 66 (b) | `Continuous/ExpFamilyDense` | \|f − p\| ≤ ε gives KL(q·h ‖ P_η) ≤ 2ε; KL limits of members, assuming `PolyApprox f` |
 | 79 | `Continuous/ExpFamilyGauss`, `ExpFamilyGaussKL`, `Inference/GaussExpFamily` | at every η: Z(η) = e^{η²/2} Z(0), P_η = N(η, 1), E_η[x] = η, KL(P_{η₁} ‖ P_{η₂}) = (η₂ − η₁)²/2 |
 
 Helpers: `ExpWeightAlg`, `ExpFamilyAlg`, `ExpFamilyAux`, `ExpFamilyPostAlg`, `ExpFamilyPostAux`,
-`ProdReweight`, `ExpFamilyKLAlg`, `ExpFamilyProjAux`, `ExpSieveAlg`, `ExpFamilyDenseAlg`, `ExpFamilyGaussAlg`, `ExpFamilyGaussTr`.  Each module checked in 14 s or less with
+`ProdReweight`, `ExpFamilyKLAlg`, `ExpFamilyProjAux`, `ExpSieveAlg`, `ExpFamilyDenseAlg`, `ExpFamilyGaussAlg`, `ExpFamilyGaussTr`, `PairsTheoremAlg`.  Each module checked in 14 s or less with
 dependencies built, except those of 79 (up to about 30 s).  The full log of the round is in the
 history of this file (commit `29c73c6`).
 

@@ -1,6 +1,7 @@
 # The other libraries, and how `qbs` should use them
 
 Date: 2026-12-24, read against `agda-logic` 9b4f95f, `agda-reals` b91b5f7, `agda-nn` 2bc663e and `agda-MLIR` 766cafa.
+Fetched again on 2026-12-25: each `main` was still at that commit, and there were no open pull requests.
 "Tested" means that Agda (or the command in question) was run; everything else was read from the sources.
 
 **Status**
@@ -187,7 +188,7 @@ To do before the next piece of work that touches another library.
 1. **Fetch each repository and compare** with the commits at the top of this file: `git fetch`, then `git log <commit>..origin/main`
    and the open pull requests.  Look for:
    - lemmas upstreamed from `agda-nn` or `agda-MLIR`, into `agda-reals` or into `qbs`.  They were announced on 2026-12-24, but
-     had reached no `main` by the last fetch that day;
+     had reached no `main` by the last fetch, on 2026-12-25;
    - whether `UAT.Poly.Bernstein` and `UAT.Base` have moved to `agda-reals` (steps 3 and 4 of the [order](#order)), which is
      what item 66 (b) waits for;
    - renamed modules, and changes to `Data.Real.Abstract`, on which item 81 is built.

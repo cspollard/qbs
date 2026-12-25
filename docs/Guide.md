@@ -241,7 +241,9 @@ bounded statistics on a probability base every parameter has a member, and `Cont
 the polynomial families on [0,1] against the uniform law. `Continuous.ExpFamilyDense` shows that these families
 approximate in KL every density whose logarithm has uniform polynomial approximations (that hypothesis, Bernstein's
 theorem, is not yet proved). `Continuous.ExpFamilyGauss` computes the Gaussian family at every
-parameter and `Continuous.ExpFamilyGaussKL` its KL divergences, `(η₂ − η₁)²/2`. `Continuous.RandomVector` gives mean vectors
+parameter and `Continuous.ExpFamilyGaussKL` its KL divergences, `(η₂ − η₁)²/2`.
+`Inference.PairsTheorem` shows that an embedding of which the statistic is an affine function is sufficient: data sets of
+the same size with equal sums of embeddings have equal posteriors, at every size. `Continuous.RandomVector` gives mean vectors
 and covariance matrices of square-integrable signed tests, with `Cov (A X + b) = A Cov(X) Aᵀ`, and `Continuous.SgSample`
 proves that the sample mean and the sample variance are unbiased. See `Interface.md` for the names.
 

@@ -9,7 +9,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 203 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS` | 205 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
 | `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
@@ -80,6 +80,8 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.MultiSample` | 116 | lem | Samples of random vectors: sample mean and covariance estimators (plan 05 item 54 in `plans/`). |
 | `QBS.Inference.MultiSampleAlg` | 148 | lem | Observations of iid random vectors, transported along their law (helper for `MultiSample`; plan 05 item 54). |
 | `QBS.Inference.MultiSampleRing` | 94 |  | Ring identities for samples of random vectors (helper for `MultiSample`; plan 05 item 54), over an abstract commutative ring (instantiated at the signed values), with the finite sums of `Analysis/SgLinAlg`. |
+| `QBS.Inference.PairsTheorem` | 123 | lem | An embedder of which the sufficient statistic is an affine function is sufficient at every sample size (plan 07, item 65). |
+| `QBS.Inference.PairsTheoremAlg` | 49 |  | Sums of affine images of vectors, over any commutative ring (algebra for `Inference/PairsTheorem`; plan 07, item 65). |
 | `QBS.Inference.PoissonBinned` | 112 | lem | The counts of a Poisson process in the bins of a map `c : X ⇒ FinQ k` (plan 08, close): the results of `PoissonDist` on families of sets, for the cells of c, where disjointness and covering hold for every measure. |
 | `QBS.Inference.PoissonDist` | 454 | lem | The number of points of a Poisson process, and the binned likelihood (plan 08, item 75). |
 | `QBS.Inference.PoissonLikelihood` | 205 | lem | The likelihood of a parameter θ given the points of a Poisson process of intensity g(θ , ·) · ρ, as a morphism in θ and the data together (plan 08, item 71). |
