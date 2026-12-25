@@ -5,8 +5,8 @@ theorem of Wehenkel, Kagan, Heinrich and Pollard (2026).  The half about embedde
 split off from `agda-MLIR` on 2026-12-24.  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md)
 has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
-**Status (2026-12-25):** items 56–62, 65, 66 (a), the families of 66 (b) and part 1 of its density theorem are done, and so is 79.
-**Next: item 80.**  Part 2 of the density theorem, Bernstein's theorem, waits (below).  Item numbers are fixed, since headers and other plans cite them.
+**Status (2026-12-25):** items 56–62, 65, 66 (a), the families of 66 (b) and part 1 of its density theorem are done, and so are 79 and 80.
+**In progress:** the part of 81 that needs no other library.  Part 2 of the density theorem, Bernstein's theorem, waits for `agda-reals`, where the request is being implemented ([request-agda-reals.md](request-agda-reals.md)).  Item numbers are fixed, since headers and other plans cite them.
 Numbers 67–78 are plan 08's, so new items here start at 79.
 
 | Item | What | Where | Needs | State |
@@ -22,24 +22,19 @@ Numbers 67–78 are plan 08's, so new items here start at 79.
 | 66 (b), density 1 | KL limits of members, assuming uniform polynomial approximation | `qbs`, `Continuous/ExpFamilyDense` | 66 (a) | done |
 | 66 (b), density 2 | Bernstein: `PolyApprox f` for uniformly continuous f (Barron–Sheu without the rate) | `qbs` | a route, below | waiting |
 | 79 | the Gaussian family at every η | `qbs`, `Continuous/ExpFamilyGauss` | 59 | done |
-| 80 | Exp(λ) at every real rate | `qbs`, a new module | 59 | **next**, small |
-| 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, a separate module | – | open, when needed |
+| 80 | Exp(λ) at every real rate | `qbs`, `Continuous/ExpFamilyRate` | 59 | done |
+| 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, a separate module | – | **in progress**, the part inside `qbs` |
 
-Order: 80; part 2 of the density theorem when `agda-reals` has the theorem; 81 with it, or when the PAIRS
+Order: part 2 of the density theorem when `agda-reals` has the theorem; 81 with it, or when the PAIRS
 theorem needs it.
 
-## Next: item 80, Exp(λ) at every real rate
+## In progress: the part of item 81 that needs no other library
 
-**Statement.**  For every cut λ with 0 < λ < ∞ (`PosQ` and `Bnd`), Exp(λ) is the member at η = −λ of the family with T = x
-and Lebesgue base on [0, ∞): the partition is `recC λ` (1/λ), and the member has density λ e^{−λx}.
-
-**Proof.**  `ExpFamily.ExpRate l c μ ν` proves this from l · c ≈ 1, l ≤ natE (suc μ) and c ≤ natE (suc ν).  Take
-c = `LogRecip.recC l`:
-1. `LogRecip.recC-mul` gives l · c ≈ 1 from a rational bound on l and a positive element of it;
-2. `ExpWeight.bnd-natE` gives a natural bound on l, and on c once `Bnd c` is known.  c is finite because l has a positive
-   element s₀ (c ≤ 1/s₀); no lemma says this yet, so it is the one thing to prove.
-
-`ExpRate` stays as it is.  Put the instance in a module of its own, since many modules import `ExpFamily`.
+Item 81 makes the signed values `Sg` an instance of the ordered fields of `agda-reals`.  Its
+proofs are about `Sg` alone, so they can be written here first, without the new dependency: the strict order (x < y as
+¬ (y ≤ x)) with its compatibility with + and ·, inverses of values apart from 0, comparison and the lattice, and the
+Archimedean property.  The routes are under item 81 below.  Assembling the records of `agda-reals` is then a small, separate
+step, taken when `agda-reals` has Bernstein's theorem.
 
 ## Waiting: item 66 (b), density theorem, part 2
 
@@ -48,7 +43,7 @@ Part 1 (`ExpFamilyDense`) shows: a density q = e^{f} on [0, 1] is a limit, in KL
 |f − (a₀ + η₁x + … + η_k x^k)| ≤ ½ᵐ at every point.  This is Barron and Sheu's subject, without their rate.  Part 2 is a
 Bernstein theorem giving `PolyApprox f` for uniformly continuous f, including the conversion of the Bernstein form
 Σⱼ C(n,j) xʲ (1−x)ⁿ⁻ʲ f(j/n) into the coefficients a₀, η.  Three routes to the theorem, the choice being the user's:
-- through `agda-reals`, by item 81 (below): **recommended**, not yet confirmed; it waits for the theorem
+- through `agda-reals`, by item 81 (below): **chosen** (2026-12-25); it waits for the theorem
   (`UAT.Poly.Bernstein` in `agda-nn`) to move to `agda-reals`;
 - here, from n coin flips and `WeakLaw.chebyshev`;
 - here, from the identity Σⱼ C(n,j) xʲ yⁿ⁻ʲ (j − nx)² = n x y (with y = 1 − x), proved by induction over a commutative
@@ -146,7 +141,7 @@ densities, not moved code.
 - **The posterior of 60 as a conditional of the joint law.**  60 proves the density form of Bayes' rule.  A family as a
   kernel Θ ⇒ T X can now be built with `KernelScale._⊙_` (plan 08), but conditioning on the data needs disintegration.
 
-## Done: items 56–62, 65, 66 (a), 79, and of 66 (b) the families and density part 1 (56–60 on 2026-11-06, 65 on 2026-12-25, the rest on 2026-12-24)
+## Done: items 56–62, 65, 66 (a), 79, 80, and of 66 (b) the families and density part 1 (56–60 on 2026-11-06, 65 and 80 on 2026-12-25, the rest on 2026-12-24)
 
 | Item | Module | Result |
 |---|---|---|
@@ -162,6 +157,7 @@ densities, not moved code.
 | 66 (b) | `Continuous/ExpFamilyBdd`, `ExpFamilyPoly` | every η has a member when the statistics are bounded; x, …, x^k against the uniform law, its moments 1/(j+2), and 62 with no side conditions |
 | 66 (b) | `Continuous/ExpFamilyDense` | \|f − p\| ≤ ε gives KL(q·h ‖ P_η) ≤ 2ε; KL limits of members, assuming `PolyApprox f` |
 | 79 | `Continuous/ExpFamilyGauss`, `ExpFamilyGaussKL`, `Inference/GaussExpFamily` | at every η: Z(η) = e^{η²/2} Z(0), P_η = N(η, 1), E_η[x] = η, KL(P_{η₁} ‖ P_{η₂}) = (η₂ − η₁)²/2 |
+| 80 | `Continuous/ExpFamilyRate` | for every cut 0 < λ < ∞: Z(−λ) = 1/λ, and P_{−λ} has density λ e^{−λx} |
 
 Helpers: `ExpWeightAlg`, `ExpFamilyAlg`, `ExpFamilyAux`, `ExpFamilyPostAlg`, `ExpFamilyPostAux`,
 `ProdReweight`, `ExpFamilyKLAlg`, `ExpFamilyProjAux`, `ExpSieveAlg`, `ExpFamilyDenseAlg`, `ExpFamilyGaussAlg`, `ExpFamilyGaussTr`, `PairsTheoremAlg`.  Each module checked in 14 s or less with

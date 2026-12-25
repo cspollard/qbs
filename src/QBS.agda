@@ -142,6 +142,8 @@ import QBS.Continuous.ExpFamilyGauss as ExpFamilyGauss
 import QBS.Continuous.ExpFamilyGaussKL as ExpFamilyGaussKL
 -- The members are N(η, 1); KL(N(μ,1) ‖ N(0,1)) = μ²/2.
 import QBS.Inference.GaussExpFamily as GaussExpFamily
+-- Exp(λ) is a member of the exponential family for every rate 0 < λ < ∞.
+import QBS.Continuous.ExpFamilyRate as ExpFamilyRate
 -- An embedder of which the statistic is an affine function is sufficient at every sample size.
 import QBS.Inference.PairsTheorem as PairsTheorem
 

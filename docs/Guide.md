@@ -242,6 +242,7 @@ the polynomial families on [0,1] against the uniform law. `Continuous.ExpFamilyD
 approximate in KL every density whose logarithm has uniform polynomial approximations (that hypothesis, Bernstein's
 theorem, is not yet proved). `Continuous.ExpFamilyGauss` computes the Gaussian family at every
 parameter and `Continuous.ExpFamilyGaussKL` its KL divergences, `(η₂ − η₁)²/2`.
+`Continuous.ExpFamilyRate` shows that Exp(λ) is a member of its family for every rate `0 < λ < ∞`.
 `Inference.PairsTheorem` shows that an embedding of which the statistic is an affine function is sufficient: data sets of
 the same size with equal sums of embeddings have equal posteriors, at every size. `Continuous.RandomVector` gives mean vectors
 and covariance matrices of square-integrable signed tests, with `Cov (A X + b) = A Cov(X) Aᵀ`, and `Continuous.SgSample`

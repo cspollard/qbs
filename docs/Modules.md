@@ -9,7 +9,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 205 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS` | 207 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
 | `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
@@ -287,6 +287,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.ExpFamilyPostAux` | 151 | lem | Finite signed tests, their values, and reweighting (used by `Continuous/ExpFamilyPost`). |
 | `QBS.Continuous.ExpFamilyProj` | 273 | lem | The moment-matching member of an exponential family is the closest one (plan 07, item 62). |
 | `QBS.Continuous.ExpFamilyProjAux` | 140 | lem | The logarithm of a product with an exponential weight, with no condition on the other factor (plan 07, item 62; used by `Continuous/ExpFamilyProj`). |
+| `QBS.Continuous.ExpFamilyRate` | 138 | lem | Exp(λ) is a member of the natural exponential family for every rate 0 < λ < ∞ (`ExpFamily.ExpRate` with no side data). |
 | `QBS.Continuous.ExpFirst` | 96 | lem | Taking off the first point of the exponential measure (plan 08, item 76; item 73 uses the same step). |
 | `QBS.Continuous.ExpFirstProd` | 142 | lem | Taking off the first point under a product, and finite sums over an antidiagonal of tests (plan 08, item 73): * `∫-layer-zero-pt`: ∫ H d(layer μ 0) ≈ H(nil); * `layer-cons-⊗`: (n+1) · ∫ F d(layer μ (n+1) ⊗ τ) ≈ ∫ F(x ... |
 | `QBS.Continuous.ExpMeasure` | 194 | lem | The exponential `ExpM μ = Σₙ (1/n!) μⁿ` of an s-finite measure μ on X, a measure on the finite sequences `ListQ X` (plan 08, item 68): * `layer μ n`, the term (1/n!) μⁿ pushed to sequences, with its integrals `layer-∫... |

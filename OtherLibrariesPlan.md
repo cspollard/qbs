@@ -98,8 +98,11 @@ A lemma goes to the lowest library that can state it.
 2. ~~Split off `agda-nn`, and make `agda-MLIR` use it.~~  *Done.*
 3. Offer the staged `Upstream.*` lemmas to `agda-reals`; then update the pins of `agda-nn` and `agda-MLIR`.  *Next.*
 4. Move `UAT.Base`, `UAT.PL.*`, `UAT.Poly.*` to `agda-reals`.  This brings Bernstein's theorem below `qbs`, which the
-   density theorem of item 66 (b) needs.  Two things to do first: define `relu` lower down, since `UAT.PL.Interval` takes it
-   from `UAT.Net.Shallow`; and show that box continuity agrees with that of `agda-reals` in dimension 1.
+   density theorem of item 66 (b) needs.  Requested in [plans/request-agda-reals.md](plans/request-agda-reals.md) (written 2026-12-25,
+   being implemented there).  *Tested:* `UAT.Poly.Bernstein` checks unchanged against `agda-reals` b91b5f7 (19 s), and needs only
+   `UAT.PL.Lattice`, `UAT.Base`, `UAT.Family` and six `Upstream.*` modules.  To move `UAT.PL.Interval` as well, `relu` has to be
+   defined lower down, since it comes from `UAT.Net.Shallow`.  Box continuity should be shown to agree with that of
+   `agda-reals` in dimension 1.
 5. Item 81 in `qbs`, when 66 (b) or the PAIRS theorem needs it.  This adds the link `agda-reals` < `qbs`.
 6. The PAIRS theorem in `agda-nn`.  This adds the link `qbs` < `agda-nn`, for the statistical part only.
 
