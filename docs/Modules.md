@@ -9,7 +9,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 207 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS` | 211 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
 | `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
@@ -230,6 +230,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Analysis.SignedIntegral` | 181 | lem | The integral of signed functions against a measure, with values in the signed ring of `Analysis/Signed`. |
 | `QBS.Analysis.SignedOmega` | 56 |  | Signed values over an `OmegaSemiring` (for the extended non-negative reals): the "finite" elements are those bounded by a natural number, and `Analysis/Signed` gives the ring of their differences. |
 | `QBS.Analysis.SignedOrder` | 87 |  | The order on the signed values `Sg` of `SignedOmega.Bounded` over any ω-semiring (plan 08, item 78): * `x ≤S y`, the cross-added inequality pos x + neg y + k ≤ pos y + neg x + k with a finite witness k (as `SignedInf.... |
+| `QBS.Analysis.StrictFromTotal` | 133 |  | The strict order and the lattice of a total order with decidable `≤`, in the forms of a pseudo-order. |
 | `QBS.Analysis.TailFTC` | 195 |  | A derivative-free fundamental theorem of calculus in tail form (part 1: the algebra). |
 | `QBS.Analysis.TailFTCLip` | 116 |  | A tail-form fundamental theorem of calculus with Lipschitz errors (part 1: the algebra). |
 | `QBS.Analysis.Tensor` | 120 | lem | The product of two measures, integrated in either order, and Fubini's theorem: the two iterated integrals agree. |
@@ -408,12 +409,15 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.SgSampleRing` | 93 |  | Ring identities for the unbiased estimators of signed tests (used by `SgSampleAlg`, `SgSample`). |
 | `QBS.Continuous.SignedCov` | 61 | lem | Covariance of two square-integrable signed tests under a probability distribution (plan 08, item 77). |
 | `QBS.Continuous.SignedExpect` | 160 | lem | Expectations of signed tests against any s-finite measure. |
+| `QBS.Continuous.SignedField` | 210 | lem | Signed values over the lower reals: positive products, inverses and the Archimedean property (the field part of an ordered Heyting field; `0<1S` and `+S-mono-<` are in `SignedOrderTotal`). |
 | `QBS.Continuous.SignedFubini` | 105 | lem | Fubini and independence for signed tests. |
 | `QBS.Continuous.SignedInf` | 213 | lem | Signed values in (−∞, ∞]. |
+| `QBS.Continuous.SignedLattice` | 62 | lem | Maximum and minimum of signed values over the lower reals: with x <S y = ¬ y ≤S x they make a pseudo-ordered lattice. |
 | `QBS.Continuous.SignedLimits` | 135 | lem | Limits of signed expectations. |
 | `QBS.Continuous.SignedLimitsAlg` | 90 | lem | Algebra behind `SignedLimits`: inequalities in an `OmegaSemiring` with finite elements. |
 | `QBS.Continuous.SignedLog` | 149 | lem | The logarithm as a signed value. |
 | `QBS.Continuous.SignedMul` | 225 | lem | Products respect `≐` (used by `RandomVectorLaw`; the twin of `SignedSq`). |
+| `QBS.Continuous.SignedOrderTotal` | 96 | lem | The order on the signed values over the lower reals is total, and its strict order is that of an ordered field: * `≤S-cancel`, `≤S-intro`: x ≤S y iff pos x + neg y ≤ pos y + neg x (no witness); * `≤S-total`, `_≤S?_`, ... |
 | `QBS.Continuous.SignedSq` | 119 | lem | Squares respect `≐` (used by `SignedVar`). |
 | `QBS.Continuous.SignedTest` | 185 | lem | Signed tests: pairs of [0, ∞]-valued tests standing for f⁺ − f⁻. |
 | `QBS.Continuous.SignedTransport` | 111 | lem | Moving signed expectations along maps, scalings, and from the probability-monad API. |

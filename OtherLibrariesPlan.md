@@ -120,7 +120,7 @@ What it could gain is analysis over its signed values `Sg`.
 | values of measures in [0, ∞] | `Analysis/LowerReals*`, `OmegaSemiring` | no: it has fields, not ω-continuous semirings |
 | exp and log on those values | `Exp`, `NegExp`, `Continuous/Log*`, `ExpWeight` | no: proved here on cuts |
 | derivatives, integrals and the theorem linking them | `Analysis/Deriv*`, `FTCDyadic`, `ChangeOfVariables` | no: it has no integral |
-| signed values as an ordered field | `Sg`: a commutative ring with a partial order | **yes**, through item 81 |
+| signed values as an ordered field | `Sg`: proved (`Continuous/SignedField`), as lemmas | **yes**, through item 81 |
 | Bernstein's theorem for uniformly continuous functions | absent; `Continuous/ExpFamilyDense` takes its conclusion as the hypothesis `PolyApprox` | **yes**, through item 81 and step 4 above |
 | dropping excluded middle | `docs/Classical.md` | in part: the fan theorem, the Borel case splits and resizing remain |
 
@@ -132,9 +132,34 @@ Bishop's reals and no conversion between ℚ and ℚᵘ.
 - *Tested:* with `IsOrderedHeytingField`, `IsPseudoOrderedLattice` and `IsArchimedean` for `Sg` taken as hypotheses,
   `UAT.Poly.Bernstein.bernstein` typechecks at `Sg` (21 s).  This shows that the libraries fit together, not that the
   hypotheses hold.
-- *Proved:* the commutative ring (`Signed.isCommutativeRing`).
-- *To prove, from `lem₁`:* the strict order; inverses (from `LogRecip.recC-mul`); the lattice and comparison (from
-  `MonusAlg.cut-total`); the Archimedean property.  Bernstein does not need Cauchy completeness.
+- *Proved:* the commutative ring (`Signed.isCommutativeRing`), and (2026-12-25) every other field of the three structures, in
+  `Continuous/SignedOrderTotal`, `SignedLattice` and `SignedField`.
+- *Left:* a module outside `src/QBS.agda` that fills the records.  Bernstein does not need Cauchy completeness.  *Tested* on copies of
+  the record files of `agda-reals` b91b5f7, with `lem₁` a parameter, the three modules above and `Bounded A` opened, and the
+  structures opened at `_≃_`:
+
+```agda
+isPseudoOrder : IsPseudoOrder _<S_
+isPseudoOrder = record
+  { isEquivalence = IsStrictPartialOrder.isEquivalence <S-isStrictPartialOrder
+  ; <-resp-≈ = <S-resp-≃ ; asym = <S-asym ; cotrans = <S-cotrans ; ≤-antisym = <S-tight }
+
+isOrderedHeytingField : IsOrderedHeytingField _#S_ _+S_ _*S_ -S_ 0S 1S _<S_
+isOrderedHeytingField = record
+  { isCommutativeRing = isCommutativeRing
+  ; isApartnessPseudoOrder = record { isPseudoOrder = isPseudoOrder ; #⇔<⊎> = #S⇔<S⊎> }
+  ; 0<1 = 0<1S ; +-mono-< = +S-mono-< ; *-pos = *S-pos
+  ; #⇒invertible = #⇒invertibleS ; invertible⇒# = invertible⇒#S }
+
+isPseudoOrderedLattice : IsPseudoOrderedLattice _<S_ maxS minS
+isPseudoOrderedLattice = record
+  { isPseudoOrder = isPseudoOrder ; ⊔-cong = maxS-cong ; ⊓-cong = minS-cong
+  ; x≤x⊔y = x≤maxS ; y≤x⊔y = y≤maxS ; ⊔-<-split = maxS-<-split
+  ; x⊓y≤x = minS≤x ; x⊓y≤y = minS≤y ; ⊓-<-split = minS-<-split }
+
+isArchimedean : IsArchimedean isOrderedHeytingField
+isArchimedean = record { archimedean = archimedeanS }
+```
 
 ### From Bernstein's theorem to the density theorem
 

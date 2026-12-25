@@ -6,7 +6,7 @@ split off from `agda-MLIR` on 2026-12-24.  [OtherLibrariesPlan.md](../OtherLibra
 has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
 **Status (2026-12-25):** items 56–62, 65, 66 (a), the families of 66 (b) and part 1 of its density theorem are done, and so are 79 and 80.
-**In progress:** the part of 81 that needs no other library.  Part 2 of the density theorem, Bernstein's theorem, waits for `agda-reals`, where the request is being implemented ([request-agda-reals.md](request-agda-reals.md)).  Item numbers are fixed, since headers and other plans cite them.
+The part of 81 inside `qbs` is done.  **Next:** proposed below.  Part 2 of the density theorem, Bernstein's theorem, waits for `agda-reals`, where the request is being implemented ([request-agda-reals.md](request-agda-reals.md)).  Item numbers are fixed, since headers and other plans cite them.
 Numbers 67–78 are plan 08's, so new items here start at 79.
 
 | Item | What | Where | Needs | State |
@@ -23,18 +23,19 @@ Numbers 67–78 are plan 08's, so new items here start at 79.
 | 66 (b), density 2 | Bernstein: `PolyApprox f` for uniformly continuous f (Barron–Sheu without the rate) | `qbs` | a route, below | waiting |
 | 79 | the Gaussian family at every η | `qbs`, `Continuous/ExpFamilyGauss` | 59 | done |
 | 80 | Exp(λ) at every real rate | `qbs`, `Continuous/ExpFamilyRate` | 59 | done |
-| 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, a separate module | – | **in progress**, the part inside `qbs` |
+| 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, `Continuous/SignedField` and others | – | lemmas done; the records wait for `agda-reals` |
 
 Order: part 2 of the density theorem when `agda-reals` has the theorem; 81 with it, or when the PAIRS
 theorem needs it.
 
-## In progress: the part of item 81 that needs no other library
+## Proposed next: the unit interval inside the signed values
 
-Item 81 makes the signed values `Sg` an instance of the ordered fields of `agda-reals`.  Its
-proofs are about `Sg` alone, so they can be written here first, without the new dependency: the strict order (x < y as
-¬ (y ≤ x)) with its compatibility with + and ·, inverses of values apart from 0, comparison and the lattice, and the
-Archimedean property.  The routes are under item 81 below.  Assembling the records of `agda-reals` is then a small, separate
-step, taken when `agda-reals` has Bernstein's theorem.
+Not yet confirmed by the user.  Bernstein's theorem will be about functions on `Sg`, while a log-density f in `PolyApprox f`
+is a test on the unit interval `AQ`, whose points are cuts x ≤ 1.  To write, in `qbs` alone: the embedding of `AQ` into `Sg`
+and its inverse on 0 ≤ x ≤ 1, a uniformly continuous f carried to a function on `Sg`, and the match between the
+tolerances 1/(n+1) and ½ᵐ.  This is the step "Points" in [OtherLibrariesPlan.md](../OtherLibrariesPlan.md); it needs the lattice
+and the Archimedean property of item 81, and no other library.  Check first which form of continuity the theorem takes
+once it is in `agda-reals`.
 
 ## Waiting: item 66 (b), density theorem, part 2
 
@@ -56,9 +57,10 @@ Bernstein theorem giving `PolyApprox f` for uniformly continuous f, including th
   no map to Bishop's reals and no conversion between ℚ and ℚᵘ.
   Tested on 2026-12-24, on copies of `agda-reals` 16bace1 and `agda-MLIR` e855eca (before `agda-nn` was split off): given `IsOrderedHeytingField`,
   `IsPseudoOrderedLattice` and `IsArchimedean` for `Sg` as hypotheses, `bernstein` typechecks at `Sg`.
-  To prove: those three structures.  The ring is done (`Signed.isCommutativeRing`), and `LogRecip.recC-mul` and
-  `MonusAlg.cut-total` should give inverses and comparison.  The strict order (not y ≤ x), the lattice and the
-  Archimedean property are to be written, from `lem₁`.  `IsCauchyComplete` is separate and not needed for Bernstein.
+  Done on 2026-12-25, from `lem₁` and with no other library: every field of those structures, in `Continuous/SignedOrderTotal`,
+  `SignedLattice` and `SignedField`.  On copies of the record files of `agda-reals` b91b5f7 the lemmas fill all of them as they
+  stand.  Left: the module that does this against `agda-reals` itself; its text is in
+  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md), "Item 81".  `IsCauchyComplete` is separate and not needed for Bernstein.
   This is what makes `qbs` depend on `agda-reals`.  Keep the instance out of `src/QBS.agda`, so that the main library
   does not.  More in [OtherLibrariesPlan.md](../OtherLibrariesPlan.md).
 
@@ -157,6 +159,7 @@ densities, not moved code.
 | 66 (b) | `Continuous/ExpFamilyBdd`, `ExpFamilyPoly` | every η has a member when the statistics are bounded; x, …, x^k against the uniform law, its moments 1/(j+2), and 62 with no side conditions |
 | 66 (b) | `Continuous/ExpFamilyDense` | \|f − p\| ≤ ε gives KL(q·h ‖ P_η) ≤ 2ε; KL limits of members, assuming `PolyApprox f` |
 | 79 | `Continuous/ExpFamilyGauss`, `ExpFamilyGaussKL`, `Inference/GaussExpFamily` | at every η: Z(η) = e^{η²/2} Z(0), P_η = N(η, 1), E_η[x] = η, KL(P_{η₁} ‖ P_{η₂}) = (η₂ − η₁)²/2 |
+| 81, the part inside `qbs` | `Continuous/SignedOrderTotal`, `SignedLattice`, `SignedField`, `Analysis/StrictFromTotal` | `Sg` has a total order, a strict order as in a Heyting field, maxima and minima, inverses, and the Archimedean property |
 | 80 | `Continuous/ExpFamilyRate` | for every cut 0 < λ < ∞: Z(−λ) = 1/λ, and P_{−λ} has density λ e^{−λx} |
 
 Helpers: `ExpWeightAlg`, `ExpFamilyAlg`, `ExpFamilyAux`, `ExpFamilyPostAlg`, `ExpFamilyPostAux`,

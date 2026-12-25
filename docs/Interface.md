@@ -157,6 +157,14 @@ The order on `Sg`, and the rationals inside it.
 - `rc-cong`, `rc-nonpos`, `rc-1`, `rc-⊕`, `rc-⊗`, `rc-reflect`, `rc-nat`, `rc-fin` (`RationalSigned`) — the clipped rational cuts under sums, products and order.
 - `rc-⊕-sub`, `rc-⊗ˡ` (`RationalSigned`) — `rc (a + b) ⊑ rc a ⊕ rc b` for all `a`, `b`; `rc a ⊗ rc b ≋ rc (a b)` for `a ≥ 0` and any `b`.
 
+### `QBS.Continuous.SignedOrderTotal`, `QBS.Continuous.SignedLattice`, `QBS.Continuous.SignedField`, `QBS.Analysis.StrictFromTotal`
+The signed values over the lower reals as an ordered field, with parameter `lem₁`. The statements have the form of the records of `agda-reals` (`IsOrderedHeytingField`, `IsPseudoOrderedLattice`, `IsArchimedean`), which this library does not import.
+- `≤S-total`, `≤S-isTotalOrder`, `≤S-isDecTotalOrder`, `≤S-cancel`, `≤S-intro` (`SignedOrderTotal`) — `≤S` is total and decidable; `x ≤S y` iff `pos x + neg y ≤ pos y + neg x`.
+- `_<S_`, `_#S_`, `≤S-stable`, `<S-resp-≃`, `<S-asym`, `<S-cotrans`, `<S-tight`, `<S-isStrictPartialOrder`, `0<1S`, `+S-mono-<` (`SignedOrderTotal`) — the strict order `x <S y = ¬ (y ≤S x)` and the apartness `x <S y ⊎ y <S x`.
+- `maxS`, `minS`, `maxS-cong`, `minS-cong`, `maxS-lub`, `minS-glb`, `maxS-<-split`, `minS-<-split` (`SignedLattice`) — maximum and minimum.
+- `*S-pos`, `#⇒invertibleS`, `invertible⇒#S`, `archimedeanS`, `pos-rep` (`SignedField`) — positive products; `x` has an inverse iff it is apart from 0; every value is below some `fromℕS n = n × 1S`; a positive value is `ι d` with `d` finite and `PosQ d`.
+- `StrictFromTotal` — the same order and lattice facts for any total order on a setoid with decidable `≤`.
+
 ### `QBS.Continuous.Monad`, `QBS.Continuous.ProbInstance`, `QBS.Continuous.SubProb`, `QBS.Continuous.RealModel`
 - `Continuous` (`Monad`) — `module Continuous A lem K` (value semiring, `lem`, measure class such as `Integration.probClass`): the probability monad: `Pre`, `mk`, `∫`, `joinPre`, `∫-join`.
 - `ContinuousProb` (`ProbInstance`) — it is a `ProbabilityInterface`; `continuousQBSLike`; `RealModel`: `realQBSLike`.

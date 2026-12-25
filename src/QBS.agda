@@ -172,6 +172,10 @@ import QBS.Continuous.PoissonSuper as PoissonSuper
 -- Campbell's formulas for the mean and covariance of sums over the process, and the rationals among the signed values.
 import QBS.Continuous.Campbell as Campbell
 import QBS.Continuous.RationalSigned as RationalSigned
+-- The signed values are an ordered field with a lattice: total order, strict order, inverses, Archimedean property.
+import QBS.Continuous.SignedOrderTotal as SignedOrderTotal
+import QBS.Continuous.SignedLattice as SignedLattice
+import QBS.Continuous.SignedField as SignedField
 
 ------------------------------------------------------------------------
 -- Inference
