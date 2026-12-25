@@ -42,12 +42,23 @@ embeddings fill a box and t* is uniformly continuous in them, then sufficient at
 joined by chains of small steps in the embedding.  That holds if the data are a box of inputs on which the embedder is uniformly continuous.
 `Stats.Pairs.Shear` is an example whose image is no box.
 
-**In progress: the image of a network contains a box, for general activations, not ReLU in particular** (the user's choice).  This is the one hypothesis
-on the embedder that is still to be shown for networks.  Some condition on the weights is needed: with weights 0 a network is constant, whatever its
-activation.  The route, in `agda-nn` (`UAT.md`, "Next steps", 0): if the embedder is strictly approximated near one input by a linear map with a right
-inverse, an iteration solves φ x = y, so the image contains a box, with a section.  For a network that linear map is the product of the weights
-and the slopes of the activation.  For a differentiable activation that is not a polynomial, suitable biases always exist.  The iteration needs the signed
-values to be Cauchy complete, which `qbs` does not state yet.
+**Networks with general activations: done on 2026-12-25** (`UAT.Pairs.{Strict, Newton, Jacobian, Layers, Bias, Network}`, `Stats.Pairs.Network`,
+`Stats.Pairs.Logistic`).  Nothing is specific to ReLU, and the network may have any widths and depth.  If the Jacobian at one interior input has a right
+inverse, Newton's iteration shows that the image contains a box (`jacobian-pairs`).  Two conditions on the weights are enough for that:
+- every weight matrix has a right inverse and the derivative of the activation vanishes nowhere, as for the logistic function; any biases
+  (`regular-pairs`, `logistic-pairs`);
+- the product of the weights has a right inverse and the activation is differentiable and not a polynomial; suitable biases (`nonpoly-pairs`).
+
+Some condition on the weights is needed: with weights 0 a network is constant, whatever its activation.  It also forces every layer to be at least as wide as the
+embedding.  That generic or trained weights satisfy it is not shown.
+
+**Next: activations that are only continuous**, which `nonpoly-pairs` does not cover (ReLU among them, except through `jacobian-pairs` away from its kink).
+If every weight matrix has a right inverse, go layer by layer: a continuous activation that is not constant maps some interval onto an interval,
+by the intermediate value theorem, and that replaces the slope.  The section needs exact preimages, hence excluded middle, or an activation strictly
+monotone on that interval (`UAT.md`, "Next steps", 0).
+
+**To move here:** `Stats.Complete` in `agda-nn` proves that the signed values are Cauchy complete (`signed-complete`), from suprema of increasing cuts.  It is about
+`qbs` only and belongs in `reals/QBS/Reals/`, beside `SignedInstance`.
 
 Also open: sufficiency under one fixed prior only, where the contrasts agree up to a null set.
 
@@ -61,7 +72,7 @@ and the Barron–Sheu rate (below).
   no map to Bishop's reals and no conversion between ℚ and ℚᵘ.
   Done on 2026-12-25: every field of the structures, from `lem₁` and with no other library, in `Continuous/SignedOrderTotal`,
   `SignedLattice` and `SignedField`; the records are filled in `reals/QBS/Reals/SignedInstance`, outside `src/`, so that `qbs`
-  itself does not depend on `agda-reals`.  `IsCauchyComplete` is separate and is not done.
+  itself does not depend on `agda-reals`.  `IsCauchyComplete` is separate: it is proved in `agda-nn` (`Stats.Complete`), and is to move to `reals/`.
 
 ## PAIRS: what goes where
 
