@@ -37,9 +37,17 @@ embeddings fill a box and t* is uniformly continuous in them, then sufficient at
 - Item 64 is applied to ⟨η(θ₀) − η(θ₁), t*⟩ for one pair of parameters at a time.  So the family need not be minimal.  If it is, t* itself is affine
   in the embedding (`statistic-affine`), and item 65 applies as it stands.
 
-**In progress: embeddings that only contain a ball.**  The image of a trained network is no exact box, so
-the hypothesis "the embeddings fill a box" is the least realistic one.  The route is under "The statement to prove" below: item 64 gives the affine map on a
-box inside the image, and a chain of small steps in the connected space of data carries it to the rest.  It belongs in `UAT.Pairs` of `agda-nn`.
+**Embeddings that only contain a box: done on 2026-12-25** (`UAT.Pairs.Connected`, and `joined-pairs-theorem`, `connected-pairs-theorem`,
+`box-data-pairs-theorem` in `Stats.Pairs.Theorem`).  The image needs only to contain a box, and t* to be continuous there, if any two data are
+joined by chains of small steps in the embedding.  That holds if the data are a box of inputs on which the embedder is uniformly continuous.
+`Stats.Pairs.Shear` is an example whose image is no box.
+
+**In progress: the image of a network contains a box, for general activations, not ReLU in particular** (the user's choice).  This is the one hypothesis
+on the embedder that is still to be shown for networks.  Some condition on the weights is needed: with weights 0 a network is constant, whatever its
+activation.  The route, in `agda-nn` (`UAT.md`, "Next steps", 0): if the embedder is strictly approximated near one input by a linear map with a right
+inverse, an iteration solves φ x = y, so the image contains a box, with a section.  For a network that linear map is the product of the weights
+and the slopes of the activation.  For a differentiable activation that is not a polynomial, suitable biases always exist.  The iteration needs the signed
+values to be Cauchy complete, which `qbs` does not state yet.
 
 Also open: sufficiency under one fixed prior only, where the contrasts agree up to a null set.
 
