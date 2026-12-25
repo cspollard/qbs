@@ -2,7 +2,9 @@
 #   make               same as `make check`
 #   make check         strict: every module must produce no Agda output (so no unsolved holes `?`),
 #                      and there are no postulates.
-#   make progress      unsolved holes are tolerated (skeleton modules live at their final paths, with
+#   make check-reals   the same for reals/, the modules that use agda-reals (scripts/check-reals.sh; library
+#                      reals/qbs-reals.agda-lib).  Needs `git submodule update --init lib/agda-reals`.
+#   make progress     unsolved holes are tolerated (skeleton modules live at their final paths, with
 #                      `--safe` in their headers).  Agda forbids --allow-unsolved-metas together with --safe,
 #                      so this checks an overlay copy of src/ in _build/progress (scripts/progress-overlay.py:
 #                      files with holes get --allow-unsolved-metas, their importers lose --safe).  Any other
@@ -49,7 +51,7 @@ INDEX   := QBS.Index
 PANDOC  ?= pandoc
 LITERATE = $(dir $(HOLES))literate.py
 
-.PHONY: longcheck doccheck import-check check progress html htmlserve serve report clean all-interfaces profile profile-tree
+.PHONY: longcheck doccheck import-check check check-reals progress html htmlserve serve report clean all-interfaces profile profile-tree
 .DELETE_ON_ERROR:
 
 # `check` is strict.  `progress` prepares the overlay and runs the same report inside it.
@@ -63,6 +65,8 @@ import-check:
 	@python3 scripts/unused-imports.py --check
 check:
 	@$(MAKE) --no-print-directory report MODE=strict
+check-reals:
+	@AGDA="$(AGDA)" sh scripts/check-reals.sh
 progress:
 	@python3 scripts/progress-overlay.py $(SRC) $(PROGDIR)
 	@$(MAKE) --no-print-directory -C $(PROGDIR) -f $(CURDIR)/Makefile report MODE=progress SRC=src HOLES=$(CURDIR)/scripts/holes.py

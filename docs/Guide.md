@@ -239,8 +239,8 @@ statistics have the same expectations as under a distribution `P` with a density
 between two densities `e^f` and `e^g` by the sup-norm error of the exponents. `Continuous.ExpFamilyBdd` shows that with
 bounded statistics on a probability base every parameter has a member, and `Continuous.ExpFamilyPoly` applies this to
 the polynomial families on [0,1] against the uniform law. `Continuous.ExpFamilyDense` shows that these families
-approximate in KL every density whose logarithm has uniform polynomial approximations (that hypothesis, Bernstein's
-theorem, is not yet proved). `Continuous.ExpFamilyGauss` computes the Gaussian family at every
+approximate in KL every density whose logarithm has uniform polynomial approximations (a hypothesis there; the separate library `reals/` proves it, by Bernstein's
+theorem, for every uniformly continuous log-density: `QBS.Reals.ExpFamilyDensity`). `Continuous.ExpFamilyGauss` computes the Gaussian family at every
 parameter and `Continuous.ExpFamilyGaussKL` its KL divergences, `(η₂ − η₁)²/2`.
 `Continuous.ExpFamilyRate` shows that Exp(λ) is a member of its family for every rate `0 < λ < ∞`.
 `Inference.PairsTheorem` shows that an embedding of which the statistic is an affine function is sufficient: data sets of

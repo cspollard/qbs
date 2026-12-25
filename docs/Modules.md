@@ -9,7 +9,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 211 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS` | 215 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
 | `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
@@ -443,11 +443,13 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.UniformMoment` | 176 | lem | The second moment of the uniform distribution: with e the binary expansion and m = E[e²], e(true :: s) = ½ + ½ e(s),  e(false :: s) = ½ e(s) and the first-bit decomposition give 4m = 1 + m, hence 3m = 1 (no division n... |
 | `QBS.Continuous.UniformMomentN` | 414 | lem | All moments of the uniform distribution (part 1: the algebra). |
 | `QBS.Continuous.UniformSample` | 122 | lem | Estimation from independent uniform draws. |
+| `QBS.Continuous.UniformTest` | 105 | lem | Uniform continuity of a finite signed test on the unit interval, with dyadic tolerances ½ⁿ (`ExpFamilyDense.tol`): * `Close ε a b` : a ≤ b + ε and b ≤ a + ε, that is, \|a − b\| ≤ ε; * `UniformlyContinuous f ff` : there ... |
 | `QBS.Continuous.UniformVariance` | 154 | lem | The variance of the uniform distribution. |
 | `QBS.Continuous.UniquenessCantor` | 326 | lem | Uniqueness of s-finite measures on Cantor space `ℛ = Probes.ℛQ S`, in the σ-finite form. |
 | `QBS.Continuous.UniquenessRQ` | 157 | lem | Uniqueness of measures on the whole real line `RQ = WQ +Q WQ` (`uniqRQ`). |
 | `QBS.Continuous.UniquenessRQAlg` | 41 | lem | Additivity of the integral in the test, over any space `X` (`Inference/Domination.∫ᴹ-add` is the case `X = WQ`). |
 | `QBS.Continuous.UniquenessWQ` | 89 | lem | Uniqueness of measures on the half-line `WQ = [0,∞]` (a π–λ uniqueness theorem; `docs/UniquenessLit.md`). |
+| `QBS.Continuous.UnitPoint` | 109 | lem | The points of the unit interval `AQ` as signed values, and a retraction of the signed values onto them: * `emb x`, the signed value of the point x (`emb-cong`, `emb-inj`), with 0S ≤S emb x ≤S 1S (`emb-nonneg`, `emb≤1`... |
 | `QBS.Continuous.Weights` | 65 | lem | The object of weights of the s-finite monad: `[0,∞]` (lower cuts) as a quasi-Borel space whose random elements are the threshold-measurable functions (`Analysis/Meas`), with the monoid structure of multiplication (`co... |
 | `QBS.Continuous.XLog` | 106 | lem | The pointwise inequalities behind Gibbs' inequality (used by `KLDiv`). |
 

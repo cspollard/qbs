@@ -134,8 +134,12 @@ import QBS.Continuous.ExpSieve as ExpSieve
 import QBS.Continuous.ExpFamilyBdd as ExpFamilyBdd
 -- The polynomial exponential families on [0,1], against the uniform law.
 import QBS.Continuous.ExpFamilyPoly as ExpFamilyPoly
--- KL approximation of densities by polynomial families, conditional on uniform polynomial approximation.
+-- KL approximation of densities by polynomial families, conditional on uniform polynomial approximation; the library in
+-- reals/ (it needs agda-reals) removes the condition for uniformly continuous log-densities.
 import QBS.Continuous.ExpFamilyDense as ExpFamilyDense
+-- The points of [0,1] as signed values, and uniform continuity of tests on [0,1].
+import QBS.Continuous.UnitPoint as UnitPoint
+import QBS.Continuous.UniformTest as UniformTest
 -- The Gaussian family at every η: partition e^{η²/2} Z(0), mean η, members translates of the standard Gaussian.
 import QBS.Continuous.ExpFamilyGauss as ExpFamilyGauss
 -- KL(P_η₁ ‖ P_η₂) = (η₂ − η₁)²/2 in the Gaussian family.

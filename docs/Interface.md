@@ -165,6 +165,19 @@ The signed values over the lower reals as an ordered field, with parameter `lem�
 - `*S-pos`, `#⇒invertibleS`, `invertible⇒#S`, `archimedeanS`, `pos-rep` (`SignedField`) — positive products; `x` has an inverse iff it is apart from 0; every value is below some `fromℕS n = n × 1S`; a positive value is `ι d` with `d` finite and `PosQ d`.
 - `StrictFromTotal` — the same order and lattice facts for any total order on a setoid with decidable `≤`.
 
+### `QBS.Continuous.UnitPoint`, `QBS.Continuous.UniformTest`
+Points of the unit interval `AQ` as signed values, and uniform continuity on it.
+- `emb`, `clamp`, `emb-nonneg`, `emb≤1`, `emb-inj`, `emb-clamp`, `clamp-emb` (`UnitPoint`) — a point as a signed value in `[0, 1]`; the point `min (max s 0) 1`; the two are inverse on `[0, 1]`.
+- `Close`, `UniformlyContinuous`, `uc-const` (`UniformTest`) — `|a − b| ≤ ε`; a modulus `ω` with `|x − y| ≤ ½^(ω n) → |f x − f y| ≤ ½ⁿ`; constant tests have one.
+- `monomial-value`, `tol-zero`, `tol-double` (`UniformTest`) — the statistic `powers k j` at `x` is `x^(j+1)`; `½⁰ ≃ 1` and `½ⁿ⁺¹ + ½ⁿ⁺¹ ≃ ½ⁿ`.
+
+### The library in `reals/`
+Modules that use `agda-reals`, checked by `make check-reals`; `qbs` does not depend on them. All but `DyadicWeierstrass` take `lem₁`.
+- `QBS.Reals.SignedInstance`: `isOrderedHeytingField`, `isPseudoOrderedLattice`, `isArchimedean` — the signed values as a field of `agda-reals`.
+- `QBS.Reals.DyadicWeierstrass`: `dyadic-weierstrass` — Weierstrass' theorem on `[0, 1]` with tolerances `½ⁿ`, over any Archimedean ordered field.
+- `QBS.Reals.Weierstrass`: `weierstrass` — the same at the signed values, stated in terms of `qbs` only.
+- `QBS.Reals.ExpFamilyDensity`: `poly-approx`, `kl-dense`, `kl-dense-moments` (submodule `Density′`) — if `f` is a finite signed test on `[0, 1]`, uniformly continuous, and `e^f` has mass 1 against the uniform law, then for every `m` some member of a polynomial family has `KL (e^f·U ‖ P_η) ≤ ½ᵐ`. In `kl-dense-moments` the member is any one with the first `k` moments of `e^f·U`; that one exists is not claimed.
+
 ### `QBS.Continuous.Monad`, `QBS.Continuous.ProbInstance`, `QBS.Continuous.SubProb`, `QBS.Continuous.RealModel`
 - `Continuous` (`Monad`) — `module Continuous A lem K` (value semiring, `lem`, measure class such as `Integration.probClass`): the probability monad: `Pre`, `mk`, `∫`, `joinPre`, `∫-join`.
 - `ContinuousProb` (`ProbInstance`) — it is a `ProbabilityInterface`; `continuousQBSLike`; `RealModel`: `realQBSLike`.

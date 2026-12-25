@@ -40,11 +40,11 @@ Each library may import only those to its left:
 | `agda-nn` | networks as functions over an ordered field: universal approximation, embedders | its own repository (78 modules, 16.8k lines) |
 | `agda-mlir` | the language, its emitter, AD, and the network programs `NN.*` | `agda-MLIR` |
 
-**The chain is a sound choice.**  No import in the five repositories points against it.  Two of its links are used by no
-code yet, and should stay confined to a few modules:
+**The chain is a sound choice.**  No import in the five repositories points against it.  Two of its links should stay confined
+to a few modules:
 
-- `agda-reals` < `qbs`, wanted for item 81 of [plan 07](plans/ExpFam.md);
-- `qbs` < `agda-nn`, wanted for the PAIRS theorem.
+- `agda-reals` < `qbs`, used since 2026-12-25 by the library `reals/` only (items 66 (b) and 81 of [plan 07](plans/ExpFam.md));
+- `qbs` < `agda-nn`, used by no code yet, wanted for the PAIRS theorem.
 
 ## Points to watch
 
@@ -61,8 +61,9 @@ Most important first.
    - The alternative, `qbs` and `agda-nn` as siblings joined in `agda-mlir`, would put a theorem about abstract networks in
      a compiler repository.
 2. **`agda-reals` < `qbs` is a cost to every user of `qbs`.**  Once `qbs.agda-lib` names `agda-reals`, they all have to
-   install it, `agda-hep` included.  Add it only with item 81, and keep `src/QBS.agda` free of it.  They would not need
-   `agda-logic`: *tested* in `agda-reals`, `Data.Real.Abstract` checks with the submodule `lib/agda-logic` empty.
+   install it, `agda-hep` included.  So it does not: the modules that need `agda-reals` are in `reals/`, with their own
+   `qbs-reals.agda-lib`, which takes `agda-reals` from the submodule `lib/agda-reals` (pinned at 712c155) by include path.  Nobody has
+   to register anything new.  The submodule inside it, `agda-logic`, is not needed: *tested* in `agda-reals`, `Data.Real.Abstract` checks with the submodule `lib/agda-logic` empty.
 3. **One version of each library.**  Two copies of a library in one project fail with "Ambiguous module name".
    - `agda-reals` puts `lib/agda-logic/src` on its own include path, so nobody has to register `agda-logic`.  A project that
      also uses `agda-logic` directly must take the copy inside `agda-reals`.
@@ -87,23 +88,20 @@ A lemma goes to the lowest library that can state it.
 |---|---|---|---|
 | `agda-reals` | `agda-logic` | `Categories.Internal.*`, with its documents | done |
 | `agda-MLIR` | `agda-nn` | `UAT.*` except `UAT.Link.*`; the staged lemmas `Upstream.*` with their ledger | done |
-| `agda-nn` | `agda-reals` | `Upstream.*`; then `UAT.Base` (box continuity), `UAT.PL.*`, `UAT.Poly.*`, and `UAT.Series` and `UAT.Family`, which they import | later |
-| new | `agda-reals` | Cauchy's functional equation on a ball (item 63) | open |
+| `agda-nn` | `agda-reals` | `Upstream.*`; then `UAT.Base` (box continuity), `UAT.PL.*`, `UAT.Poly.*`, and `UAT.Series` and `UAT.Family`, which they import | Bernstein's theorem and what it needs: done in `agda-reals` (712c155); `agda-nn` has yet to use them from there |
+| new | `agda-reals` | Cauchy's functional equation on a box (item 63) | done |
 | new | `agda-nn` | the pair condition makes the embedder affine (item 64); then the PAIRS theorem, with item 65 of `qbs` | open |
-| – | `qbs` | nothing moves in; it gains the statistics of plan 07, and item 81 | in progress |
+| – | `qbs` | nothing moves in; it gains the statistics of plan 07, and item 81 | done |
 
 ## Order
 
 1. ~~Split off `agda-logic`.~~  *Done.*
 2. ~~Split off `agda-nn`, and make `agda-MLIR` use it.~~  *Done.*
-3. Offer the staged `Upstream.*` lemmas to `agda-reals`; then update the pins of `agda-nn` and `agda-MLIR`.  *Next.*
-4. Move `UAT.Base`, `UAT.PL.*`, `UAT.Poly.*` to `agda-reals`.  This brings Bernstein's theorem below `qbs`, which the
-   density theorem of item 66 (b) needs.  Requested in [plans/request-agda-reals.md](plans/request-agda-reals.md) (written 2026-12-25,
-   being implemented there).  *Tested:* `UAT.Poly.Bernstein` checks unchanged against `agda-reals` b91b5f7 (19 s), and needs only
-   `UAT.PL.Lattice`, `UAT.Base`, `UAT.Family` and six `Upstream.*` modules.  To move `UAT.PL.Interval` as well, `relu` has to be
-   defined lower down, since it comes from `UAT.Net.Shallow`.  Box continuity should be shown to agree with that of
-   `agda-reals` in dimension 1.
-5. Item 81 in `qbs`, when 66 (b) or the PAIRS theorem needs it.  This adds the link `agda-reals` < `qbs`.
+3. Offer the staged `Upstream.*` lemmas to `agda-reals`; then update the pins of `agda-nn` and `agda-MLIR`.  *Those Bernstein's theorem
+   needs are in; the rest, and the pins, are next.*
+4. ~~Bernstein's theorem to `agda-reals`.~~  *Done* (712c155, from [plans/request-agda-reals.md](plans/request-agda-reals.md)): `Approximation.Bernstein`, its
+   coefficients, `Continuity.Box`, and Cauchy's equation in `Continuity.Additive`.
+5. ~~Item 81 in `qbs`.~~  *Done, in `reals/`.*
 6. The PAIRS theorem in `agda-nn`.  This adds the link `qbs` < `agda-nn`, for the statistical part only.
 
 The staged lemmas went along to `agda-nn` because `agda-nn` uses all 11 of those modules and `agda-MLIR` only a few.  The split
@@ -120,8 +118,8 @@ What it could gain is analysis over its signed values `Sg`.
 | values of measures in [0, ∞] | `Analysis/LowerReals*`, `OmegaSemiring` | no: it has fields, not ω-continuous semirings |
 | exp and log on those values | `Exp`, `NegExp`, `Continuous/Log*`, `ExpWeight` | no: proved here on cuts |
 | derivatives, integrals and the theorem linking them | `Analysis/Deriv*`, `FTCDyadic`, `ChangeOfVariables` | no: it has no integral |
-| signed values as an ordered field | `Sg`: proved (`Continuous/SignedField`), as lemmas | **yes**, through item 81 |
-| Bernstein's theorem for uniformly continuous functions | absent; `Continuous/ExpFamilyDense` takes its conclusion as the hypothesis `PolyApprox` | **yes**, through item 81 and step 4 above |
+| signed values as an ordered field | `Sg`: proved (`Continuous/SignedField`), as lemmas | done: `reals/QBS/Reals/SignedInstance` |
+| Bernstein's theorem for uniformly continuous functions | `reals/QBS/Reals/Weierstrass`, from `agda-reals` | done |
 | dropping excluded middle | `docs/Classical.md` | in part: the fan theorem, the Borel case splits and resizing remain |
 
 ### Item 81: `Sg` as an ordered field
@@ -129,56 +127,22 @@ What it could gain is analysis over its signed values `Sg`.
 `Data.Real.Abstract` works at any universe level and mentions no ℚ.  So `Sg` can be made an instance directly, with no map to
 Bishop's reals and no conversion between ℚ and ℚᵘ.
 
-- *Tested:* with `IsOrderedHeytingField`, `IsPseudoOrderedLattice` and `IsArchimedean` for `Sg` taken as hypotheses,
-  `UAT.Poly.Bernstein.bernstein` typechecks at `Sg` (21 s).  This shows that the libraries fit together, not that the
-  hypotheses hold.
-- *Proved:* the commutative ring (`Signed.isCommutativeRing`), and (2026-12-25) every other field of the three structures, in
-  `Continuous/SignedOrderTotal`, `SignedLattice` and `SignedField`.
-- *Left:* a module outside `src/QBS.agda` that fills the records.  Bernstein does not need Cauchy completeness.  *Tested* on copies of
-  the record files of `agda-reals` b91b5f7, with `lem₁` a parameter, the three modules above and `Bounded A` opened, and the
-  structures opened at `_≃_`:
-
-```agda
-isPseudoOrder : IsPseudoOrder _<S_
-isPseudoOrder = record
-  { isEquivalence = IsStrictPartialOrder.isEquivalence <S-isStrictPartialOrder
-  ; <-resp-≈ = <S-resp-≃ ; asym = <S-asym ; cotrans = <S-cotrans ; ≤-antisym = <S-tight }
-
-isOrderedHeytingField : IsOrderedHeytingField _#S_ _+S_ _*S_ -S_ 0S 1S _<S_
-isOrderedHeytingField = record
-  { isCommutativeRing = isCommutativeRing
-  ; isApartnessPseudoOrder = record { isPseudoOrder = isPseudoOrder ; #⇔<⊎> = #S⇔<S⊎> }
-  ; 0<1 = 0<1S ; +-mono-< = +S-mono-< ; *-pos = *S-pos
-  ; #⇒invertible = #⇒invertibleS ; invertible⇒# = invertible⇒#S }
-
-isPseudoOrderedLattice : IsPseudoOrderedLattice _<S_ maxS minS
-isPseudoOrderedLattice = record
-  { isPseudoOrder = isPseudoOrder ; ⊔-cong = maxS-cong ; ⊓-cong = minS-cong
-  ; x≤x⊔y = x≤maxS ; y≤x⊔y = y≤maxS ; ⊔-<-split = maxS-<-split
-  ; x⊓y≤x = minS≤x ; x⊓y≤y = minS≤y ; ⊓-<-split = minS-<-split }
-
-isArchimedean : IsArchimedean isOrderedHeytingField
-isArchimedean = record { archimedean = archimedeanS }
-```
+Done on 2026-12-25.  The lemmas are in `Continuous/SignedOrderTotal`, `SignedLattice` and `SignedField`, in `src/`; the records are filled in
+`reals/QBS/Reals/SignedInstance`.  Cauchy completeness is not done, and Bernstein's theorem does not need it.
 
 ### From Bernstein's theorem to the density theorem
 
-`Continuous/ExpFamilyDense` proves the density theorem of item 66 (b) from `PolyApprox f`: for every m there are k, a₀ and η
-with |f − (a₀ + η₁x + … + η_k x^k)| ≤ ½ᵐ on [0, 1].  With item 81 in place, `UAT.Poly.Bernstein.bernstein` leaves two things
-to prove:
-
-- **Coefficients.**  Its polynomials are sums over the Bernstein basis, defined by recursion on the degree
-  (b (n+1) k = (1 − y)·b n k + y·b n (k − 1)).  They have to be rewritten as a₀ + Σⱼ ηⱼ xʲ, by the same recursion.  This needs only
-  a commutative ring, so it can go next to the theorem.
-- **Points.**  It is about functions on the field, and `f` is a test on the unit interval `AQ`, whose points are cuts x ≤ 1.
-  The two have to be matched on [0, 1], and so do the tolerances 1/(n+1) and ½ᵐ.
+Done on 2026-12-25.  `Continuous/ExpFamilyDense` proves the density theorem of item 66 (b) from `PolyApprox f`, and
+`reals/QBS/Reals/ExpFamilyDensity` proves `PolyApprox f` for uniformly continuous f, from `polynomial-approximation` of `agda-reals`.  In between:
+the points of [0, 1] as signed values (`Continuous/UnitPoint`), uniform continuity (`Continuous/UniformTest`), and the tolerances
+½ᵐ in place of 1/(n+1) (`reals/QBS/Reals/DyadicWeierstrass`).
 
 ### Options considered
 
 | Option | Verdict |
 |---|---|
-| no dependency | right until something needs item 81 |
-| `Sg` as an instance, in a module outside `src/QBS.agda` | **recommended** once 66 (b) or the PAIRS theorem needs it |
+| no dependency | right until 2026-12-25 |
+| `Sg` as an instance, outside `src/` | **chosen**, in the library `reals/` |
 | a map between `Sg` and Bishop's reals | not needed, and it would bring in the change of rationals |
 | `agda-reals` as the real line of the continuous model | no: it rewrites the most stable layer, and excluded middle stays |
 | constructive probability | a separate research project (`docs/ConstructiveLit.md`) |

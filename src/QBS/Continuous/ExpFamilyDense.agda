@@ -2,7 +2,7 @@
 
 -- Polynomial exponential families approximate densities on [0,1] in KL (plan 07, item 66 (b), density, part 1).
 -- THE DENSITY THEOREM HERE IS CONDITIONAL: that the log-density has uniform polynomial approximations (`PolyApprox`) is
--- a HYPOTHESIS.  Bernstein's theorem, which would give it for uniformly continuous f, is not proved here.
+-- a HYPOTHESIS.  `QBS.Reals.ExpFamilyDensity`, in reals/, proves it for uniformly continuous f.
 -- q = e^{f} (`expWT f`, f a finite signed test) is a density of mass 1 against the uniform law `uniformH`, and
 -- p = a₀ + ⟨η, powers k⟩ (`poly`) is a polynomial with a constant term.
 --   * `Constant`: a constant in the exponent does not change the normalised measure (any base h and finite f):

@@ -156,6 +156,7 @@ unfolding is never needed) rather than repeating it.
 | `make longcheck` | before committing; declaration length |
 | `make import-check` | occasionally, after `make html` |
 | `make progress` | to check modules with holes (it builds an overlay in `_build/progress` that allows unsolved metas) |
+| `make check-reals` | after changes to `reals/`, or to anything in `src/` that it imports |
 | `make check` | rarely; a cold run of every module takes a long time |
 
 Work module by module: check the modules you touched, not the whole library.  To time a module, delete its

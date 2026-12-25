@@ -5,8 +5,9 @@ theorem of Wehenkel, Kagan, Heinrich and Pollard (2026).  The half about embedde
 split off from `agda-MLIR` on 2026-12-24.  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md)
 has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
-**Status (2026-12-25):** items 56–62, 65, 66 (a), the families of 66 (b) and part 1 of its density theorem are done, and so are 79 and 80.
-The part of 81 inside `qbs` is done.  **Next:** proposed below.  Part 2 of the density theorem, Bernstein's theorem, waits for `agda-reals`, where the request is being implemented ([request-agda-reals.md](request-agda-reals.md)).  Item numbers are fixed, since headers and other plans cite them.
+**Status (2026-12-25):** everything of this plan that belongs in `qbs` is done: items 56–62, 65, 66, 79, 80 and 81.  The density theorem of 66 (b)
+no longer assumes polynomial approximation: `agda-reals` 712c155 has Bernstein's theorem ([request](request-agda-reals.md), implemented there), and the library `reals/` applies it.
+Item 63 is done in `agda-reals`.  **Left:** item 64 and the PAIRS theorem, in `agda-nn`.  Item numbers are fixed, since headers and other plans cite them.
 Numbers 67–78 are plan 08's, so new items here start at 79.
 
 | Item | What | Where | Needs | State |
@@ -14,55 +15,36 @@ Numbers 67–78 are plan 08's, so new items here start at 79.
 | 56–60 | the families, conjugate updating, sufficiency | `qbs` | – | done |
 | 61 | KL inside a family; A is convex | `qbs`, `Continuous/ExpFamilyKL` | 59 | done |
 | 62 | the moment-matching member is the closest | `qbs`, `Continuous/ExpFamilyProj` | 61 | done |
-| 63 | additive and continuous on a ball ⇒ linear (Cauchy's equation) | `agda-reals` | – | moved (proposed) |
-| 64 | the pair condition makes the embedder affine | `agda-nn` | 63 | moved (proposed) |
+| 63 | additive and continuous on a ball ⇒ linear (Cauchy's equation) | `agda-reals`, `Continuity/Additive` | – | done there (712c155), on a box |
+| 64 | the pair condition makes the embedder affine | `agda-nn` | 63 | **proposed next** |
 | 65 | affine embedder ⇒ sufficient at every N | `qbs`, `Inference/PairsTheorem` | 60 | done |
 | 66 (a) | KL from a sup-norm error | `qbs`, `Continuous/ExpSieve` | 61 | done |
 | 66 (b), families | polynomial families on [0, 1], and 62 for them | `qbs`, `Continuous/ExpFamilyPoly` | 62, 66 (a) | done |
 | 66 (b), density 1 | KL limits of members, assuming uniform polynomial approximation | `qbs`, `Continuous/ExpFamilyDense` | 66 (a) | done |
-| 66 (b), density 2 | Bernstein: `PolyApprox f` for uniformly continuous f (Barron–Sheu without the rate) | `qbs` | a route, below | waiting |
+| 66 (b), density 2 | Bernstein: `PolyApprox f` for uniformly continuous f (Barron–Sheu without the rate) | `qbs`, `reals/QBS/Reals/ExpFamilyDensity` | 81 | done |
 | 79 | the Gaussian family at every η | `qbs`, `Continuous/ExpFamilyGauss` | 59 | done |
 | 80 | Exp(λ) at every real rate | `qbs`, `Continuous/ExpFamilyRate` | 59 | done |
-| 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, `Continuous/SignedField` and others | – | lemmas done; the records wait for `agda-reals` |
+| 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, `Continuous/SignedField` and others | – | done; the instance is `reals/QBS/Reals/SignedInstance` |
 
-Order: part 2 of the density theorem when `agda-reals` has the theorem; 81 with it, or when the PAIRS
-theorem needs it.
+## Proposed next: item 64, in `agda-nn`
 
-## Proposed next: the unit interval inside the signed values
+Not yet confirmed by the user.  In the PAIRS theorem, sufficiency at N = 1 gives t* = g ∘ t_ω, and at N = 2 that g(y₁) + g(y₂) depends only
+on y₁ + y₂.  Item 64: for uniformly continuous g on a box, this makes g affine.  Take G(x) = g(x) − g(0): the pair condition
+makes G additive, and `Data.Real.Abstract.Continuity.Additive.additive⇒linear` makes it linear.  The box there is [−r, r]ᵈ.
+With 65 (`Inference/PairsTheorem.Affine`) this gives the whole theorem.  It needs `agda-nn` to move its pin of `agda-reals` to
+712c155, where some of its `UAT.*` modules now live, so agree on that with whoever works there first.
 
-Not yet confirmed by the user.  Bernstein's theorem will be about functions on `Sg`, while a log-density f in `PolyApprox f`
-is a test on the unit interval `AQ`, whose points are cuts x ≤ 1.  To write, in `qbs` alone: the embedding of `AQ` into `Sg`
-and its inverse on 0 ≤ x ≤ 1, a uniformly continuous f carried to a function on `Sg`, and the match between the
-tolerances 1/(n+1) and ½ᵐ.  This is the step "Points" in [OtherLibrariesPlan.md](../OtherLibrariesPlan.md); it needs the lattice
-and the Archimedean property of item 81, and no other library.  Check first which form of continuity the theorem takes
-once it is in `agda-reals`.
-
-## Waiting: item 66 (b), density theorem, part 2
-
-Part 1 (`ExpFamilyDense`) shows: a density q = e^{f} on [0, 1] is a limit, in KL, of members of the polynomial families
-(`ExpFamilyPoly`), **if** `Density.PolyApprox f` holds: for every m there are k, a₀ and η with
-|f − (a₀ + η₁x + … + η_k x^k)| ≤ ½ᵐ at every point.  This is Barron and Sheu's subject, without their rate.  Part 2 is a
-Bernstein theorem giving `PolyApprox f` for uniformly continuous f, including the conversion of the Bernstein form
-Σⱼ C(n,j) xʲ (1−x)ⁿ⁻ʲ f(j/n) into the coefficients a₀, η.  Three routes to the theorem, the choice being the user's:
-- through `agda-reals`, by item 81 (below): **chosen** (2026-12-25); it waits for the theorem
-  (`UAT.Poly.Bernstein` in `agda-nn`) to move to `agda-reals`;
-- here, from n coin flips and `WeakLaw.chebyshev`;
-- here, from the identity Σⱼ C(n,j) xʲ yⁿ⁻ʲ (j − nx)² = n x y (with y = 1 − x), proved by induction over a commutative
-  ring, which would need no coin model and no binomial law.  Untried.
+Not planned: that a member with prescribed moments exists, which `kl-dense-moments` leaves as a hypothesis ;
+and the Barron–Sheu rate (below).
 
 ## The other items
 
 - **81 The signed values as a field of `agda-reals`.**  `Data.Real.Abstract` there is about ordinary setoids at any
   universe level, imports only the standard library, and mentions no ℚ.  So `Sg` can be made an instance directly, with
   no map to Bishop's reals and no conversion between ℚ and ℚᵘ.
-  Tested on 2026-12-24, on copies of `agda-reals` 16bace1 and `agda-MLIR` e855eca (before `agda-nn` was split off): given `IsOrderedHeytingField`,
-  `IsPseudoOrderedLattice` and `IsArchimedean` for `Sg` as hypotheses, `bernstein` typechecks at `Sg`.
-  Done on 2026-12-25, from `lem₁` and with no other library: every field of those structures, in `Continuous/SignedOrderTotal`,
-  `SignedLattice` and `SignedField`.  On copies of the record files of `agda-reals` b91b5f7 the lemmas fill all of them as they
-  stand.  Left: the module that does this against `agda-reals` itself; its text is in
-  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md), "Item 81".  `IsCauchyComplete` is separate and not needed for Bernstein.
-  This is what makes `qbs` depend on `agda-reals`.  Keep the instance out of `src/QBS.agda`, so that the main library
-  does not.  More in [OtherLibrariesPlan.md](../OtherLibrariesPlan.md).
+  Done on 2026-12-25: every field of the structures, from `lem₁` and with no other library, in `Continuous/SignedOrderTotal`,
+  `SignedLattice` and `SignedField`; the records are filled in `reals/QBS/Reals/SignedInstance`, outside `src/`, so that `qbs`
+  itself does not depend on `agda-reals`.  `IsCauchyComplete` is separate and is not done.
 
 ## PAIRS: what goes where
 
@@ -85,7 +67,7 @@ can be stated there; `qbs` never uses `agda-nn`.
 | exponential families, KL, moment matching, Barron–Sheu | statistics | `qbs` | 56–62, 66, 79, 80 |
 | the whole theorem, 64 with 65 | both | `agda-nn`, in its statistical part | after 64, 65, 81 |
 
-Items 63 and 64 are proposed; nothing is written in the other repositories.  They fit there because uniform continuity
+Item 63 is in `agda-reals`; 64 is proposed, and nothing of it is written in `agda-nn`.  They fit there because uniform continuity
 on boxes with a modulus (`UAT.Base`), Archimedean fields and the networks (`UAT.Net.Deep`, `UAT.Net.Set`) exist there,
 and `qbs` has no notion of a continuous function on its signed values.
 
@@ -111,7 +93,7 @@ assumptions (v2, Appendix A); a box is connected, so 64 is safe.
 | `UAT.Set.relu-deep-sets`, `UAT.SetD.relu-deep-setsᵈ` | deep sets ρ(Σᵢ φ(xᵢ)) approximate every uniformly continuous symmetric function of N points in a box | for each fixed N, with a latent dimension that grows with N; PAIRS is the case where one finite-dimensional φ is exact for every N |
 | `UAT.Link.Set` | the same for the compiled networks | 64 can be stated for them |
 | `UAT.ReLU.Box.relu-uat-box-log` | ReLU networks approximate uniformly continuous scalar functions on a box | an approximate form of the paper's assumption (A1) |
-| `UAT.Poly.Bernstein.bernstein` | polynomials are uniformly dense on [0, 1]ᵈ | the approximation half of 66 (b); its polynomials are not written with coefficients ([what is left](../OtherLibrariesPlan.md#from-bernsteins-theorem-to-the-density-theorem)) |
+| `UAT.Poly.Bernstein.bernstein` | polynomials are uniformly dense on [0, 1]ᵈ | the approximation half of 66 (b); now also in `agda-reals`, with coefficients, and used from there ([how](../OtherLibrariesPlan.md#from-bernsteins-theorem-to-the-density-theorem)) |
 
 **Should any of it move to `qbs`?**  No.  The candidates are all analysis over an ordered field, so they belong lower
 down, in `agda-reals`, where both `agda-nn` and (through 81) `qbs` can use them:
@@ -143,7 +125,7 @@ densities, not moved code.
 - **The posterior of 60 as a conditional of the joint law.**  60 proves the density form of Bayes' rule.  A family as a
   kernel Θ ⇒ T X can now be built with `KernelScale._⊙_` (plan 08), but conditioning on the data needs disintegration.
 
-## Done: items 56–62, 65, 66 (a), 79, 80, and of 66 (b) the families and density part 1 (56–60 on 2026-11-06, 65 and 80 on 2026-12-25, the rest on 2026-12-24)
+## Done: items 56–62, 65, 66, 79, 80, 81 (56–60 on 2026-11-06; 65, 80, 81 and density part 2 of 66 (b) on 2026-12-25; the rest on 2026-12-24)
 
 | Item | Module | Result |
 |---|---|---|
@@ -159,7 +141,8 @@ densities, not moved code.
 | 66 (b) | `Continuous/ExpFamilyBdd`, `ExpFamilyPoly` | every η has a member when the statistics are bounded; x, …, x^k against the uniform law, its moments 1/(j+2), and 62 with no side conditions |
 | 66 (b) | `Continuous/ExpFamilyDense` | \|f − p\| ≤ ε gives KL(q·h ‖ P_η) ≤ 2ε; KL limits of members, assuming `PolyApprox f` |
 | 79 | `Continuous/ExpFamilyGauss`, `ExpFamilyGaussKL`, `Inference/GaussExpFamily` | at every η: Z(η) = e^{η²/2} Z(0), P_η = N(η, 1), E_η[x] = η, KL(P_{η₁} ‖ P_{η₂}) = (η₂ − η₁)²/2 |
-| 81, the part inside `qbs` | `Continuous/SignedOrderTotal`, `SignedLattice`, `SignedField`, `Analysis/StrictFromTotal` | `Sg` has a total order, a strict order as in a Heyting field, maxima and minima, inverses, and the Archimedean property |
+| 66 (b) | `reals/QBS/Reals/ExpFamilyDensity`, `Weierstrass`, `DyadicWeierstrass`, `Continuous/UnitPoint`, `UniformTest` | `PolyApprox f` for uniformly continuous f, so for every m some member has KL(e^{f}·U ‖ P_η) ≤ ½ᵐ |
+| 81, `reals/QBS/Reals/SignedInstance` and | `Continuous/SignedOrderTotal`, `SignedLattice`, `SignedField`, `Analysis/StrictFromTotal` | `Sg` has a total order, a strict order as in a Heyting field, maxima and minima, inverses, and the Archimedean property |
 | 80 | `Continuous/ExpFamilyRate` | for every cut 0 < λ < ∞: Z(−λ) = 1/λ, and P_{−λ} has density λ e^{−λx} |
 
 Helpers: `ExpWeightAlg`, `ExpFamilyAlg`, `ExpFamilyAux`, `ExpFamilyPostAlg`, `ExpFamilyPostAux`,

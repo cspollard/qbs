@@ -25,11 +25,22 @@ To use qbs from your own project:
 
 The library file is `qbs.agda-lib` (sources in `src/`, modules named `QBS.*`).
 
+A few results also need [`agda-reals`](https://github.com/cspollard/agda-reals). They are in a separate library,
+`reals/qbs-reals.agda-lib` (modules `QBS.Reals.*`), so `qbs` itself does not depend on it. To check them:
+
+```
+git submodule update --init lib/agda-reals
+make check-reals
+```
+
+To check one of these modules, run Agda from inside `reals/`.
+
 ## Build and check
 
 | Command | What it does |
 |---|---|
 | `make check` | Typecheck every module. Strict: no Agda output, no holes, no postulates. Slow on a cold build. |
+| `make check-reals` | The same for `reals/`, the modules that use `agda-reals`. |
 | `make doccheck` | Check the docs against the code: header comments, the module index, code excerpts, listed names. Needs no Agda. |
 | `make longcheck` | Flag declarations that are too long (over 18 lines, 1000 characters or 130 columns). Needs no Agda. |
 | `make progress` | Like `check`, but unsolved holes are allowed. For work in progress. |
@@ -54,7 +65,7 @@ Files live under `src/QBS/`. Roughly, each area builds on those above it in this
 | Information | `Continuous/Entropy`, `KLDiv`, `InfoProduct`, `SignedVar` | Variance, entropy and KL divergence. |
 | Examples | `Example/` | Programs in `do`-notation, conditioning, Bayes' rule, copy-and-paste set-ups (`Recipes`), a counting experiment (`PoissonModel`). |
 
-[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 424 modules; the
+[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 426 modules; the
 one-line index is [docs/Modules.md](docs/Modules.md).
 
 ## Headline results

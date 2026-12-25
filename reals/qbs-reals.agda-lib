@@ -1,0 +1,4 @@
+name: qbs-reals
+depend: standard-library agda-categories
+include: . ../src ../lib/agda-reals/src
+flags: --lossy-unification

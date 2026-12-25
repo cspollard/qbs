@@ -2,6 +2,8 @@
 
 2026-12-25, from `qbs` (<https://github.com/cspollard/qbs>), read against `agda-reals` b91b5f7 and `agda-nn` 2bc663e.
 
+**Implemented** in `agda-reals` 712c155 (2026-12-25), and used in `reals/`.  The text below is the request as sent.
+
 `qbs` formalises quasi-Borel spaces, measures and statistics in Agda.  It would like to use `Data.Real.Abstract` for real
 analysis over its own ordered field of signed values.  We ask for three things, in order of priority.  **Only the first is
 blocking us**, and its proof already exists in `agda-nn`.

@@ -25,6 +25,11 @@ jobs:
       - name: docs match the code
         run: make doccheck
       - run: make check
+      # reals/ uses agda-reals, a submodule pinned in lib/; the submodule inside it (the logic) is not needed
+      - name: the modules that use agda-reals
+        run: |
+          git submodule update --init lib/agda-reals
+          make check-reals
       - name: show failing logs
         if: failure()
         run: |
