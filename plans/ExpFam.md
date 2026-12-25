@@ -7,7 +7,7 @@ has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-
 
 **Status (2026-12-25):** everything of this plan that belongs in `qbs` is done: items 56–62, 65, 66, 79, 80 and 81.  The density theorem of 66 (b)
 no longer assumes polynomial approximation: `agda-reals` 712c155 has Bernstein's theorem ([request](request-agda-reals.md), implemented there), and the library `reals/` applies it.
-Item 63 is done in `agda-reals`.  **Left:** item 64 and the PAIRS theorem, in `agda-nn`.  Item numbers are fixed, since headers and other plans cite them.
+Item 63 is done in `agda-reals`.  Item 64 is done in `agda-nn`.  **Left:** joining 64 and 65 into the PAIRS theorem, in `agda-nn`.  Item numbers are fixed, since headers and other plans cite them.
 Numbers 67–78 are plan 08's, so new items here start at 79.
 
 | Item | What | Where | Needs | State |
@@ -16,7 +16,7 @@ Numbers 67–78 are plan 08's, so new items here start at 79.
 | 61 | KL inside a family; A is convex | `qbs`, `Continuous/ExpFamilyKL` | 59 | done |
 | 62 | the moment-matching member is the closest | `qbs`, `Continuous/ExpFamilyProj` | 61 | done |
 | 63 | additive and continuous on a ball ⇒ linear (Cauchy's equation) | `agda-reals`, `Continuity/Additive` | – | done there (712c155), on a box |
-| 64 | the pair condition makes the embedder affine | `agda-nn` | 63 | **proposed next** |
+| 64 | the pair condition makes the embedder affine | `agda-nn`, `UAT/Pairs/{Affine, Embedder}` | 63 | done (2026-12-25) |
 | 65 | affine embedder ⇒ sufficient at every N | `qbs`, `Inference/PairsTheorem` | 60 | done |
 | 66 (a) | KL from a sup-norm error | `qbs`, `Continuous/ExpSieve` | 61 | done |
 | 66 (b), families | polynomial families on [0, 1], and 62 for them | `qbs`, `Continuous/ExpFamilyPoly` | 62, 66 (a) | done |
@@ -26,13 +26,17 @@ Numbers 67–78 are plan 08's, so new items here start at 79.
 | 80 | Exp(λ) at every real rate | `qbs`, `Continuous/ExpFamilyRate` | 59 | done |
 | 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, `Continuous/SignedField` and others | – | done; the instance is `reals/QBS/Reals/SignedInstance` |
 
-## Proposed next: item 64, in `agda-nn`
+## Next: the whole PAIRS theorem, in `agda-nn`
 
-Not yet confirmed by the user.  In the PAIRS theorem, sufficiency at N = 1 gives t* = g ∘ t_ω, and at N = 2 that g(y₁) + g(y₂) depends only
-on y₁ + y₂.  Item 64: for uniformly continuous g on a box, this makes g affine.  Take G(x) = g(x) − g(0): the pair condition
-makes G additive, and `Data.Real.Abstract.Continuity.Additive.additive⇒linear` makes it linear.  The box there is [−r, r]ᵈ.
-With 65 (`Inference/PairsTheorem.Affine`) this gives the whole theorem.  It needs `agda-nn` to move its pin of `agda-reals` to
-712c155, where some of its `UAT.*` modules now live, so agree on that with whoever works there first.
+In progress.  Both halves are proved: `UAT.Pairs.Embedder.embedder-affine` in `agda-nn` (item 64: an embedder that is
+sufficient on sets of size 2 and fills a box determines an affine statistic) and `Inference/PairsTheorem.embedder-sufficient` here
+(item 65: an affine statistic gives equal posteriors at every N).  To join them:
+- a small library in `agda-nn` with its own library file, as [OtherLibrariesPlan.md](../OtherLibrariesPlan.md) proposes, which sees `qbs` and `reals/`;
+- item 64 at the signed values, by `reals/QBS/Reals/SignedInstance`;
+- a conversion: 64 has coordinates ℕ → A of which the first d count, 65 has `Vec` and `Mat` over `Fin`;
+- then one statement from the hypotheses of 64 to equal posteriors.
+The hypothesis "sufficient on sets of size 2" is there that equal sums of embeddings give equal sums of t*.  Whether equality of the
+posteriors themselves gives that (it needs enough priors, or an identifiable family) is to be settled first, since the paper starts from it.
 
 Not planned: that a member with prescribed moments exists, which `kl-dense-moments` leaves as a hypothesis ;
 and the Barron–Sheu rate (below).
@@ -67,7 +71,7 @@ can be stated there; `qbs` never uses `agda-nn`.
 | exponential families, KL, moment matching, Barron–Sheu | statistics | `qbs` | 56–62, 66, 79, 80 |
 | the whole theorem, 64 with 65 | both | `agda-nn`, in its statistical part | after 64, 65, 81 |
 
-Item 63 is in `agda-reals`; 64 is proposed, and nothing of it is written in `agda-nn`.  They fit there because uniform continuity
+Item 63 is in `agda-reals`; 64 is in `agda-nn`.  They fit there because uniform continuity
 on boxes with a modulus (`UAT.Base`), Archimedean fields and the networks (`UAT.Net.Deep`, `UAT.Net.Set`) exist there,
 and `qbs` has no notion of a continuous function on its signed values.
 

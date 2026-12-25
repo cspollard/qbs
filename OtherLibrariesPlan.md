@@ -67,7 +67,7 @@ Most important first.
 3. **One version of each library.**  Two copies of a library in one project fail with "Ambiguous module name".
    - `agda-reals` puts `lib/agda-logic/src` on its own include path, so nobody has to register `agda-logic`.  A project that
      also uses `agda-logic` directly must take the copy inside `agda-reals`.
-   - `agda-nn` and `agda-MLIR` each hold `agda-reals` as a submodule, both at 8ef11fb.  Register it once, and keep the two
+   - `agda-nn` and `agda-MLIR` each hold `agda-reals` as a submodule: `agda-nn` at 712c155 since 2026-12-25, `agda-MLIR` still at 8ef11fb.  Register it once, and keep the two
      pins equal (`make pins` in the [notes on `agda-nn`](#splitting-off-agda-nn)).  That commit is from before the logic was split off, so moving it is a separate step.
    - `agda-logic`, `agda-reals` and `qbs` now all use `agda-categories` v0.3.0 (`02be9337`).
 4. **`NN.*` stays in `agda-mlir`.**  It imports the language and AD.  So does `UAT.Link.*`, which relates those programs
@@ -88,17 +88,18 @@ A lemma goes to the lowest library that can state it.
 |---|---|---|---|
 | `agda-reals` | `agda-logic` | `Categories.Internal.*`, with its documents | done |
 | `agda-MLIR` | `agda-nn` | `UAT.*` except `UAT.Link.*`; the staged lemmas `Upstream.*` with their ledger | done |
-| `agda-nn` | `agda-reals` | `Upstream.*`; then `UAT.Base` (box continuity), `UAT.PL.*`, `UAT.Poly.*`, and `UAT.Series` and `UAT.Family`, which they import | Bernstein's theorem and what it needs: done in `agda-reals` (712c155); `agda-nn` has yet to use them from there |
+| `agda-nn` | `agda-reals` | `Upstream.*`; then `UAT.Base` (box continuity), `UAT.PL.*`, `UAT.Poly.*`, and `UAT.Series` and `UAT.Family`, which they import | Bernstein's theorem and what it needs: done in `agda-reals` (712c155); `agda-nn` uses them from there |
 | new | `agda-reals` | Cauchy's functional equation on a box (item 63) | done |
-| new | `agda-nn` | the pair condition makes the embedder affine (item 64); then the PAIRS theorem, with item 65 of `qbs` | open |
+| new | `agda-nn` | the pair condition makes the embedder affine (item 64); then the PAIRS theorem, with item 65 of `qbs` | item 64 done; the theorem in progress |
 | – | `qbs` | nothing moves in; it gains the statistics of plan 07, and item 81 | done |
 
 ## Order
 
 1. ~~Split off `agda-logic`.~~  *Done.*
 2. ~~Split off `agda-nn`, and make `agda-MLIR` use it.~~  *Done.*
-3. Offer the staged `Upstream.*` lemmas to `agda-reals`; then update the pins of `agda-nn` and `agda-MLIR`.  *Those Bernstein's theorem
-   needs are in; the rest, and the pins, are next.*
+3. Offer the staged `Upstream.*` lemmas to `agda-reals`; then update the pins of `agda-nn` and `agda-MLIR`.  *Done for 63 of them, and `agda-nn` has
+   moved its pin to 712c155; 9 are still staged.  `agda-MLIR` is next: it has to move both pins and import those
+   lemmas from `Data.Real.Abstract.*` instead of `Upstream.*` (`UPSTREAM.md` in `agda-nn` lists them).*
 4. ~~Bernstein's theorem to `agda-reals`.~~  *Done* (712c155, from [plans/request-agda-reals.md](plans/request-agda-reals.md)): `Approximation.Bernstein`, its
    coefficients, `Continuity.Box`, and Cauchy's equation in `Continuity.Additive`.
 5. ~~Item 81 in `qbs`.~~  *Done, in `reals/`.*
@@ -187,7 +188,7 @@ To do before the next piece of work that touches another library.
 2. **If lemmas came into `qbs`**, check them for overlap with what is here: signed order (`Analysis/SignedOrder`), finite sums
    (`Analysis/SgLinAlg`), dyadic tolerances (`ExpFamilyDense.tol`), e^{−a} e^{a} = 1 (private in `ExpFamilyDense`, and again in
    `ExpFamilyGauss`).
-3. **Pins.**  `agda-nn` and `agda-MLIR` pin `agda-reals` at 8ef11fb, 56 commits behind its `main`.  Moving that pin is their
+3. **Pins.**  `agda-MLIR` pins `agda-reals` at 8ef11fb; `agda-nn` moved to 712c155 on 2026-12-25.  Moving that pin is their
    work, not `qbs`'s.
 4. **Agda and the public libraries.**  `qbs` uses Agda 2.7.0.1, the standard library v2.3 and `agda-categories` v0.3.0.  On
    2026-12-24 the latest releases were Agda 2.9.0, standard library v2.4.1 and `agda-categories` v0.3.0.  Nobody has tried `qbs` with the newer ones.
@@ -209,7 +210,7 @@ updates a document.
   `agda-MLIR`.  No module was renamed and no proof changed.
 - **Stays in `agda-MLIR`**: the 9 modules `UAT.Link.*`.  Two libraries may share the prefix `UAT` if no full name occurs
   twice.
-- **Depends on** the standard library and `agda-reals` (submodule at 8ef11fb).  `agda-categories` must be registered though
+- **Depends on** the standard library and `agda-reals` (submodule at 712c155).  `agda-categories` must be registered though
   nothing imports it, since `agda-reals.agda-lib` names it.
 - **Rule for imports**: only the standard library, `Data.Real.*` and itself, enforced by `make layout`.
 - *Tested*, according to its commit message: `make check` from cold (9 min, at most 2.0 GB), `make docs-check` and
