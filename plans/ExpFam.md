@@ -5,9 +5,9 @@ theorem of Wehenkel, Kagan, Heinrich and Pollard (2026).  The half about embedde
 split off from `agda-MLIR` on 2026-12-24.  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md)
 has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
-**Status (2026-12-25):** everything of this plan that belongs in `qbs` is done: items 56–62, 65, 66, 79, 80 and 81.  The density theorem of 66 (b)
+**Status (2026-12-25):** everything of this plan that belongs in `qbs` is done: items 56–62, 65, 66 and 79–82.  The density theorem of 66 (b)
 no longer assumes polynomial approximation: `agda-reals` 712c155 has Bernstein's theorem ([request](request-agda-reals.md), implemented there), and the library `reals/` applies it.
-Item 63 is done in `agda-reals`.  Item 64 is done in `agda-nn`.  **Left:** joining 64 and 65 into the PAIRS theorem, in `agda-nn`.  Item numbers are fixed, since headers and other plans cite them.
+Item 63 is done in `agda-reals`.  Item 64 and the PAIRS theorem are done in `agda-nn`.  Item numbers are fixed, since headers and other plans cite them.
 Numbers 67–78 are plan 08's, so new items here start at 79.
 
 | Item | What | Where | Needs | State |
@@ -25,18 +25,23 @@ Numbers 67–78 are plan 08's, so new items here start at 79.
 | 79 | the Gaussian family at every η | `qbs`, `Continuous/ExpFamilyGauss` | 59 | done |
 | 80 | Exp(λ) at every real rate | `qbs`, `Continuous/ExpFamilyRate` | 59 | done |
 | 81 | the signed values are an ordered Heyting field of `agda-reals` | `qbs`, `Continuous/SignedField` and others | – | done; the instance is `reals/QBS/Reals/SignedInstance` |
+| 82 | when two samples have the same posterior under every prior | `qbs`, `Inference/PosteriorContrast` | 60 | done (2026-12-25) |
 
-## Next: the whole PAIRS theorem, in `agda-nn`
+## The whole PAIRS theorem, in `agda-nn`
 
-In progress.  Both halves are proved: `UAT.Pairs.Embedder.embedder-affine` in `agda-nn` (item 64: an embedder that is
-sufficient on sets of size 2 and fills a box determines an affine statistic) and `Inference/PairsTheorem.embedder-sufficient` here
-(item 65: an affine statistic gives equal posteriors at every N).  To join them:
-- a small library in `agda-nn` with its own library file, as [OtherLibrariesPlan.md](../OtherLibrariesPlan.md) proposes, which sees `qbs` and `reals/`;
-- item 64 at the signed values, by `reals/QBS/Reals/SignedInstance`;
-- a conversion: 64 has coordinates ℕ → A of which the first d count, 65 has `Vec` and `Mat` over `Fin`;
-- then one statement from the hypotheses of 64 to equal posteriors.
-The hypothesis "sufficient on sets of size 2" is there that equal sums of embeddings give equal sums of t*.  Whether equality of the
-posteriors themselves gives that (it needs enough priors, or an identifiable family) is to be settled first, since the paper starts from it.
+Done on 2026-12-25: `pairs-theorem` in `Stats.Pairs.Theorem`, in the library `stats/` of `agda-nn`.  *Sufficient at N* means that two data
+sets of size N with equal sums of embeddings have the same normalised posterior under every prior (any s-finite measure on Θ).  If the
+embeddings fill a box and t* is uniformly continuous in them, then sufficient at 2 gives sufficient at every N.
+- Item 82, `Inference/PosteriorContrast` here, passes between posteriors and sums of t*: two samples have the same posterior under
+  every prior exactly when ⟨η(θ₀) − η(θ₁), Σ t*⟩ agrees for all θ₀, θ₁, and the priors δ_θ₀ + δ_θ₁ already decide it.
+- Item 64 is applied to ⟨η(θ₀) − η(θ₁), t*⟩ for one pair of parameters at a time.  So the family need not be minimal.  If it is, t* itself is affine
+  in the embedding (`statistic-affine`), and item 65 applies as it stands.
+
+**In progress: embeddings that only contain a ball.**  The image of a trained network is no exact box, so
+the hypothesis "the embeddings fill a box" is the least realistic one.  The route is under "The statement to prove" below: item 64 gives the affine map on a
+box inside the image, and a chain of small steps in the connected space of data carries it to the rest.  It belongs in `UAT.Pairs` of `agda-nn`.
+
+Also open: sufficiency under one fixed prior only, where the contrasts agree up to a null set.
 
 Not planned: that a member with prescribed moments exists, which `kl-dense-moments` leaves as a hypothesis ;
 and the Barron–Sheu rate (below).
@@ -62,14 +67,14 @@ can be stated there; `qbs` never uses `agda-nn`.
 
 | Step of PAIRS | Mathematics | Home | Item |
 |---|---|---|---|
-| sufficient at N = 1 ⇒ t* = g ∘ t_ω | conditional laws | `qbs` | out of reach, assumed |
-| sufficient at N = 2 ⇒ the pair condition | conditional laws | `qbs` | out of reach, assumed |
+| sufficient at N = 1 ⇒ t* = g ∘ t_ω | conditional laws | `qbs` | not needed: it follows from N = 2 |
+| sufficient at N = 2 ⇒ the pair condition, for each η(θ₀) − η(θ₁) | posteriors under every prior | `qbs` | 82 |
 | additive and continuous on a ball ⇒ linear | real analysis | `agda-reals` | 63 |
 | the pair condition ⇒ t* = A t_ω + b on a box | embedders | `agda-nn` | 64 |
 | the same for the compiled networks | network programs | `agda-MLIR`, as `UAT.Link.Set` | after 64 |
 | t* = A t_ω + b ⇒ equal posteriors at every N | statistics | `qbs` | 65 |
 | exponential families, KL, moment matching, Barron–Sheu | statistics | `qbs` | 56–62, 66, 79, 80 |
-| the whole theorem, 64 with 65 | both | `agda-nn`, in its statistical part | after 64, 65, 81 |
+| the whole theorem, 64 with 65 | both | `agda-nn`, in the library `stats/` | done |
 
 Item 63 is in `agda-reals`; 64 is in `agda-nn`.  They fit there because uniform continuity
 on boxes with a modulus (`UAT.Base`), Archimedean fields and the networks (`UAT.Net.Deep`, `UAT.Net.Set`) exist there,

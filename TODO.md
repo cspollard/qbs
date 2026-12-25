@@ -9,8 +9,8 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 
 ## Next (chosen 2026-12-25)
 
-**In progress: the whole PAIRS theorem, in `agda-nn`** (`plans/ExpFam.md`, "Next"): join item 64 (done there) with item 65 (here).
-Why this one: both halves are proved, and what is left is the connection, an instance and an index conversion. Everything of plan 07 that belongs in `qbs` is done.
+**In progress: the PAIRS theorem for embeddings that only contain a ball, in `agda-nn`** (`plans/ExpFam.md`, "The whole PAIRS theorem").
+Why this one: the theorem is proved for embeddings that fill a box exactly, which no trained network does. Everything of plan 07 that belongs in `qbs` is done.
 
 **First, refresh the upstream dependencies**: they may have changed substantially since these plans were written. What to look at is in `OtherLibrariesPlan.md`, "Refreshing the dependencies".
 
@@ -20,7 +20,7 @@ For plan 08: `plans/08-reply.md` can go to `agda-hep`, since CI has passed on ev
 
 - [ ] Poisson processes for `agda-hep` (plan 08, `plans/08-for-hep.md`): items 67–78 and the close are done. Merged into `main` on 2026-12-24 (cspollard/qbs#1), and the interfaces have one import, `QBS.Poisson` (log, "Outcome, use from outside"). Points can be selected and relabelled since cspollard/qbs#2 (`Continuous/PoissonSelect`). Left, in order: send the reply drafted in `plans/08-reply.md`; `ListQ` of a discrete space against lists, if `agda-hep` wants it; implicit arguments that have to be passed by hand. Deferred there: symmetric tests determined by products `∏ g`, a central limit theorem, finitely supported measures over any commutative ring. Optional: move `IID.fⁿ` and `mapM-prodⁿ` to a lighter module (about 3 s and 440 MB per importer).
 - [ ] Small gaps noted in earlier items: `restrictM` (`Analysis/Restrict`) as a morphism of the continuous monad, like `scoreH`; Riesz for sub-probability measures (needs `μ-⊤ ≤ 1` in `BorelMeasure` and `mass` in place of `μ-⊤ ≈ 1` in `Daniell.Simple.∫-sconst`, `Ind`, `L-one`); disintegration along a continuous observation.
-- [ ] Exponential families and PAIRS (plan 07, `plans/ExpFam.md`): everything that belongs in `qbs` is done, items 56–62, 65, 66 and 79–81; the plan lists the modules. The density theorem of 66 (b) holds for every uniformly continuous log-density (`reals/QBS/Reals/ExpFamilyDensity`, which uses `agda-reals`). Item 64 is done in `agda-nn`; left: joining it with 65 into the PAIRS theorem there. `OtherLibrariesPlan.md` has the chain `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, what moves where, and in which order.
+- [ ] Exponential families and PAIRS (plan 07, `plans/ExpFam.md`): everything that belongs in `qbs` is done, items 56–62, 65, 66 and 79–82; the plan lists the modules. The density theorem of 66 (b) holds for every uniformly continuous log-density (`reals/QBS/Reals/ExpFamilyDensity`, which uses `agda-reals`). Item 64 and the whole PAIRS theorem are done in `agda-nn`; left there: embeddings that only contain a ball. `OtherLibrariesPlan.md` has the chain `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, what moves where, and in which order.
 - [ ] The library `reals/`: `make clean` does not delete its interfaces (`reals/_build`, `lib/agda-reals/_build`); its modules are not in `docs/Modules.md` or the HTML; `make longcheck` and `make doccheck` read `src/` only.
 - [ ] Future directions (`plans/06-future-directions.md`, possibilities, not commitments): bias–variance decomposition and consistency; a higher-order showcase; a computable fragment; correctness of inference algorithms.
 - [ ] Cleanup left from the 2026-11 audit (`audit/SUMMARY.md`, "Overall implementation status", column "Remains", and the per-domain reports): duplicate proof routes (legacy `ExpRate*` packs, the uniform moments, the location–scale law), generic constructions (`withDensity`, double strength, abstract Bayes), `*Alg`/`*Aux` merges, renames (`CoinIntegral`, `Coin*`, `StatisticalLemmas`), splitting `Inference/`, and headers that still cite "plan N item M". The renames wait on the maintainer's questions listed there.
@@ -37,7 +37,7 @@ For plan 08: `plans/08-reply.md` can go to `agda-hep`, since CI has passed on ev
 - [ ] A small shared prelude for the import/open preamble repeated in `Inference/` and `Continuous/` (time its effect on check cost first).
 - [ ] Unused imports: on fresh HTML (2026-12-25) `make import-check` lists 32 in 16 modules, mostly the `Poisson*`, `List*` and `ExpFamily*` modules of `Continuous/`. With an `html/` from before those modules it passes and only notes the missing files, so regenerate it first.
 - [ ] Share `hp≤1`: near-identical copies in `Analysis/{GeometricNorm, TailFTC, Unbounded}` and `Continuous/{LebesgueInterval, UniformMomentN}`.
-- [ ] Importable entry points: `src/QBS.agda` exports nothing (qualified imports only) and reaches 345 of the 426 modules. For Poisson processes there is one: `QBS.Poisson`.
+- [ ] Importable entry points: `src/QBS.agda` exports nothing (qualified imports only) and reaches 347 of the 428 modules. For Poisson processes there is one: `QBS.Poisson`.
 
 ## The `simple` branch (future work, not the current focus)
 

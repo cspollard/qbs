@@ -28,6 +28,9 @@ the public names and [Modules.md](Modules.md) has one line per module.  The last
   slower, restructure it rather than accept it.
 - **Documentation is part of the code.**  Every module has a header comment that states what it proves and how;
   `make doccheck` keeps the docs in step with the code.
+- **No `with` in new code**, or nearly none.  `with` normalises the whole goal before it abstracts, which unfolds cuts and
+  exponentials: `Inference/PosteriorContrast` took over 10 minutes with four of them and takes 14 s without.  Use a helper
+  function on the `Dec` or `⊎`, or projections.
 - **Plan larger work.**  Multi-module work starts as a plan in [plans/](../plans/) (see "Plans" below).
 
 ## Where things go

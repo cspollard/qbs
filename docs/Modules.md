@@ -9,7 +9,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 215 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS` | 217 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
 | `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
@@ -87,6 +87,8 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.PoissonLikelihood` | 205 | lem | The likelihood of a parameter θ given the points of a Poisson process of intensity g(θ , ·) · ρ, as a morphism in θ and the data together (plan 08, item 71). |
 | `QBS.Inference.PolyDomination` | 164 | lem | Polynomial growth gives integrability, by `Inference/Domination`. |
 | `QBS.Inference.PolyDominationOdd` | 108 | lem | Polynomial domination of every degree under the half-normal (extends `Inference/PolyDomination`, which has even degree only). |
+| `QBS.Inference.PosteriorContrast` | 386 | lem | When two samples have the same posterior under every prior, for an exponential family (plan 07, item 82). |
+| `QBS.Inference.PosteriorContrastAlg` | 150 |  | Commutative ring algebra for `Inference/PosteriorContrast`. |
 | `QBS.Inference.ProductMarginals` | 239 | lem | Marginals of the product measure `p ⊗ᵖ q` (`Inference/ExpectationProduct`), and the sum of two exponential draws. |
 | `QBS.Inference.PushforwardExpectation` | 83 | lem | Expectations of pushforwards are expectations of composites, through the expectation API of `Inference/ExpectationInt`. |
 | `QBS.Inference.Sampler` | 173 | lem | Statistical models as samplers, and the bridge to the frequentist layer (`plans/03-bayesian-frequentist.md`, "3c in detail"). |

@@ -44,7 +44,7 @@ Each library may import only those to its left:
 to a few modules:
 
 - `agda-reals` < `qbs`, used since 2026-12-25 by the library `reals/` only (items 66 (b) and 81 of [plan 07](plans/ExpFam.md));
-- `qbs` < `agda-nn`, used by no code yet, wanted for the PAIRS theorem.
+- `qbs` < `agda-nn`, used since 2026-12-25 by its library `stats/` only (the PAIRS theorem), with `qbs` as the submodule `lib/qbs`.
 
 ## Points to watch
 
@@ -90,7 +90,7 @@ A lemma goes to the lowest library that can state it.
 | `agda-MLIR` | `agda-nn` | `UAT.*` except `UAT.Link.*`; the staged lemmas `Upstream.*` with their ledger | done |
 | `agda-nn` | `agda-reals` | `Upstream.*`; then `UAT.Base` (box continuity), `UAT.PL.*`, `UAT.Poly.*`, and `UAT.Series` and `UAT.Family`, which they import | Bernstein's theorem and what it needs: done in `agda-reals` (712c155); `agda-nn` uses them from there |
 | new | `agda-reals` | Cauchy's functional equation on a box (item 63) | done |
-| new | `agda-nn` | the pair condition makes the embedder affine (item 64); then the PAIRS theorem, with item 65 of `qbs` | item 64 done; the theorem in progress |
+| new | `agda-nn` | the pair condition makes the embedder affine (item 64); then the PAIRS theorem, with item 65 of `qbs` | done |
 | – | `qbs` | nothing moves in; it gains the statistics of plan 07, and item 81 | done |
 
 ## Order
@@ -103,7 +103,7 @@ A lemma goes to the lowest library that can state it.
 4. ~~Bernstein's theorem to `agda-reals`.~~  *Done* (712c155, from [plans/request-agda-reals.md](plans/request-agda-reals.md)): `Approximation.Bernstein`, its
    coefficients, `Continuity.Box`, and Cauchy's equation in `Continuity.Additive`.
 5. ~~Item 81 in `qbs`.~~  *Done, in `reals/`.*
-6. The PAIRS theorem in `agda-nn`.  This adds the link `qbs` < `agda-nn`, for the statistical part only.
+6. ~~The PAIRS theorem in `agda-nn`.~~  *Done*, in the library `stats/` (`agda-nn-stats.agda-lib`), the only part of `agda-nn` that sees `qbs`.
 
 The staged lemmas went along to `agda-nn` because `agda-nn` uses all 11 of those modules and `agda-MLIR` only a few.  The split
 then needed no change to `agda-reals` and renamed no module.  From step 2 to step 3, a few modules of

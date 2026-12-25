@@ -244,7 +244,9 @@ theorem, for every uniformly continuous log-density: `QBS.Reals.ExpFamilyDensity
 parameter and `Continuous.ExpFamilyGaussKL` its KL divergences, `(η₂ − η₁)²/2`.
 `Continuous.ExpFamilyRate` shows that Exp(λ) is a member of its family for every rate `0 < λ < ∞`.
 `Inference.PairsTheorem` shows that an embedding of which the statistic is an affine function is sufficient: data sets of
-the same size with equal sums of embeddings have equal posteriors, at every size. `Continuous.RandomVector` gives mean vectors
+the same size with equal sums of embeddings have equal posteriors, at every size. `Inference.PosteriorContrast` characterises
+when two samples have equal posteriors under every prior: when the log-likelihood ratio of any two parameters is the same. The whole
+PAIRS theorem, from sufficiency on sets of size 2 to every size, is in `agda-nn` (library `stats/`). `Continuous.RandomVector` gives mean vectors
 and covariance matrices of square-integrable signed tests, with `Cov (A X + b) = A Cov(X) Aᵀ`, and `Continuous.SgSample`
 proves that the sample mean and the sample variance are unbiased. See `Interface.md` for the names.
 

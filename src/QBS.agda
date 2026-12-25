@@ -150,6 +150,8 @@ import QBS.Inference.GaussExpFamily as GaussExpFamily
 import QBS.Continuous.ExpFamilyRate as ExpFamilyRate
 -- An embedder of which the statistic is an affine function is sufficient at every sample size.
 import QBS.Inference.PairsTheorem as PairsTheorem
+-- Two samples have equal posteriors under every prior exactly when their log-likelihood ratios agree.
+import QBS.Inference.PosteriorContrast as PosteriorContrast
 
 ------------------------------------------------------------------------
 -- Poisson processes (continuous model)
