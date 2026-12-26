@@ -71,7 +71,7 @@ The paper's own statements were read partly through a summary (its formal assump
 | Corollary 3: sizes 1 and M in place of 1 and 2 | open, short: fix M − 2 elements |
 | Corollary 2, "only if" (Koopman–Pitman–Darmois) | out of reach, see below |
 | Remark 4, approximate sufficiency | open, (b) below |
-| nuisance parameters integrated out, or profiled | in progress, "Nuisance parameters" below |
+| nuisance parameters integrated out, or profiled | done for two data sets in `qbs`, "Nuisance parameters" below; the form for pooled embedders is next |
 
 **(a) Large networks are nearly sufficient: done in `agda-nn` (d8bff17), 2026-12-25.**  For every activation that is uniformly continuous on every interval and no
 polynomial, every hidden depth ≥ 1 and every ε, one network with as many outputs as t* has coordinates has its pooled sum within N ε of that of t*, for every N.
@@ -82,7 +82,7 @@ Exact sufficiency cannot be had this way: it would make t* affine in the embeddi
 two elements.  That holds if the embeddings form a submonoid, for every maximum, for products of such pools, and for sums if the embeddings cover a box and the data are
 joined to it.  Next there: the character theorem (for independent data the likelihood ratios are characters of the monoid), and that a mean pool cannot learn a maximum.
 
-**In progress: nuisance parameters**, next section.
+**Nuisance parameters: done in `qbs`**, 2026-12-26, next section.
 
 **After that: (b) nearly sufficient at 2 ⇒ nearly sufficient at N.**  Needs a stability version of Cauchy's equation on a box (Hyers–Ulam), for `agda-reals`.
 
@@ -95,7 +95,8 @@ and the Barron–Sheu rate (below).
 ## Nuisance parameters: marginal posteriors and profile likelihood ratios
 
 Two data sets have likelihoods ℓ(θ, ψ) and ℓ′(θ, ψ), with ψ a nuisance.  The PAIRS theorems hold for any parameter space, so also for pairs (θ, ψ); this section is about θ alone.
-The statements are types in `Inference/NuisanceStatements` (branch `dev/nuisance`); proofs started on 2026-12-26.
+Done on 2026-12-26: the statements are types in `Inference/NuisanceStatements`, the proofs are in `Inference/Nuisance`, `NuisanceProfile` (with `NuisanceProfileAlg`),
+`NuisanceExpFamily` (an exponential family on Θ × Ψ, samples with equal sums) and `NuisanceExample`.
 
 | Statement | Content |
 |---|---|
@@ -107,10 +108,11 @@ The statements are types in `Inference/NuisanceStatements` (branch `dev/nuisance
 | `ApproxMarginal`, `ApproxProfile` | likelihoods within a factor K give ratios within K², marginal and profile |
 
 **`MarginalProfile`** needs no limit of integrals.  If ℓ(θ, ·) > q on a set of positive mass u, then u qᵐ ≤ ∫ℓᵐ dρ ≤ mass · (sup ℓ)ᵐ, and a strict inequality between
-the products of profiles would grow geometrically in m.  Hypotheses: the nuisance prior is finite, the likelihoods are bounded, and every value of ℓ(θ, ·) is nearly reached on a set of
-positive mass (`Charged`), as for a prior of full support and a likelihood continuous in ψ.  The converse fails: priors on ψ with equal supports and different weights.
+the products of profiles would grow geometrically in m.  Hypotheses: the nuisance prior is finite, and every value of ℓ(θ, ·) is nearly reached on a set of
+positive mass (`Charged`), as for a prior of full support and a likelihood continuous in ψ (proved only for priors with atoms, `atom-charged`, `dominated-charged`).
+The likelihoods may be unbounded.  The converse fails (`converse-fails`).
 
-**After that, in `agda-nn`** (needs a new pin of `qbs`): for a pool in any commutative monoid, sufficiency for the marginal posterior at every N gives sufficiency for the profile
+**Next, in `agda-nn`** (needs a new pin of `qbs`): for a pool in any commutative monoid, sufficiency for the marginal posterior at every N gives sufficiency for the profile
 likelihood ratio at every N, since equal pools stay equal when both data sets are repeated; and large networks give nearly the right profile likelihood ratio (log within 2 N H ε).
 
 ## The other items

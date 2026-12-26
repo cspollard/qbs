@@ -80,6 +80,12 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.MultiSample` | 116 | lem | Samples of random vectors: sample mean and covariance estimators (plan 05 item 54 in `plans/`). |
 | `QBS.Inference.MultiSampleAlg` | 148 | lem | Observations of iid random vectors, transported along their law (helper for `MultiSample`; plan 05 item 54). |
 | `QBS.Inference.MultiSampleRing` | 94 |  | Ring identities for samples of random vectors (helper for `MultiSample`; plan 05 item 54), over an abstract commutative ring (instantiated at the signed values), with the finite sums of `Analysis/SgLinAlg`. |
+| `QBS.Inference.Nuisance` | 210 | lem | A nuisance parameter ψ beside θ: the joint and the marginal posterior (plan 07, "Nuisance parameters"). |
+| `QBS.Inference.NuisanceExample` | 228 | lem | A nuisance parameter: when `Charged` holds, and a counterexample to the converse of `MarginalProfile` (plan 07, "Nuisance parameters"). |
+| `QBS.Inference.NuisanceExpFamily` | 132 | lem | A nuisance parameter in an exponential family (plan 07, "Nuisance parameters"). |
+| `QBS.Inference.NuisanceProfile` | 388 | lem | A nuisance parameter ψ beside θ: the profile likelihood ratio (plan 07, "Nuisance parameters"). |
+| `QBS.Inference.NuisanceProfileAlg` | 163 |  | Algebra, cuts and rationals for the profile likelihood (plan 07, "Nuisance parameters"; used by `NuisanceProfile`): * `SwapAlg R`, over a commutative semiring: (K c)(K d) = (K K)(d c); * `Below x X`: every rational of... |
+| `QBS.Inference.NuisanceStatements` | 169 | lem | Statements about a nuisance parameter ψ beside the parameter of interest θ, as types (plan 07, "Nuisance parameters"). |
 | `QBS.Inference.PairsTheorem` | 123 | lem | An embedder of which the sufficient statistic is an affine function is sufficient at every sample size (plan 07, item 65). |
 | `QBS.Inference.PairsTheoremAlg` | 49 |  | Sums of affine images of vectors, over any commutative ring (algebra for `Inference/PairsTheorem`; plan 07, item 65). |
 | `QBS.Inference.PoissonBinned` | 112 | lem | The counts of a Poisson process in the bins of a map `c : X ⇒ FinQ k` (plan 08, close): the results of `PoissonDist` on families of sets, for the cells of c, where disjointness and covering hold for every measure. |

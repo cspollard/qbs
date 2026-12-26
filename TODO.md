@@ -9,7 +9,7 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 
 ## Next (chosen 2026-12-25)
 
-**In progress, on `dev/nuisance`: marginal posteriors and profile likelihood ratios with nuisance parameters** (`plans/ExpFam.md`, "Nuisance parameters").
+**Next, in `agda-nn`: sufficiency of pooled embedders for marginal posteriors and profile likelihood ratios** (`plans/ExpFam.md`, "Nuisance parameters"). The part in `qbs` is done (`Inference/Nuisance*`).
 PAIRS for pooling in any commutative monoid: done in `agda-nn` (`UAT.Exchange`).
 Large networks are nearly sufficient: done there for every continuous activation that is no polynomial (`Stats.Pairs.Universal`). In `qbs`, a small step: move the Cauchy completeness of the signed values from `agda-nn` (`Stats.Complete`) to `reals/`.
 
