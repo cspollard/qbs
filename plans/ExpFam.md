@@ -60,7 +60,6 @@ It maps small intervals onto intervals, by an exact intermediate value theorem f
 ### What is left of the paper
 
 Checked against the Agda on 2026-12-26.  "Done" names the theorem; modules `Stats.*` and `UAT.*` are in `agda-nn`, the others here.
-`Stats.Pairs.Corollaries`, `NetworkCorollaries` and `ProperPriors` are on the branch `dev/pairs-corollaries` of `agda-nn`, not yet on `main`.
 
 | Part of the paper | State |
 |---|---|
