@@ -76,7 +76,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.GaussVectorLaw` | 157 | lem | The law of a Gaussian vector as a measure on RQᵐ, with the affine rule Cov(AZ+b) = A Cov Z Aᵀ (plan 05 item 55). |
 | `QBS.Inference.HalfNormal` | 119 | lem | The half-normal distribution, normalised by an abstract inverse of `Z = ∫₀^∞ e^{−x²/2} dλ` (so `√(π/2)` is not used). |
 | `QBS.Inference.HalfNormalMean` | 77 | lem | The mean of the half-normal distribution: `E[X] ≃ n` where `n = proj₁ Z-inv` is the normaliser (`Z · n ≈ 1`). |
-| `QBS.Inference.Heads` | 323 | lem | What an embedding is sufficient for, by what its head learns: data sets (plan 07, "What the head learns"). |
+| `QBS.Inference.Heads` | 327 | lem | What an embedding is sufficient for, by what its head learns: data sets (plan 07, "What the head learns"). |
 | `QBS.Inference.HeadsExample` | 538 | lem | An instance of every hypothesis of `PosteriorHead` and `AllHeads`, with a nuisance that matters (plan 07, "What the head learns"), so those hypotheses are consistent. |
 | `QBS.Inference.HeadsPeak` | 324 | lem | Where one data set peaks, a sublinear functional of the likelihood with many copies of it recovers the likelihood (plan 07, "What the head learns"). |
 | `QBS.Inference.HeadsPeakAlg` | 289 | lem | Algebra, cuts and rationals for the peak argument (plan 07, "What the head learns"; used by `HeadsPeak`): * `PointAlg R`, over an ordered semiring: the two pointwise bounds `upper-point` and `lower-point`, rearrangeme... |

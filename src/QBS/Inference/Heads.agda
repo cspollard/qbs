@@ -312,11 +312,15 @@ module Heads (lem₁ : LEM₁) where
               g ys p * (val xs p₀ * val ys p₀)   ∎)
               where open SetoidReasoning setoid
 
-        all-heads : AllHeads {Θ} {Ψ} L R N₀
-        all-heads 𝒩 E p₀ reg suff joined =
+        -- equal likelihood ratios everywhere, from any source, are sufficiency in every sense
+        ratio-sufficient : Pt ΘΨ → (∀ x p → Positive (map (L x) ⟨$⟩ p)) →
+          (∀ xs ys → R xs ys → SameRatio (val xs) (val ys)) → SufficientEverySense {Θ} {Ψ} L R N₀
+        ratio-sufficient p₀ pos ratio =
           (λ xs ys rel → proportional xs ys rel
              , joint-marginal {Θ} {Ψ} (lik {Θ} {Ψ} L xs) (lik {Θ} {Ψ} L ys) (proportional xs ys rel)
              , joint-profile {Θ} {Ψ} (lik {Θ} {Ψ} L xs) (lik {Θ} {Ψ} L ys) (proportional xs ys rel))
           , g , (λ xs → val xs p₀) , (λ {xs} {ys} → g-same xs ys) , factor
-          where
-            open Everywhere p₀ (lik-positive (proj₁ reg)) (λ xs ys rel p q → suff xs ys rel p q (joined p q))
+          where open Everywhere p₀ (lik-positive pos) ratio
+
+        all-heads : AllHeads {Θ} {Ψ} L R N₀
+        all-heads 𝒩 E p₀ reg suff joined = ratio-sufficient p₀ (proj₁ reg) (λ xs ys rel p q → suff xs ys rel p q (joined p q))
