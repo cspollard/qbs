@@ -6,7 +6,7 @@ split off from `agda-MLIR` on 2026-12-24.  [OtherLibrariesPlan.md](../OtherLibra
 has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
 **Status (2026-12-26):** every numbered item of this plan that belongs in `qbs` is done: 56–62, 65, 66 and 79–82.  So are nuisance parameters and what a head learns (sections below);
-"How large must the embedding be?" and `Inference/HeadsFunction` are planned.  The density theorem of 66 (b)
+Of "How large must the embedding be?", items 83–86 are done, 87 (the grid) is next, and 88 and 89 are planned.  `Inference/HeadsFunction` is planned.  The density theorem of 66 (b)
 no longer assumes polynomial approximation: `agda-reals` 712c155 has Bernstein's theorem ([request](request-agda-reals.md), implemented there), and the library `reals/` applies it.
 Item 63 is done in `agda-reals`.  Item 64 and the PAIRS theorem are done in `agda-nn`.  Item numbers are fixed, since headers and other plans cite them.
 Numbers 67–78 are plan 08's, so new items here start at 79.
@@ -247,7 +247,7 @@ For given N and δ: choose k from ε_k, then the embedder with H ε_φ ≈ ε_k,
 
 These are the predicted rates: 1/k, 1/k², exponential.  For KL ≤ 0.01 the worst-case bound asks for ε ≤ 0.14/N; at N = 1000 that is met at k = 24 with Chebyshev points, and k = 16 just fails it.
 
-**Order of work.**  (Started on 2026-12-26, on the branch `dev/embedding-size`.  Items 83–86.)
+**Order of work.**  (Items 83–86 were done on 2026-12-26; 87 is next.)
 
 | Item | Theorem | Where | State |
 |---|---|---|---|
@@ -319,7 +319,7 @@ sufficiency is stated through likelihoods and posteriors with densities, here as
 ([plan 06](06-future-directions.md), "A higher-order showcase"); optimising over all heads or decision rules as one object.  The embedders themselves do not need it: a network of fixed
 architecture has finitely many weights.
 
-**To do next**: a module `Inference/HeadsFunction` with the example above, an unknown function as the nuisance and a prior with atoms, meeting all the
+**To do**, after item 87: a module `Inference/HeadsFunction` with the example above, an unknown function as the nuisance and a prior with atoms, meeting all the
 hypotheses.  It would be the first PAIRS result that uses `evalQ`.
 
 ## The other items

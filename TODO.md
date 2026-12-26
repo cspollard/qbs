@@ -7,11 +7,13 @@ Open items come first, easiest first. Finished items are at the end, one or two 
 
 Build targets in brief: `make check` (strict, every module), `make progress` (skeletons allowed), `make doccheck`, `make longcheck` (long declarations), `make html` (HTML docs, formerly `make htmlbuild`), `make htmlserve`, `make profile-tree` and `make profile-QBS.<Module>` (timing).
 
-## Next (chosen 2026-12-25)
+## Next (chosen 2026-12-26)
 
-**Next: an unknown function as the nuisance, `Inference/HeadsFunction`** (`plans/ExpFam.md`, "How much of the quasi-Borel category is used").
+**Next: a grid of parameter points for Lipschitz log densities, item 87** (`plans/ExpFam.md`, "How large must the embedding be?"): an explicit embedding size k, from the smoothness in the parameters.
+Then a deep set with k outputs, item 88, in `agda-nn`.
+After that, or in between: an unknown function as the nuisance, `Inference/HeadsFunction` (`plans/ExpFam.md`, "How much of the quasi-Borel category is used").
 What an embedding is sufficient for, by what its head learns: done (`Inference/Heads*`). Which training sizes are enough: done in `agda-nn` (`UAT.Exchange.Size*`) and the two halves are joined there (`Stats.Join`).
-Planned: how large the embedding must be for a given tolerance (`plans/ExpFam.md`, "How large must the embedding be?").
+How large the embedding must be for a given tolerance: items 83–86 are done (`Inference/EmbeddingSize`, `reals/QBS/Reals/EmbeddingSize`).
 PAIRS for pooling in any commutative monoid: done in `agda-nn` (`UAT.Exchange`).
 Large networks are nearly sufficient: done there for every continuous activation that is no polynomial (`Stats.Pairs.Universal`). In `qbs`, a small step: move the Cauchy completeness of the signed values from `agda-nn` (`Stats.Complete`) to `reals/`.
 
@@ -105,7 +107,7 @@ Newest first within each group.
 
 ## Compile time
 
-The pathologies that once made single modules take 10 to 70 minutes are fixed, and the lessons are the durable part of this section. The numbers are from 2026-10-25 to 2026-10-30 (117 modules); the library now has 443.
+The pathologies that once made single modules take 10 to 70 minutes are fixed, and the lessons are the durable part of this section. The numbers are from 2026-10-25 to 2026-10-30 (117 modules); the library now has 449.
 
 **Library-wide flag.** `qbs.agda-lib` has `flags: --lossy-unification` (sound; unification of `f a₁…aₙ =?= f b₁…bₙ` tries the arguments first). It took `SFiniteStrong` from 193 s to 5 s, `JSum` 140 s → 4 s, and made `SFiniteStat` check. One fallout: `SFiniteStrong.strength-assoc` needed an explicit implicit argument.  The library now depends on it:
 on 2026-11-06, a cold check without the flag stopped at the third module, `QBS.Limits`, with unsolved constraints

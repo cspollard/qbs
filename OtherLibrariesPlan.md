@@ -1,7 +1,7 @@
 # The other libraries, and how `qbs` should use them
 
 Date: 2026-12-24, read against `agda-logic` 9b4f95f, `agda-reals` b91b5f7, `agda-nn` 2bc663e and `agda-MLIR` 766cafa.
-Fetched again on 2026-12-26: `agda-logic` 9b4f95f and `agda-MLIR` 766cafa are unchanged, `agda-reals` is at 712c155 and `agda-nn` at e019697; there are no open
+Fetched again on 2026-12-26: `agda-logic` 9b4f95f and `agda-MLIR` 766cafa are unchanged, `agda-reals` is at 89ab261 and `agda-nn` at 364072a; there are no open
 pull requests in any of them.  The tables below are up to date with that.
 "Tested" means that Agda (or the command in question) was run; everything else was read from the sources.
 
@@ -63,7 +63,7 @@ Most important first.
      a compiler repository.
 2. **`agda-reals` < `qbs` is a cost to every user of `qbs`.**  Once `qbs.agda-lib` names `agda-reals`, they all have to
    install it, `agda-hep` included.  So it does not: the modules that need `agda-reals` are in `reals/`, with their own
-   `qbs-reals.agda-lib`, which takes `agda-reals` from the submodule `lib/agda-reals` (pinned at 5d4290e, branch `dev/cosh-square`) by include path.  Nobody has
+   `qbs-reals.agda-lib`, which takes `agda-reals` from the submodule `lib/agda-reals` (pinned at 89ab261) by include path.  Nobody has
    to register anything new.  The submodule inside it, `agda-logic`, is not needed: *tested* in `agda-reals`, `Data.Real.Abstract` checks with the submodule `lib/agda-logic` empty.
 3. **One version of each library.**  Two copies of a library in one project fail with "Ambiguous module name".
    - `agda-reals` puts `lib/agda-logic/src` on its own include path, so nobody has to register `agda-logic`.  A project that
@@ -91,6 +91,7 @@ A lemma goes to the lowest library that can state it.
 | `agda-MLIR` | `agda-nn` | `UAT.*` except `UAT.Link.*`; the staged lemmas `Upstream.*` with their ledger | done |
 | `agda-nn` | `agda-reals` | `Upstream.*`; then `UAT.Base` (box continuity), `UAT.PL.*`, `UAT.Poly.*`, and `UAT.Series` and `UAT.Family`, which they import | Bernstein's theorem and what it needs: done in `agda-reals` (712c155); `agda-nn` uses them from there |
 | new | `agda-reals` | Cauchy's functional equation on a box (item 63) | done |
+| new | `agda-reals` | cosh²(x) ≤ e^{x²} for a natural exponential (item 86): `Data.Real.Abstract.Exp.Cosh` | done (5d4290e) |
 | new | `agda-nn` | the pair condition makes the embedder affine (item 64); then the PAIRS theorem, with item 65 of `qbs` | done |
 | – | `qbs` | nothing moves in; it gains the statistics of plan 07, and item 81 | done |
 
