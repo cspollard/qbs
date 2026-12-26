@@ -164,8 +164,10 @@ the Fisher–Neyman condition (`Factorises`).  Here ψ is the nuisance.
 - For finitely many kinds of data the smallest N is the largest degree in a minimal Markov basis (Diaconis and Sturmfels, 1998) for sums in ℤᵏ; `FiniteData` is a graded form of
   Rédei's theorem.  Its proof needs only Dickson's lemma and a lexicographic order.
 
-**After these**, in `agda-nn` `stats/` with a new pin of `qbs`: the two halves together, "exact at size N for the posterior of (θ, ψ), and N enough ⇒ sufficient in every sense at every
-size", for a pool in any commutative monoid.  Everything here is for exact heads; for heads that are nearly exact see (a) and (b) above.
+**The two halves together: done in `agda-nn`, 2026-12-26** (`Stats.Join`, statements in `Stats.JoinStatements`).  If the posterior of (θ, ψ) is exact at the single size N, for one prior that sees
+every point, and equal pools are linked by exchanges of at most N data, then the embedding is sufficient in every sense at every size, for a pool in any commutative monoid.
+For one model, exact at N is the same as "exchanges of at most N data with equal pools do not change the likelihood ratios", so N is enough for it if that implies the same for every change that keeps size and pool.
+`Stats.JoinExample`: no N serves all embeddings.  Everything here is for exact heads; for heads that are nearly exact see (a) and (b) above.
 
 ## How large must the embedding be?
 
