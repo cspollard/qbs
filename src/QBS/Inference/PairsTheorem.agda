@@ -11,9 +11,10 @@
 --   * `embedder-sufficient-norm`: so do the normalised posteriors, for any normalisers of the two sides;
 --   * `test-embedder-sufficient`, `test-embedder-sufficient-norm`: the same for data in a quasi-Borel space X, with t*
 --     and t_ω given by finite signed tests (`ExpFamilyPost.statAt`).
--- The affine relation is a HYPOTHESIS.  This is the statistical half of the PAIRS theorem; the other half, that an
--- embedder sufficient on sets of size 1 and 2 satisfies it, is items 63 and 64 and is not proved here.  The converse
--- (sufficiency gives equal sums) is not claimed either.
+-- The affine relation is a HYPOTHESIS.  This is the statistical half of the PAIRS theorem.  The other half, that an
+-- embedder sufficient on sets of size 2 satisfies it (items 63 and 64), and the whole theorem are proved in the library
+-- `agda-nn` (`Stats.Pairs.Theorem`).  The converse (sufficiency gives equal sums) is not claimed; what equal posteriors
+-- under every prior do give is in `Inference/PosteriorContrast`.
 -- Route: `PairsTheoremAlg.sumV-affine-cong` over the ring of signed values gives equal sums of t*, the sizes being equal;
 -- then `ExpFamilyPost.posterior-data-sufficient`, and `ExpFamilyPostAux.norm-cong` for the normalised form.
 module QBS.Inference.PairsTheorem where

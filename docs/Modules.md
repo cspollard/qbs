@@ -9,7 +9,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 217 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS` | 229 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
 | `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
@@ -94,7 +94,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.NuisanceProfile` | 388 | lem | A nuisance parameter ψ beside θ: the profile likelihood ratio (plan 07, "Nuisance parameters"). |
 | `QBS.Inference.NuisanceProfileAlg` | 163 |  | Algebra, cuts and rationals for the profile likelihood (plan 07, "Nuisance parameters"; used by `NuisanceProfile`): * `SwapAlg R`, over a commutative semiring: (K c)(K d) = (K K)(d c); * `Below x X`: every rational of... |
 | `QBS.Inference.NuisanceStatements` | 169 | lem | Statements about a nuisance parameter ψ beside the parameter of interest θ, as types (plan 07, "Nuisance parameters"). |
-| `QBS.Inference.PairsTheorem` | 123 | lem | An embedder of which the sufficient statistic is an affine function is sufficient at every sample size (plan 07, item 65). |
+| `QBS.Inference.PairsTheorem` | 124 | lem | An embedder of which the sufficient statistic is an affine function is sufficient at every sample size (plan 07, item 65). |
 | `QBS.Inference.PairsTheoremAlg` | 49 |  | Sums of affine images of vectors, over any commutative ring (algebra for `Inference/PairsTheorem`; plan 07, item 65). |
 | `QBS.Inference.PoissonBinned` | 112 | lem | The counts of a Poisson process in the bins of a map `c : X ⇒ FinQ k` (plan 08, close): the results of `PoissonDist` on families of sets, for the cells of c, where disjointness and covering hold for every measure. |
 | `QBS.Inference.PoissonDist` | 454 | lem | The number of points of a Poisson process, and the binned likelihood (plan 08, item 75). |

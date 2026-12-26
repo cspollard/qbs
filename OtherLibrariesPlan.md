@@ -1,7 +1,8 @@
 # The other libraries, and how `qbs` should use them
 
 Date: 2026-12-24, read against `agda-logic` 9b4f95f, `agda-reals` b91b5f7, `agda-nn` 2bc663e and `agda-MLIR` 766cafa.
-Fetched again on 2026-12-25: each `main` was still at that commit, and there were no open pull requests.
+Fetched again on 2026-12-26: `agda-logic` 9b4f95f and `agda-MLIR` 766cafa are unchanged, `agda-reals` is at 712c155 and `agda-nn` at e019697; there are no open
+pull requests in any of them.  The tables below are up to date with that.
 "Tested" means that Agda (or the command in question) was run; everything else was read from the sources.
 
 **Status**
@@ -37,7 +38,7 @@ Each library may import only those to its left:
 | `agda-logic` | the internal logic of a category: forcing, formulas, proof language | its own repository (38 modules, 7.6k lines) |
 | `agda-reals` | real numbers objects in a category; Bishop's reals; analysis over an abstract ordered field | its own repository (266 modules, 57k lines) |
 | `qbs` | quasi-Borel spaces, measures, probability, statistics | this repository |
-| `agda-nn` | networks as functions over an ordered field: universal approximation, embedders | its own repository (93 modules, and 11 in `stats/`, 21.3k lines on 2026-12-25) |
+| `agda-nn` | networks as functions over an ordered field: universal approximation, embedders | its own repository (106 modules, and 14 in `stats/`, 25.1k lines on 2026-12-26) |
 | `agda-mlir` | the language, its emitter, AD, and the network programs `NN.*` | `agda-MLIR` |
 
 **The chain is a sound choice.**  No import in the five repositories points against it.  Two of its links should stay confined
@@ -98,12 +99,13 @@ A lemma goes to the lowest library that can state it.
 1. ~~Split off `agda-logic`.~~  *Done.*
 2. ~~Split off `agda-nn`, and make `agda-MLIR` use it.~~  *Done.*
 3. Offer the staged `Upstream.*` lemmas to `agda-reals`; then update the pins of `agda-nn` and `agda-MLIR`.  *Done for 63 of them, and `agda-nn` has
-   moved its pin to 712c155; 9 are still staged.  `agda-MLIR` is next: it has to move both pins and import those
+   moved its pin to 712c155; 34 are staged on 2026-12-26, most of them new since then.  `agda-MLIR` is next: it has to move both pins and import those
    lemmas from `Data.Real.Abstract.*` instead of `Upstream.*` (`UPSTREAM.md` in `agda-nn` lists them).*
 4. ~~Bernstein's theorem to `agda-reals`.~~  *Done* (712c155, from [plans/request-agda-reals.md](plans/request-agda-reals.md)): `Approximation.Bernstein`, its
    coefficients, `Continuity.Box`, and Cauchy's equation in `Continuity.Additive`.
 5. ~~Item 81 in `qbs`.~~  *Done, in `reals/`.*
 6. ~~The PAIRS theorem in `agda-nn`.~~  *Done*, in the library `stats/` (`agda-nn-stats.agda-lib`), the only part of `agda-nn` that sees `qbs`.  It covers deep networks with continuous activations, ReLU included, and shows that large networks are nearly sufficient.
+   Since 2026-12-26 also pooling in any commutative monoid and which training sizes are enough (`UAT.Exchange`, in `src/`), and from one training size to sufficiency at every size (`Stats.Join`).
 
 The staged lemmas went along to `agda-nn` because `agda-nn` uses all 11 of those modules and `agda-MLIR` only a few.  The split
 then needed no change to `agda-reals` and renamed no module.  From step 2 to step 3, a few modules of
@@ -180,10 +182,8 @@ To do before the next piece of work that touches another library.
 
 1. **Fetch each repository and compare** with the commits at the top of this file: `git fetch`, then `git log <commit>..origin/main`
    and the open pull requests.  Look for:
-   - lemmas upstreamed from `agda-nn` or `agda-MLIR`, into `agda-reals` or into `qbs`.  They were announced on 2026-12-24, but
-     had reached no `main` by the last fetch, on 2026-12-25;
-   - whether `UAT.Poly.Bernstein` and `UAT.Base` have moved to `agda-reals` (steps 3 and 4 of the [order](#order)), which is
-     what item 66 (b) waits for;
+   - lemmas upstreamed from `agda-nn` or `agda-MLIR`, into `agda-reals` or into `qbs`.  The first 63 reached `agda-reals` in 712c155,
+     with Bernstein's theorem; 34 are staged since (`UPSTREAM.md` in `agda-nn`);
    - renamed modules, and changes to `Data.Real.Abstract`, on which item 81 is built.
 2. **If lemmas came into `qbs`**, check them for overlap with what is here: signed order (`Analysis/SignedOrder`), finite sums
    (`Analysis/SgLinAlg`), dyadic tolerances (`ExpFamilyDense.tol`), e^{−a} e^{a} = 1 (private in `ExpFamilyDense`, and again in

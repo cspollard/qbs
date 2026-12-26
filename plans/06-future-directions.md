@@ -4,7 +4,7 @@ Directions suggested by an outside review of the library, recorded with what alr
 planned, and a plausible first step.  None is scheduled.  Item numbers, when these become plans, continue after
 plan 05 (last: 55).
 
-**Status (2026-12-23):** plan 05 is finished, including the weak law (item 50), so directions 1, 2 and 4 are no longer blocked on it.  Exponential families became plan 07 (`ExpFam.md`, items 56–66), which is the plan to continue first (2026-12-24: item 65 is next; Bernstein's theorem, part 2 of item 66 (b), is waiting).  Text below is as collected on 2026-11-05.
+**Status (2026-12-26):** plan 05 is finished, including the weak law (item 50), so directions 1, 2 and 4 are no longer blocked on it.  Exponential families became plan 07 (`ExpFam.md`, items 56–66 and 79–82), which is done as far as `qbs` goes (2026-12-26); it has gone on to nuisance parameters and what an embedding is sufficient for.  Text below is as collected on 2026-11-05.
 
 ## 1. Consistency and the bias–variance decomposition
 

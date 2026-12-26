@@ -153,6 +153,18 @@ import QBS.Inference.PairsTheorem as PairsTheorem
 -- Two samples have equal posteriors under every prior exactly when their log-likelihood ratios agree.
 import QBS.Inference.PosteriorContrast as PosteriorContrast
 
+-- A nuisance parameter beside the parameter of interest: marginal posteriors, profile likelihood ratios, and the case
+-- of an exponential family.  The statements are types in `NuisanceStatements`.
+import QBS.Inference.NuisanceStatements as NuisanceStatements
+import QBS.Inference.Nuisance as Nuisance
+import QBS.Inference.NuisanceProfile as NuisanceProfile
+import QBS.Inference.NuisanceExpFamily as NuisanceExpFamily
+import QBS.Inference.NuisanceExample as NuisanceExample
+-- What an embedding is sufficient for, by what its head learns, with an instance of every hypothesis.
+import QBS.Inference.HeadsStatements as HeadsStatements
+import QBS.Inference.Heads as Heads
+import QBS.Inference.HeadsExample as HeadsExample
+
 ------------------------------------------------------------------------
 -- Poisson processes (continuous model)
 

@@ -5,7 +5,8 @@ theorem of Wehenkel, Kagan, Heinrich and Pollard (2026).  The half about embedde
 split off from `agda-MLIR` on 2026-12-24.  [OtherLibrariesPlan.md](../OtherLibrariesPlan.md)
 has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
-**Status (2026-12-25):** everything of this plan that belongs in `qbs` is done: items 56–62, 65, 66 and 79–82.  The density theorem of 66 (b)
+**Status (2026-12-26):** every numbered item of this plan that belongs in `qbs` is done: 56–62, 65, 66 and 79–82.  So are nuisance parameters and what a head learns (sections below);
+"How large must the embedding be?" and `Inference/HeadsFunction` are planned.  The density theorem of 66 (b)
 no longer assumes polynomial approximation: `agda-reals` 712c155 has Bernstein's theorem ([request](request-agda-reals.md), implemented there), and the library `reals/` applies it.
 Item 63 is done in `agda-reals`.  Item 64 and the PAIRS theorem are done in `agda-nn`.  Item numbers are fixed, since headers and other plans cite them.
 Numbers 67–78 are plan 08's, so new items here start at 79.
@@ -58,20 +59,23 @@ It maps small intervals onto intervals, by an exact intermediate value theorem f
 
 ### What is left of the paper
 
-The paper's own statements were read partly through a summary (its formal assumptions and Appendix A), so check them against the text before formalising more.
+Checked against the Agda on 2026-12-26.  "Done" names the theorem; modules `Stats.*` and `UAT.*` are in `agda-nn`, the others here.
 
 | Part of the paper | State |
 |---|---|
-| Theorem 1: sufficient at 2 ⇒ t* affine in the embedding ⇒ sufficient at every N | done, for exponential families; *sufficient* means equal posteriors under every prior |
+| Theorem 1: sufficient at 2 ⇒ sufficient at every N | done, for exponential families (`pairs-theorem`, `joined-pairs-theorem`); *sufficient* means equal posteriors under every prior |
+| Theorem 1, t* affine in the embedding | done if the differences η(θ₀) − η(θ₁) separate vectors (`joined-statistic-affine`).  For networks the embedder half has it (`UAT.Pairs.Network`: `continuous-affine` and others), but `Stats.Pairs.Network` concludes only sufficiency |
+| the same with no exponential family, for independent data with positive likelihoods and any pool | done, if equal pools are linked by exchanges (`Stats.Join`) |
 | (A3), the image has interior | done for networks, under conditions on the weights |
 | connected data (step 3(d)) | a hypothesis; holds if the data are a box of inputs |
 | (A1), the embedders include every continuous map | no class of finite networks has this; replaced by approximation, (a) below |
-| one fixed prior with full support | open: the contrasts then agree up to a null set |
+| one fixed prior | done in general: equal posteriors under one prior that sees every point (`Seen`) give equal likelihood ratios (`full-head` in `Inference/HeadsPrior`), used in `Stats.Join`.  Proved to hold for priors with an atom at every point; that full support and continuous likelihoods give `Seen` is by hand.  Not specialised to `pairs-theorem`, which asks for every prior, or all two-point priors |
 | (A2), (A4): a global optimum of the loss gives the true posterior | open; needs the equality case of Gibbs' inequality and a model of the loss |
-| Corollary 3: sizes 1 and M in place of 1 and 2 | open, short: fix M − 2 elements |
+| Corollary 3: sizes 1 and M in place of 1 and 2 | not stated for exponential families; short: add M − 2 copies of one datum to both sets, and cancel in the contrasts.  In general form it is `one-size` (`UAT.Exchange.SizeCriterion`): where common data can be removed, size M gives every smaller size |
+| Corollary 3: two optimal embedders are in one affine class | not stated |
 | Corollary 2, "only if" (Koopman–Pitman–Darmois) | out of reach, see below |
 | Remark 4, approximate sufficiency | open, (b) below |
-| nuisance parameters integrated out, or profiled | done for two data sets in `qbs`, "Nuisance parameters" below; the form for pooled embedders is next |
+| nuisance parameters integrated out, or profiled | done: for two data sets (`Nuisance*`), for updatable embeddings such as pools (`Heads`), and from one training size of the joint posterior (`Stats.Join`) |
 
 **(a) Large networks are nearly sufficient: done in `agda-nn` (d8bff17), 2026-12-25.**  For every activation that is uniformly continuous on every interval and no
 polynomial, every hidden depth ≥ 1 and every ε, one network with as many outputs as t* has coordinates has its pooled sum within N ε of that of t*, for every N.
@@ -80,7 +84,7 @@ Exact sufficiency cannot be had this way: it would make t* affine in the embeddi
 
 **Pooling in any commutative monoid: done in `agda-nn` (`UAT.Exchange`), 2026-12-26.**  Sufficiency on pairs gives every N if sets with equal pools are linked by exchanges of
 two elements.  That holds if the embeddings form a submonoid, for every maximum, for products of such pools, and for sums if the embeddings cover a box and the data are
-joined to it.  Next there: the character theorem (for independent data the likelihood ratios are characters of the monoid), and that a mean pool cannot learn a maximum.
+joined to it.  Possible next there: the character theorem (for independent data the likelihood ratios are characters of the monoid), and that a mean pool cannot learn a maximum.
 
 **Nuisance parameters: done in `qbs`**, 2026-12-26, next section.
 
@@ -112,8 +116,8 @@ the products of profiles would grow geometrically in m.  Hypotheses: the nuisanc
 positive mass (`Charged`), as for a prior of full support and a likelihood continuous in ψ (proved only for priors with atoms, `atom-charged`, `dominated-charged`).
 The likelihoods may be unbounded.  The converse fails (`converse-fails`).
 
-**Next, in `agda-nn`** (needs a new pin of `qbs`): for a pool in any commutative monoid, sufficiency for the marginal posterior at every N gives sufficiency for the profile
-likelihood ratio at every N, since equal pools stay equal when both data sets are repeated (now a case of the next section); and large networks give nearly the right profile likelihood ratio (log within 2 N H ε).
+For a pool in any commutative monoid, what sufficiency for the marginal posterior gives is in the next section.
+**Open, in `agda-nn`:** large networks give nearly the right profile likelihood ratio (log within 2 N H ε).
 
 ## What the head learns, and how many events are enough
 
@@ -305,8 +309,8 @@ proof, sufficiency at N = 1 gives t* = g ∘ t_ω; sufficiency at N = 2 gives th
 g(y₁) + g(y₂) depends only on y₁ + y₂; Cauchy's functional equation then makes g affine.
 
 **The rule.**  A lemma goes to the lowest library that can state it: real analysis to `agda-reals`, networks and
-embedders to `agda-nn`, probability and statistics to `qbs`.  `agda-nn` will be able to use `qbs`, so the whole theorem
-can be stated there; `qbs` never uses `agda-nn`.
+embedders to `agda-nn`, probability and statistics to `qbs`.  The library `stats/` of `agda-nn` uses `qbs`, so the whole theorem
+is there; `qbs` never uses `agda-nn`.
 
 | Step of PAIRS | Mathematics | Home | Item |
 |---|---|---|---|
@@ -323,13 +327,13 @@ Item 63 is in `agda-reals`; 64 is in `agda-nn`.  They fit there because uniform 
 on boxes with a modulus (`UAT.Base`), Archimedean fields and the networks (`UAT.Net.Deep`, `UAT.Net.Set`) exist there,
 and `qbs` has no notion of a continuous function on its signed values.
 
-- The statement to prove.  Let 𝒳 be a box, t_ω uniformly continuous on it, and t* = g ∘ t_ω with g uniformly continuous
+- The statement (proved: `box-data-affine` in `UAT.Pairs.Connected`).  Let 𝒳 be a box, t_ω uniformly continuous on it, and t* = g ∘ t_ω with g uniformly continuous
   on the image.  Suppose the image contains a ball, and the pair condition holds.  Then t* = A t_ω + b on 𝒳.
 - The route.  On the ball, g(c + ·) − g(c) is additive, so it is linear over ℚ, and linear by continuity.  If y, y′ in
   the image are closer than the radius, then y − y′ = c₂ − c₁ for points of the ball, and the pair condition gives
   g(y) − g(y′) = A(y − y′).  So t* − A t_ω is constant along a chain of small steps in 𝒳, as in `bounded` of
   `UAT.Poly.Bernstein`.
-- Sets of size 1 and M instead of 1 and 2 (Corollary 3) reduce to the pair condition by fixing M − 2 elements.
+- Sets of size 1 and M instead of 1 and 2 (Corollary 3) reduce to the pair condition by fixing M − 2 elements (not yet stated in Agda).
 
 **What must be assumed.**  An earlier version of this plan claimed that the pair condition alone gives every N, by
 algebra.  That is false, since it only constrains g on the image of t_ω.  With 𝒳 = {0, 1, 3}, t_ω = id and t* = 0, 0, 1,
@@ -363,7 +367,8 @@ densities, not moved code.
 
 - **Sufficiency in the frequentist sense, and the full Fisher–Neyman theorem.**  Both need conditional laws given a
   statistic (disintegration).  Sufficiency here is Bayesian: equal statistics give equal posteriors, for every prior.
-  For the same reason, the step from "sufficient at N = 2" to the pair condition is not formalised.
+  From that, item 82 gives the pair condition, and `Heads.ratio-sufficient` gets the factorisation of Fisher and Neyman
+  (`Factorises`) from equal likelihood ratios, for positive likelihoods; neither uses conditional laws.
 - **Corollary 2 of the paper** (Koopman–Pitman–Darmois).  Needs smooth densities and derivatives in x.
 - **∇A(η) = E_η[T], and strict convexity of A.**  `SignedLimits.deriv-Ex` differentiates under the integral, along steps
   ½ⁿ and with a dominating function; the domination for a general family is missing.  Strictness also needs the

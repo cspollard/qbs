@@ -65,7 +65,7 @@ Files live under `src/QBS/`. Roughly, each area builds on those above it in this
 | Information | `Continuous/Entropy`, `KLDiv`, `InfoProduct`, `SignedVar` | Variance, entropy and KL divergence. |
 | Examples | `Example/` | Programs in `do`-notation, conditioning, Bayes' rule, copy-and-paste set-ups (`Recipes`), a counting experiment (`PoissonModel`). |
 
-[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 428 modules; the
+[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 443 modules; the
 one-line index is [docs/Modules.md](docs/Modules.md).
 
 ## Headline results
@@ -111,6 +111,18 @@ Distributions and inference:
   (`Inference.CoinUniformPrior`, `CoinPosterior`, `Continuous.BetaIntegral`).
 - Bayesian and frequentist views on one model, and the Bayes risk of two estimators
   (`Inference.BernoulliCompare`, `CoinBayesRisk`).
+
+Exponential families and sufficiency (plan 07):
+
+- Exponential families with conjugate updating (`Continuous.ExpFamily`, `ExpFamilyPost`), the KL divergence inside
+  them (`ExpFamilyKL`), and the Gaussian and exponential families at every parameter.
+- Two samples have equal posteriors under every prior exactly when their log-likelihood ratios agree
+  (`Inference.PosteriorContrast`), and an embedding of which the statistic is an affine function is sufficient at every
+  sample size (`Inference.PairsTheorem`). These are the statistical half of the PAIRS theorem; the whole theorem is in
+  [agda-nn](https://github.com/cspollard/agda-nn), library `stats/`.
+- Nuisance parameters: proportional likelihoods give equal marginal posteriors and equal profile likelihood ratios
+  (`Inference.Nuisance`, `NuisanceProfile`).
+- What an embedding is sufficient for, by what its head learns (`Inference.Heads`).
 
 Poisson processes:
 

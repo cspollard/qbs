@@ -246,7 +246,11 @@ parameter and `Continuous.ExpFamilyGaussKL` its KL divergences, `(η₂ − η�
 `Inference.PairsTheorem` shows that an embedding of which the statistic is an affine function is sufficient: data sets of
 the same size with equal sums of embeddings have equal posteriors, at every size. `Inference.PosteriorContrast` characterises
 when two samples have equal posteriors under every prior: when the log-likelihood ratio of any two parameters is the same. The whole
-PAIRS theorem, from sufficiency on sets of size 2 to every size, is in `agda-nn` (library `stats/`). `Continuous.RandomVector` gives mean vectors
+PAIRS theorem, from sufficiency on sets of size 2 to every size, is in `agda-nn` (library `stats/`).
+With a nuisance parameter ψ beside θ, `Inference.Nuisance` and `Inference.NuisanceProfile` show that proportional likelihoods give equal
+marginal posteriors and equal profile likelihood ratios. `Inference.Heads` says what an embedding is sufficient for when a head on it is
+exact for the posterior of all parameters, for that of θ alone, or for the profile likelihood ratio; the statements are types in
+`Inference.NuisanceStatements` and `Inference.HeadsStatements`. `Continuous.RandomVector` gives mean vectors
 and covariance matrices of square-integrable signed tests, with `Cov (A X + b) = A Cov(X) Aᵀ`, and `Continuous.SgSample`
 proves that the sample mean and the sample variance are unbiased. See `Interface.md` for the names.
 
