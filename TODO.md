@@ -9,7 +9,9 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 
 ## Next (chosen 2026-12-25)
 
-**Next, in `agda-nn`: sufficiency of pooled embedders for marginal posteriors and profile likelihood ratios** (`plans/ExpFam.md`, "Nuisance parameters"). The part in `qbs` is done (`Inference/Nuisance*`).
+**Next: an unknown function as the nuisance, `Inference/HeadsFunction`** (`plans/ExpFam.md`, "How much of the quasi-Borel category is used").
+What an embedding is sufficient for, by what its head learns: done (`Inference/Heads*`). Which training sizes are enough: done in `agda-nn` (`UAT.Exchange.Size*`); next there, in `stats/`: join the two halves.
+Planned: how large the embedding must be for a given tolerance (`plans/ExpFam.md`, "How large must the embedding be?").
 PAIRS for pooling in any commutative monoid: done in `agda-nn` (`UAT.Exchange`).
 Large networks are nearly sufficient: done there for every continuous activation that is no polynomial (`Stats.Pairs.Universal`). In `qbs`, a small step: move the Cauchy completeness of the signed values from `agda-nn` (`Stats.Complete`) to `reals/`.
 

@@ -113,7 +113,179 @@ positive mass (`Charged`), as for a prior of full support and a likelihood conti
 The likelihoods may be unbounded.  The converse fails (`converse-fails`).
 
 **Next, in `agda-nn`** (needs a new pin of `qbs`): for a pool in any commutative monoid, sufficiency for the marginal posterior at every N gives sufficiency for the profile
-likelihood ratio at every N, since equal pools stay equal when both data sets are repeated; and large networks give nearly the right profile likelihood ratio (log within 2 N H ε).
+likelihood ratio at every N, since equal pools stay equal when both data sets are repeated (now a case of the next section); and large networks give nearly the right profile likelihood ratio (log within 2 N H ε).
+
+## What the head learns, and how many events are enough
+
+Done on 2026-12-26.  An embedder pools a data set in a commutative monoid, and a head is trained on the pool.  Two questions: what is the pool sufficient for, given
+what the head learns; and which training sizes give every size.  The statements are types in `Inference/HeadsStatements` here (proofs in `Heads`, `HeadsPeak`,
+`HeadsPeakAlg`, `HeadsPeakCopies`, `HeadsPrior`, `HeadsReduce`) and in `UAT.Exchange.SizeStatements` in `agda-nn` (proofs in `SizeCriterion`, `SizeExamples`, `SizeFinite`).
+
+**What the head learns.**  "Sufficient" below means that equal pools give proportional likelihoods in all parameters (θ, ψ).  That is Bayesian sufficiency for every prior, and
+the Fisher–Neyman condition (`Factorises`).  Here ψ is the nuisance.
+
+| The head gives exactly | The pool is sufficient for | Statement |
+|---|---|---|
+| the posterior of all parameters, one prior, size n | all parameters, at size n | `FullHead` |
+| the posterior of θ, one prior, all sizes ≥ N₀ | all parameters, between joined points, at every size | `PosteriorHead` |
+| the profile likelihood ratio of θ, all sizes ≥ N₀ | the same | `ProfileHead` |
+| any sublinear functional of ℓ(θ, ·) for each θ, all sizes ≥ N₀ | the same | `HeadLinked` |
+| any of these, if all points are joined | every prior, every profile, Fisher–Neyman | `AllHeads` |
+
+- *Joined* points: (θ₀, ψ₀) and (θ₁, ψ₁) are linked if some data set Z has a well-separated maximum in ψ at ψ₀ for θ₀ and at ψ₁ for θ₁; joined is a chain of links.
+  Between points that are not joined, information about ψ alone can be lost.
+- *Why* (`PeakRatio`): X and Y with equal pools still have equal pools after adding m copies of Z.  Where L_Z(θ, ·) ≤ r the integrand is at most (r/s)ᵐ relative to the peak, so
+  the reduced likelihood of X with Zᵐ, divided by that of Zᵐ, tends to L_X(θ, ψ₀).  Only sublinearity is used, so the integral over ψ and the supremum have one proof.
+- *Any updatable embedding* will do: the relation "equal size and equal embeddings" must survive adding the same data to both.  Pools in commutative monoids have this (`MonoidPool`).
+- At one size n, a head for θ alone does not give sufficiency for all parameters.
+- *Example* (`HeadsExample`): one bit per datum, with a likelihood that depends on θ and ψ through whether each is ≥ 1; the embedding is the size and the number of ones, both
+  priors are δ₀ + δ₁.  It meets every hypothesis of `PosteriorHead` and `AllHeads`, and the nuisance matters.  There is no example yet for `ProfileHead`.
+- *Open: a head for θ alone, exact at one size N only.*  `HeadLinked` uses arbitrarily many copies of Z, so it needs all sizes ≥ N₀.  With only m copies the ratios should agree up to an
+  error that falls geometrically in m; that needs explicit rates in `HeadsPeakCopies.Bounds`.
+- Sufficiency is a property of the embedding.  Credible sets from the head need not have frequentist coverage.
+
+**How many events are enough.**  Train on sets of size at most N.  An *exchange* replaces at most N data by as many others with the same pool.
+
+| Setting | N is enough for every size if | Statement |
+|---|---|---|
+| any posterior that respects adding data | and only if equal pools are linked by exchanges | `LinkedEnough`, `Criterion` |
+| common data can be removed: independent data | and only if they are linked once common data are added | `StablyLinkedEnough`, `Criterion` |
+| also k copies agree ⇒ one copy agrees: positive likelihoods | and only if some k copies of both are linked so | `RootLinkedEnough`, `Criterion` |
+| pool determines the embeddings up to order, such as one-hot embeddings | N = 1 | `SizeOne` |
+| the embeddings form a submonoid, or cover a box to which the data are joined, or the pool is a maximum | N = 2 | done, `UAT.Exchange` |
+| finitely many kinds of data, any commutative monoid | some N | `FiniteData` |
+| three kinds of data, embeddings 0, 1, N + 1, summed | N is not enough, N + 1 is needed | `NoUniversalSize` |
+| infinitely many kinds of data | possibly no N: embeddings 0 and n! | `NoSize` |
+
+- "Only if" is over all posteriors of that kind: when it fails, some relation with these properties is sufficient up to N and not beyond.
+- For independent data, training at the single size N is as good as training at all sizes ≤ N (`OneSize`).
+- *With a nuisance.*  The posterior of all of (θ, ψ) respects adding data, so the table applies.  The posterior of θ alone need not.  It does if a pooled statistic is minimal
+  sufficient for it (`MinimalCongruent`).  Otherwise train the head on (θ, ψ).  If all points are joined this asks nothing extra of the embedding, by `AllHeads`.
+- For finitely many kinds of data the smallest N is the largest degree in a minimal Markov basis (Diaconis and Sturmfels, 1998) for sums in ℤᵏ; `FiniteData` is a graded form of
+  Rédei's theorem.  Its proof needs only Dickson's lemma and a lexicographic order.
+
+**After these**, in `agda-nn` `stats/` with a new pin of `qbs`: the two halves together, "exact at size N for the posterior of (θ, ψ), and N enough ⇒ sufficient in every sense at every
+size", for a pool in any commutative monoid.  Everything here is for exact heads; for heads that are nearly exact see (a) and (b) above.
+
+## How large must the embedding be?
+
+Planned on 2026-12-26, nothing proved yet.  The question: given a tolerance, how many outputs k must the embedder have, and how large must the networks be, for the posterior or the
+profile likelihood ratio to be that close to the truth?  This is the analogue for data sets of Barron and Sheu (1991), who approximate one log-density by k basis functions of x.  Here
+a whole family is approximated at once, and that changes what k depends on.
+
+**Setting.**  N independent data, s(θ, x) = log p(x | θ) bounded on Θ × X, θ of dimension p (nuisances included), x of dimension d.  The embedder is T : X → ℝᵏ, pooled by a sum.
+
+**The quantity that decides k.**  Let ε_k be the smallest sup-norm error of a separated approximation
+
+  s(θ, x) ≈ a(θ) + b(x) + Σ_{j ≤ k} η_j(θ) T_j(x).
+
+It is the distance from the family to the exponential families with k statistics (the Kolmogorov k-width of the log-likelihoods, up to a(θ) and b(x)).  The term b costs nothing, since it
+cancels in the posterior, and neither does a, since the head knows N.  With ε = ε_k, for every data set of size N and every prior:
+
+| Target | Error | So tolerance δ needs | State |
+|---|---|---|---|
+| log-likelihood ratios, log profile likelihood ratios | ≤ 2Nε | ε ≤ δ / 2N | immediate; `ApproxProfile` has a version with factors |
+| posterior, joint or marginal, in KL | ≤ (Nε)² / 2 | ε ≤ √(2δ) / N | new: Hoeffding's lemma, KL ≤ osc² / 8 |
+
+The existing bound (`Stats.Pairs.Universal`) is linear in the error of the log-likelihood.  The quadratic one is better for small errors, and is why Barron and Sheu have k^{−2r} and not k^{−r}.
+
+**How fast ε_k falls.**  Expand in θ or in x, whichever is cheaper:
+
+| Assumption | ε_k | k for ε |
+|---|---|---|
+| none on Θ | – | the covering number of Θ in the metric sup_x ∣s(θ, x) − s(θ′, x)∣ |
+| s is L-Lipschitz in θ on a cube of side D (sup norm) | ≤ L D / (2 k^{1/p}) | (L D / 2ε)ᵖ |
+| r derivatives in θ | O(k^{−r/p}) | O(ε^{−p/r}) |
+| r derivatives in x | O(k^{−r/d}) | O(ε^{−d/r}) |
+| analytic in θ | exponentially small in k^{1/p} | O(logᵖ(1/ε)) |
+| exponential family with m statistics | 0 for k ≥ m | m |
+
+The expansion in θ is explicit: T_j(x) = s(θ_j, x), the log-likelihoods at k grid points, and η_j(θ) are interpolation weights.  So **k is governed by the number of parameters and the smoothness in them, not by
+the dimension of the data**, unless x is the simpler of the two.  A function-valued nuisance has p = ∞, and then only the expansion in x is left.
+
+**Is that k necessary?**  Only if the embedding must serve every size, or the head is regular.
+- At one fixed N, k of order N d can pool data without any loss, whatever the family, by separating multisets.  The head then has to be wild.  So a lower bound on k alone, at one N, is false.
+- For a fixed embedding used at many sizes, repeating a pair N/2 times shows that the defect on pairs is at most 2/N of that at N.  The stable version of Cauchy's equation, (b) above, then gives
+  ε_k ≤ C_k δ / N, if the embeddings cover a box.  That would match the upper bound up to C_k, whose growth with k is to be found.  This would be the real theorem: *the k needed is the inverse of the width.*
+
+**The dependence on N is a worst case.**  For typical data and the best head the loss of information is E KL(posterior given X ‖ posterior given the pool), the conditional mutual information of θ and X given the pool.
+Heuristically, by asymptotic normality, for k ≥ p and a pool that identifies θ, it tends to ½ E log(det J(θ) / det J_T(θ)) as N → ∞: J is the Fisher information of one datum, and J_T the part of it from the projection of the
+score on the span of T in L²(p_θ).  So it *saturates*.  The average criterion is then: approximate the scores, in L², to relative squared error about 2δ/p, with k independent of N.  The proof needs
+asymptotic normality, which `qbs` does not have.
+
+**The hyperparameters.**  In the worst case the errors add up to, on the log-likelihood,
+
+  N · (ε_k + H ε_φ) + ε_ρ(N),  plus an error from training.
+
+| Hyperparameter | Where it enters |
+|---|---|
+| k, outputs of the embedder | ε_k.  The only limit on information: width and depth cannot make up for a k that is too small (with a regular head) |
+| width, depth, activation and weight bound of the embedder φ | ε_φ, the sup error in each T_j.  Here d and the smoothness in x matter: P weights give about P^{−s/d} for s derivatives, or width^{−1/2} without d if T_j has a finite Barron norm |
+| H = sup_θ ‖η(θ)‖₁ | multiplies ε_φ.  Only the product of H and the scale of T has a meaning.  It is 1 for piecewise linear interpolation, and grows like logᵖ k for Chebyshev points |
+| size and form of the head ρ | ε_ρ.  Its inputs are the k pooled values, N and θ.  For a head of the form N a(θ) + ⟨η(θ), z⟩ only a and η are learned, functions of p variables, so k does not enter as a dimension.  A general head on ℝᵏ could need far more |
+| normalisation of the head | none is needed for likelihood ratios.  A normalised density must resolve posteriors of width N^{−1/2}.  A profile head learns z ↦ sup_ψ, convex and H-Lipschitz for heads of that form |
+| the pool: sum or mean, and N as an input | a mean keeps the range bounded but must be resolved to δ/(N H); a mean without N loses the size.  Numerical precision enters like ε_φ |
+| largest N served, N_max | through N in the worst case; saturates on average |
+| sizes seen in training | whether success at them carries over to every N: "how many events are enough", above |
+| simulations and optimisation | a separate error, growing with the number of weights over the number of simulated sets; the analogue of m/n in Barron and Sheu, whose n is **not** our N |
+
+For given N and δ: choose k from ε_k, then the embedder with H ε_φ ≈ ε_k, then the head with ε_ρ ≈ N ε_k.
+
+**A numerical check** (Cauchy location family, θ ∈ [−2, 2], statistics s(θ_j, ·), flat prior, 100 random data sets for each N; all bounds held):
+
+| k | ε, nearest point | ε, piecewise linear | ε, Chebyshev | asymptotic loss with the best head, Chebyshev |
+|---|---|---|---|---|
+| 4 | 0.49 | 0.37 | 0.25 | 0.09 |
+| 8 | 0.25 | 0.078 | 0.020 | 4 · 10⁻⁴ |
+| 16 | 0.12 | 0.018 | 2.3 · 10⁻⁴ | 9 · 10⁻⁸ |
+
+These are the predicted rates: 1/k, 1/k², exponential.  For KL ≤ 0.01 the worst-case bound asks for ε ≤ 0.14/N; at N = 1000 that is met at k = 24 with Chebyshev points, and k = 16 just fails it.
+
+**Order of work.**
+1. *Quadratic KL*: log-likelihoods within e of each other give KL ≤ e²/2 (`qbs`; Hoeffding's lemma, perhaps first with a worse constant).
+2. *Covering number*: k points that ε-cover Θ give an embedding with posterior KL ≤ (Nε)²/2 and log profile ratios within 2Nε, for every N.  Needs only 1 and a measurable choice of the nearest point.  **The best first theorem**: no derivatives and
+   no Sobolev spaces.
+3. *Lipschitz in θ*: the explicit k = ⌈LD/2ε⌉ᵖ, then piecewise linear interpolation for two derivatives.
+4. *With networks*: put `Stats.Pairs.Universal` behind 2, with H = 1, for a statement about k, H and ε_φ.  Explicit widths of φ only where the approximation theorems already give them.
+5. *The converse*, after (b): ε_k ≤ C_k δ / N.
+6. Later: rates r/p and analytic families (`agda-reals`), Barron's width^{−1/2}, the average case.
+
+## How much of the quasi-Borel category is used
+
+Checked on 2026-12-26, by following the imports of `agda-nn` and searching both libraries for uses of the function space `_⇨Q_`, `evalQ` and `curryQ`.
+**So far the theorems do not need Cartesian closure.  For parameters in standard Borel spaces their content is classical s-finite measure theory.**
+
+| Part | What it uses of `qbs` | Would standard Borel spaces do? |
+|---|---|---|
+| `agda-nn` `src/`: networks, the exchange theorems, training sizes | nothing | not applicable: algebra and analysis |
+| `agda-nn` `stats/`: PAIRS, large networks | s-finite measures on Θ, weights, reweighting, normalising, the signed values.  Θ is any quasi-Borel space; the data are a plain type, the embedder a plain function | yes, for Θ standard Borel |
+| `Inference/Nuisance*`, `Heads*` | also products Θ × Ψ, kernels Θ ⇒ T Ψ, the joint π ⋉ ρ | yes, for Θ and Ψ standard Borel |
+| `Continuous/Weights`, on which all of these depend | `cartesianClosed` only as the package in which the monoid of weights is stated; no evaluation or currying | yes |
+| `CoproductParam`, `CoproductParamBin` | `curryQ` and `evalQ`: cases with a parameter | yes, by another proof |
+
+**What the category gives already.**
+- *Generality for free.*  The theorems hold for every quasi-Borel Θ and Ψ, so for function spaces too, with no change of proof.  This is where Cartesian closure matters: the
+  space X ⇨ [0, ∞] of all random-element-preserving functions exists, and evaluation is a morphism.  Classically there is no such object: no σ-algebra on the set of all Borel
+  functions ℝ → ℝ makes evaluation measurable (Aumann, 1961).
+- *Kernels are morphisms* Θ ⇒ T Ψ, so there are no measurability side conditions.  This needs the monad T, not closure; s-finite kernels have it classically as well.
+
+**Where closure would be used in earnest: a parameter that is a function.**  Take Ψ = X ⇨ [0, ∞], an unknown shape f such as a background spectrum or an efficiency curve, and give the
+datum x the likelihood p(θ, x, f(x)).  It is a morphism because `evalQ` is.  Checked in a scratch file: with this Ψ the model is an instance of `PosteriorHead` as it stands.  Not checked:
+that the hypotheses hold in an interesting example.  Three cautions:
+- Many function-valued nuisances have a classical treatment, since spaces such as C([0, 1]) or L² are Polish.  Closure removes the need to choose one.
+- `Seen`, `Peak` and `Charged` ask a prior to charge the neighbourhood of a point.  For priors with atoms this holds on every space; for others on a function space it is a real hypothesis.
+  With infinitely many parameters a well-separated maximum may also fail to exist.
+- A finite-dimensional sum pool is then rarely sufficient.  Without a finite-dimensional statistic, pools with values in larger monoids are the relevant ones, which `UAT.Exchange` allows.
+
+**What the category costs.**  Conditional laws given a statistic (disintegration) exist for standard Borel spaces and are not available for quasi-Borel spaces in general.  This is why
+sufficiency is stated through likelihoods and posteriors with densities, here as proportional likelihoods and `Factorises`, and not as a conditional law ("Out of reach" below).
+
+**Other places where closure would matter**, none started: priors on functions and on kernels, (T X)^Θ; de Finetti's theorem in its quasi-Borel form
+([plan 06](06-future-directions.md), "A higher-order showcase"); optimising over all heads or decision rules as one object.  The embedders themselves do not need it: a network of fixed
+architecture has finitely many weights.
+
+**To do next**: a module `Inference/HeadsFunction` with the example above, an unknown function as the nuisance and a prior with atoms, meeting all the
+hypotheses.  It would be the first PAIRS result that uses `evalQ`.
 
 ## The other items
 
@@ -198,6 +370,7 @@ densities, not moved code.
 - **The Barron–Sheu rate**, KL error O(k^{−2r}) for log-densities in the Sobolev space Hʳ.  The theorem would belong
   here, but it needs Sobolev spaces and Jackson-type bounds, which none of the libraries has; the bounds would go to
   `agda-reals`.  Item 66 is the version without a rate.
+  For the size of an embedding a version without Sobolev spaces is planned, "How large must the embedding be?" above.
 - **N-draw results for statistics that can be infinite.**  e^{a+b} ≈ e^{a} e^{b} fails when a negative part is ∞, so
   they assume `FinTs T`.
 - **The posterior of 60 as a conditional of the joint law.**  60 proves the density form of Bayes' rule.  A family as a
@@ -242,3 +415,5 @@ history of this file (commit `29c73c6`).
   arXiv:2605.07972 (read here in v2).
 - A. R. Barron, C.-H. Sheu (1991), *Approximation of Density Functions by Sequences of Exponential Families*, Ann.
   Statist. 19(3), 1347–1369, doi:10.1214/aos/1176348252.
+- C. Heunen, O. Kammar, S. Staton, H. Yang (2017), *A Convenient Category for Higher-Order Probability Theory*, LICS 2017, arXiv:1701.02547.
+- R. J. Aumann (1961), *Borel structures for function spaces*, Illinois J. Math. 5, 614–630.

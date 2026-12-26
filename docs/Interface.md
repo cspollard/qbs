@@ -583,6 +583,17 @@ bounded, such as `x`, `x²` or `log x`. Every module below takes the parameter `
 - `converse-fails` (`NuisanceExample`) — equal profile likelihood ratios do not give equal ratios of marginal likelihoods.
 - `no-geometric`, `below-mul`, `mem-scaled` (`NuisanceProfileAlg`) — `w tᵐ < N Bᵐ` cannot hold for infinitely many `m` if `0 < w` and `0 < B < t`; rational bounds and members of products and powers of cuts.
 
+### What the head learns: `QBS.Inference.HeadsStatements`, `QBS.Inference.Heads`, `QBS.Inference.HeadsPeak`, `QBS.Inference.HeadsPeakCopies`, `QBS.Inference.HeadsPeakAlg`, `QBS.Inference.HeadsPrior`, `QBS.Inference.HeadsReduce`, `QBS.Inference.HeadsExample`
+- `Elim`, `reduce`, `Sublinear`, `IsSupremum`, `Atom`, `ContinuousAt`, `Peak`, `Discrete`, `lik`, `Updatable`, `Link`, `Joined`, `Regular`, `ExactPosterior`, `ExactProfile`, `SufficientOnJoined`, `SufficientEverySense`, `Seen`, `SameRatio` (`HeadsStatements`) — removing the nuisance `ψ` by a functional of the likelihood, neighbourhoods of `ψ`, data sets that peak, and what is learnt; the statements proved below as types.
+- `peak-ratio` (`HeadsPeak`) — if two points are peaks of a data set `z` and the reduced likelihoods of `ℓ`, `ℓ′` with `m` copies of `z` have equal ratios for infinitely many `m`, then `ℓ` and `ℓ′` have equal ratios between the two points.
+- `monoid-pool`, `lik-++`, `lik-copies` (`Heads`) — a pool in a commutative monoid, with the size, is preserved by appending data; the likelihood of appended data is the product.
+- `head-linked`, `posterior-head`, `profile-head` (`Heads`) — a head exact at every size `≥ N₀` (for any sublinear reduction; for the marginal posterior of `θ`; for the profile likelihood ratio) has an embedding with equal likelihood ratios between joined points.
+- `all-heads` (`Heads`) — if all points are joined, that embedding is sufficient in every sense: proportional likelihoods, equal marginal posteriors under every prior, equal profile likelihood ratios, and a factorisation.
+- `atom-seen`, `full-head`, `ratio-proportional` (`HeadsPrior`) — equal posteriors under a prior that sees every point give equal ratios of the weights; equal ratios with one positive finite point give proportionality.
+- `integral-sublinear`, `supE`, `supE-isSup`, `sup-sublinear`, `discrete-continuous`, `discrete-peak` (`HeadsReduce`) — integrals and suprema are sublinear; for the discrete neighbourhoods every likelihood is continuous, and an atom at the unique maximiser gives a peak.
+- `joined`, `exact`, `sufficient`, `nuisance-matters` (`HeadsExample`) — an instance meeting every hypothesis of `posterior-head` and `all-heads`, with a likelihood that depends on the nuisance.
+- `eventually-smaller`, `corner`, `cancel-unit` (`HeadsPeakAlg`); `Split`, `Bounds.upper`, `Bounds.lower` (`HeadsPeakCopies`) — the algebra and the two bounds of the peak argument.
+
 ### Random vectors: `QBS.Continuous.RandomVector`, `QBS.Continuous.RandomVectorAff`, `QBS.Continuous.RandomVectorLaw`
 - `RV n X` — `n` signed tests with finite second moments on a probability `P`; `meanV`, `covM` — the mean vector and the covariance matrix over the signed ring.
 - `cov-aff′`, `mean-aff′`, `cov-indep` — `Cov (A X + b) = A Cov(X) Aᵀ`, the mean of an affine image, and the covariance of independent vectors (the primed names are the ones in `RandomVectorAff`; the unprimed ones in `RandomVector` are the same statements for `RV`).

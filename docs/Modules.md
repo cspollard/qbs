@@ -76,6 +76,14 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.GaussVectorLaw` | 157 | lem | The law of a Gaussian vector as a measure on RQᵐ, with the affine rule Cov(AZ+b) = A Cov Z Aᵀ (plan 05 item 55). |
 | `QBS.Inference.HalfNormal` | 119 | lem | The half-normal distribution, normalised by an abstract inverse of `Z = ∫₀^∞ e^{−x²/2} dλ` (so `√(π/2)` is not used). |
 | `QBS.Inference.HalfNormalMean` | 77 | lem | The mean of the half-normal distribution: `E[X] ≃ n` where `n = proj₁ Z-inv` is the normaliser (`Z · n ≈ 1`). |
+| `QBS.Inference.Heads` | 323 | lem | What an embedding is sufficient for, by what its head learns: data sets (plan 07, "What the head learns"). |
+| `QBS.Inference.HeadsExample` | 538 | lem | An instance of every hypothesis of `PosteriorHead` and `AllHeads`, with a nuisance that matters (plan 07, "What the head learns"), so those hypotheses are consistent. |
+| `QBS.Inference.HeadsPeak` | 324 | lem | Where one data set peaks, a sublinear functional of the likelihood with many copies of it recovers the likelihood (plan 07, "What the head learns"). |
+| `QBS.Inference.HeadsPeakAlg` | 289 | lem | Algebra, cuts and rationals for the peak argument (plan 07, "What the head learns"; used by `HeadsPeak`): * `PointAlg R`, over an ordered semiring: the two pointwise bounds `upper-point` and `lower-point`, rearrangeme... |
+| `QBS.Inference.HeadsPeakCopies` | 311 | lem | A sublinear functional E of the likelihood with many copies zᵐ of a data set that peaks: E (l zᵐ) / E (zᵐ) is eventually close to l at the peak (plan 07, "What the head learns"; used by `HeadsPeak`): * `SubFacts`: a s... |
+| `QBS.Inference.HeadsPrior` | 362 | lem | One prior: from posteriors to likelihood ratios (plan 07, "What the head learns"). |
+| `QBS.Inference.HeadsReduce` | 148 | lem | The two ways of removing a nuisance, and the discrete neighbourhoods (plan 07, "What the head learns"). |
+| `QBS.Inference.HeadsStatements` | 258 | lem | What an embedding is sufficient for, by what its head learns: statements, as types (plan 07, "What the head learns"). |
 | `QBS.Inference.IIDLaw` | 126 | lem | Moments of sums of iid draws: E Sₙ = n m, Var Sₙ = n s (plan 05 item 46b in `plans/`). |
 | `QBS.Inference.MultiSample` | 116 | lem | Samples of random vectors: sample mean and covariance estimators (plan 05 item 54 in `plans/`). |
 | `QBS.Inference.MultiSampleAlg` | 148 | lem | Observations of iid random vectors, transported along their law (helper for `MultiSample`; plan 05 item 54). |
