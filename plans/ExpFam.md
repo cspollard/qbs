@@ -63,7 +63,7 @@ Checked against the Agda on 2026-12-26.  "Done" names the theorem; modules `Stat
 
 | Part of the paper | State |
 |---|---|
-| Theorem 1: sufficient at 2 ⇒ sufficient at every N | done, for independent data from an exponential family, with no nuisance integrated out (`pairs-theorem`, `joined-pairs-theorem`); *sufficient* means equal posteriors under every prior.  To be weakened: items 90–92 below |
+| Theorem 1: sufficient at 2 ⇒ sufficient at every N | done, for independent data from an exponential family, with no nuisance integrated out (`pairs-theorem`, `joined-pairs-theorem`); *sufficient* means equal posteriors under every prior.  Weaker hypotheses: items 90 (done) and 92 below; with a nuisance: items 91 and 93; for other pools: 94 |
 | Theorem 1, t* affine in the embedding | done if the differences η(θ₀) − η(θ₁) separate vectors (`joined-statistic-affine`).  For networks too: every network with a `PairsBox` meets the hypotheses (`network-regular` in `Stats.Pairs.NetworkCorollaries`) |
 | the same with no exponential family, for independent data with positive likelihoods and any pool | done, if equal pools are linked by exchanges (`Stats.Join`) |
 | (A3), the image has interior | done for networks, under conditions on the weights, which need at most as many outputs as inputs; otherwise item 92 |
@@ -75,7 +75,7 @@ Checked against the Agda on 2026-12-26.  "Done" names the theorem; modules `Stat
 | Corollary 3: two optimal embedders are in one affine class | done for a minimal family: t* is affine in each, and the first embedder is affine in the second if its matrix has a left inverse (`same-class`), so only if it has at most as many outputs as t* |
 | Corollary 2, "only if" (Koopman–Pitman–Darmois) | out of reach, see below |
 | Remark 4, approximate sufficiency | open, (b) below |
-| nuisance parameters integrated out, or profiled | done: for two data sets (`Nuisance*`), for updatable embeddings such as pools (`Heads`), and from one training size of the joint posterior (`Stats.Join`) |
+| nuisance parameters integrated out, or profiled | done: for two data sets (`Nuisance*`), for updatable embeddings such as pools (`Heads`), and from one training size of the joint posterior (`Stats.Join`).  To do: from sets of size 2, or 2m, of the marginal posterior or the profile likelihood ratio of θ alone, items 91 and 93 |
 
 **(a) Large networks are nearly sufficient: done in `agda-nn` (d8bff17), 2026-12-25.**  For every activation that is uniformly continuous on every interval and no
 polynomial, every hidden depth ≥ 1 and every ε, one network with as many outputs as t* has coordinates has its pooled sum within N ε of that of t*, for every N.
@@ -84,17 +84,30 @@ Exact sufficiency cannot be had this way: it would make t* affine in the embeddi
 
 **Pooling in any commutative monoid: done in `agda-nn` (`UAT.Exchange`), 2026-12-26.**  Sufficiency on pairs gives every N if sets with equal pools are linked by exchanges of
 two elements.  That holds if the embeddings form a submonoid, for every maximum, for products of such pools, and for sums if the embeddings cover a box and the data are
-joined to it.  Possible next there: the character theorem (for independent data the likelihood ratios are characters of the monoid), and that a mean pool cannot learn a maximum.
+joined to it.  Next there: such pools with a nuisance (item 94), and which monoids can occur (item 95).
 
 **Nuisance parameters: done in `qbs`**, 2026-12-26, next section.
 
-**The hypotheses of the PAIRS theorem, weakened** (planned 2026-12-26, all in `agda-nn`; details in its `UAT.md`, "Next steps", 0 (e)–(g)).
+**The PAIRS theorem in more generality** (planned 2026-12-26, all in `agda-nn`; details of 91–95 in its `UAT.md`, "Next steps", 0 (f)–(j)).
 
 | Item | Theorem | State |
 |---|---|---|
-| 90 | *No continuity.*  Sufficient at 2 ⇒ sufficient at every N, from a box in the embeddings and joined data only (`box-sufficient`).  Now `ContinuousOn` asks t_ω to determine every coordinate of t*, also one the likelihood does not depend on, so families that are not minimal are covered only in part.  The affine form keeps the hypothesis | the abstract version type-checks, in a scratch file; to do: `src/`, then `Stats.Pairs.Theorem` and the corollaries |
-| 91 | *A nuisance integrated out.*  The same for every posterior with a minimal sufficient sum, so for the marginal posterior of θ.  `Stats.Pairs.Theorem` has independent data and no nuisance; `Stats.Join` needs the joint posterior | the abstract version type-checks too; to do: the statement for the marginal posteriors of `Inference/NuisanceStatements`, and an example |
+| 90 | *No continuity.*  Sufficient at 2 ⇒ sufficient at every N, from a box in the embeddings and joined data only (`box-sufficient`).  Before, `ContinuousOn` asked t_ω to determine every coordinate of t*, also one the likelihood does not depend on, so families that are not minimal were covered only in part.  The affine form keeps the hypothesis | done, 2026-12-26, on the branch `dev/pairs-weaker`: `UAT.Pairs.Sizes`, `Stats.Pairs.Theorem` and the corollaries; `Stats.Pairs.Unseen` is a family that the version with continuity excluded |
+| 91 | *A nuisance integrated out.*  The same for every posterior with a minimal sufficient sum, so for the marginal posterior of θ.  `Stats.Pairs.Theorem` has independent data and no nuisance; `Stats.Join` needs the joint posterior | the abstract version is done (`every-posterior` in `UAT.Pairs.Sizes`); to do: the statement for the marginal posteriors of `Inference/NuisanceStatements`, and an example |
 | 92 | *More outputs than the data have dimensions.*  If the sums of m embeddings contain a box, sufficiency at 2m gives every N.  For l outputs and data of dimension p this needs l ≤ m p, for a smooth or ReLU embedder.  So it says how large the training sets must be: for a Gaussian in the plane with unknown mean and covariance l = 5, p = 2, m = 3, sets of 6 | by hand; to do: `box-sufficient` for m-tuples as data |
+| 93 | *A nuisance profiled out.*  The same for the profile likelihood ratio of θ, sup_ψ ℓ(θ, ψ) / sup_θ′,ψ ℓ(θ′, ψ), if a pooled statistic is minimal sufficient for it: then sufficient at 2 (or at 2m, by 92) for the profile gives every N.  Another way to the profile is through 91: sufficient for the marginal posterior at every N gives the profile at every N (`marginal-profile`) | the abstract version is that of 91; to do: that equal profile ratios (`Inference/NuisanceStatements`) are such a relation, and the example below |
+| 94 | *Any commutative monoid, with a nuisance.*  91 and 93 for an embedder pooled in any commutative monoid M: the box is replaced by "equal pools are linked by exchanges of at most d data", and sufficient at sizes up to d for the marginal posterior or the profile of θ gives every size.  If they are linked only once common data are added, the statistic must have values in a cancellative monoid.  Covers maxima, products of pools such as a sum beside a maximum, and finite monoids | the abstract parts are done in `UAT.Exchange` (`linked-theorem`, `stably-linked-theorem`, `minimal-congruent`); to do: the statements for the marginal posterior and the profile, and an example whose pool is no sum |
+| 95 | *Which monoids can occur.*  For independent data with positive densities, embeddings that form a submonoid, and an embedder sufficient at sizes ≤ 2, the likelihood ratios of one datum are p(x ∣ θ) / p(x ∣ θ₀) = C(θ, θ₀) χ(t(x)), with χ a homomorphism from M to ([0, ∞), ×), a *character*.  So sums give exponential families (if χ is continuous), and finite groups give nothing.  Also: a mean pool cannot learn a maximum, however wide the network | by hand; `affine-statistic` in `UAT.Exchange` is the main step |
+
+Order: 90, 92, 91, 93, 94, 95.  Item 92 comes before 91 and 93 because their natural example needs it.
+
+**The example for 91 and 93: a Gaussian mean with the variance as the nuisance** (by hand).  The statistic is (x, x²).  Its image is a curve, which contains no box, but the
+sums of two contain one, so m = 2 and training sets of size 4 are enough by item 92.  Minimality is the same short argument for both.  Let ψ be the precision.
+With a Gamma(α, β) prior on ψ the marginal likelihood is proportional to (β + ½ Σ(xₙ − θ)²)^−(α + N/2), and the profile likelihood to (Σ(xₙ − θ)²)^−(N/2).
+Both are a fixed power of a quadratic in θ whose leading coefficient depends on N only.  If two data sets of size N give proportional values at enough θ, the quadratics are proportional, so equal, and
+hence Σx and Σx² agree.  Enough θ: three that the prior on θ sees.  The profile is infinite at θ if all data are equal to θ, and then so is the supremum over θ′; so state it with ratios between two θ, and leave out such θ.
+
+Without a minimal sufficient statistic for θ alone, sufficiency for θ on small sets need not extend.  Then train on the posterior of (θ, ψ): that gives every marginal and every profile (`Stats.Join`).
 
 **After that: (b) nearly sufficient at 2 ⇒ nearly sufficient at N.**  Needs a stability version of Cauchy's equation on a box (Hyers–Ulam), for `agda-reals`.
 
@@ -125,7 +138,8 @@ positive mass (`Charged`), as for a prior of full support and a likelihood conti
 The likelihoods may be unbounded.  The converse fails (`converse-fails`).
 
 For a pool in any commutative monoid, what sufficiency for the marginal posterior gives is in the next section.
-**Open, in `agda-nn`:** large networks give nearly the right profile likelihood ratio (log within 2 N H ε).
+**Open, in `agda-nn`:** large networks give nearly the right profile likelihood ratio (log within 2 N H ε); and the PAIRS theorem for the marginal posterior and the profile of θ alone,
+items 91, 93 and 94 above.
 
 ## What the head learns, and how many events are enough
 
