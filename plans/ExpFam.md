@@ -251,35 +251,39 @@ These are the predicted rates: 1/k, 1/k², exponential.  For KL ≤ 0.01 the wor
 
 | Item | Theorem | Where | State |
 |---|---|---|---|
-| 83 | *Quadratic KL.*  Log-likelihoods within e of each other give posteriors with KL ≤ c, whenever cosh²(e) ≤ e^c | `qbs`, `Continuous/ExpSieveQuad` | started |
-| 84 | *Separated approximation.*  If s(θ, x) is within ε of a(θ) + b(x) + Σ_{j ≤ k} w_j(θ) T_j(x), the head N a + ⟨w, pool of T⟩ gives a posterior within the bound of 83 at e = Nε, for every N and every prior with an evidence in (0, ∞) | `qbs`, `Inference/EmbeddingSize` | started |
-| 85 | *Covering number.*  k points that ε-cover Θ: T_j(x) = s(θ_j, x) is such an embedding, if the nearest point can be chosen measurably.  Without a choice: data sets with equal pools have posteriors within the bound at e = 2Nε | the same | started |
-| 86 | cosh²(e) ≤ e^{e²}, so that the bounds are (Nε)² and (2Nε)² | `agda-reals`, then `reals/QBS/Reals/EmbeddingSize` | started |
+| 83 | *Quadratic KL.*  Log-likelihoods within e of each other give posteriors with KL ≤ c, whenever cosh²(e) ≤ e^c | `qbs`, `Continuous/ExpSieveQuad` | done (2026-12-26), `quadratic-KL` |
+| 84 | *Separated approximation.*  If s(θ, x) is within ε of a(θ) + b(x) + Σ_{j ≤ k} w_j(θ) T_j(x), the head N a + ⟨w, pool of T⟩ gives a posterior within the bound of 83 at e = Nε, for every N and every prior with an evidence in (0, ∞) | `qbs`, `Inference/EmbeddingSize` | done, `separated-posterior`, `head-exists` |
+| 85 | *Covering number.*  k points that ε-cover Θ: T_j(x) = s(θ_j, x) is such an embedding, if the nearest point can be chosen measurably.  Without a choice: data sets with equal pools have posteriors within the bound at e = 2Nε | the same | done, `cover-sufficient`, `choice-separated` |
+| 86 | cosh²(e) ≤ e^{e²}, so that the bounds are (Nε)² and (2Nε)² | `agda-reals`, `Data.Real.Abstract.Exp.Cosh`, then `reals/QBS/Reals/EmbeddingSize` | done, `cosh-square`; the bounds with it are `quadratic-KL-sq`, `separated-posterior-sq`, `cover-sufficient-sq` |
 | 87 | *Lipschitz in θ*: the points of a grid on a cube, k = ⌈LD/2ε⌉ᵖ, with the measurable choice; then piecewise linear weights for two derivatives | `qbs`, `reals/` | planned |
 | 88 | *A named architecture*: a deep set with k outputs, a pool by sums and the head of 84, from `Stats.Pairs.Universal` applied to T.  The error is N(ε + H ε_φ).  k is explicit from 87; the width exists but has no explicit bound, unless the approximation theorems of `agda-nn` get rates | `agda-nn`, `stats/` | planned, needs 84 and a new pin of `qbs` |
 | 89 | *The converse*, after (b): ε_k ≤ C_k δ / N | `agda-nn` | planned |
 | – | rates r/p and analytic families, Barron's width^{−1/2}, the average case | – | later |
 
-*Route of 83.*  Let P, Q be the normalised measures of e^f and e^g, u = f − g ∈ [−e, e], and p = dP/dQ.  Then KL(P ‖ Q) ≤ log E_P p, which is KL(P ‖ P′) ≥ 0 for P′ = p·P / E_P p.  And
+*Route of 83.*  Let P, Q be the normalised measures of e^f and e^g, u = f − g ∈ [−e, e], and p = dP/dQ.  Then if E_P p ≤ e^c then KL(P ‖ Q) = E_P log p ≤ c, since log p ≤ c − 1 + p e^{−c}.  And
 E_P p = E_P e^u · E_P e^{−u}, since the normalisers of p cancel.  With a = e^e, every value t = e^u is in [1/a, a], so t + 1/t ≤ a + 1/a, and by the inequality of the means the product is at
-most ((a + 1/a)/2)² = cosh²(e) (Kantorovich).  No calculus is needed.  The constant is 1, not the sharp ½ of Hoeffding's lemma: **KL ≤ (Nε)², not (Nε)²/2**.  The rate is the same, and log E_P p bounds
-the Rényi divergence of order 2 as well, which is stronger.
+most ((a + 1/a)/2)² = cosh²(e) (Kantorovich).  No calculus is needed.  The constant is 1, not the sharp ½ of Hoeffding's lemma: **KL ≤ (Nε)², not (Nε)²/2**.  The rate is the same.  The proof bounds
+E_P p, so also the Rényi divergence of order 2, log E_P p; that is not stated in Agda.
 
-*Route of 86.*  In any Archimedean ordered field with an exponential such that 1 + x ≤ e^x: e^y ≤ 1/(1 − y) bounds sinh(y) by y(1 + O(y)), so cosh(x) = 1 + 2 sinh²(x/2) ≤ e^{K x²/2} for small x, with K as near to 1 as
+*Route of 86.*  In any Archimedean ordered field with an exponential such that 1 + x ≤ e^x: e^y ≤ 1/(1 − y) bounds sinh(y) by y(1 + O(y)), so cosh²(y) = 1 + sinh²(y) ≤ e^{K y²} for small y, with K as near to 1 as
 wanted.  Doubling keeps K: cosh(2x) = 2 cosh²(x) − 1 ≤ cosh⁴(x), as (z − 1)² ≥ 0.  Then K → 1.
 
 **What the libraries lack for this** (found on 2026-12-26).
 
 | Missing | Where it belongs | What we do |
 |---|---|---|
-| cosh²(x) ≤ e^{x²} for a natural exponential.  `Data.Real.Abstract.Exp` has 1 + x ≤ e^x and e^x (1 − x) ≤ 1, nothing of second order | `agda-reals`, `Data.Real.Abstract.Exp` | item 86, on a branch there |
-| `expW` of `qbs` as an `IsNaturalExp` of `agda-reals`.  (`agda-nn` uses the exponential from the power series of `agda-reals` instead, not known to be the same function) | `qbs`, `reals/` | with item 86 |
-| a KL bound of second order in the sup norm (`ExpSieve` has 2e) | `qbs` | item 83 |
-| posteriors for a general log-likelihood s(θ, x), outside exponential families; `KLBound` and `PosteriorsWithin` are in `agda-nn`, for exponential families only | `qbs` | items 83, 84.  `Stats.Pairs.Approximate` could use them afterwards |
+| cosh²(x) ≤ e^{x²} for a natural exponential.  `Data.Real.Abstract.Exp` has 1 + x ≤ e^x and e^x (1 − x) ≤ 1, nothing of second order | `agda-reals`, `Data.Real.Abstract.Exp` | done (item 86) |
+| `expW` of `qbs` as an `IsNaturalExp` of `agda-reals`.  (`agda-nn` uses the exponential from the power series of `agda-reals` instead, not known to be the same function) | `qbs`, `reals/` | done, `isNaturalExp` in `reals/QBS/Reals/EmbeddingSize` |
+| a KL bound of second order in the sup norm (`ExpSieve` has 2e) | `qbs` | done (item 83) |
+| posteriors for a general log-likelihood s(θ, x), outside exponential families; `KLBound` and `PosteriorsWithin` are in `agda-nn`, for exponential families only | `qbs` | done, `KLWithin` and `loglik` in `Inference/EmbeddingSizeStatements`.  `Stats.Pairs.Approximate` could use them |
 | a measurable choice of the nearest of k points | `qbs` | a hypothesis of 85; for a grid, item 87 |
 | rates in the approximation theorems (width for a given error) | `agda-nn` | for explicit widths in 88, later |
 | Kolmogorov widths, Jackson-type bounds, Sobolev or Barron norms | `agda-reals` | later, not needed for 83–88 |
 | asymptotic normality of posteriors | `qbs` | needed only for the average case |
+
+*To move*, small general lemmas proved next to their first use: `1+≤expW`, `expW-inverse` (`ExpWeightLower`) to `ExpWeight`; `FinT-sumT`, `atSg-sumT` (`EmbeddingSizeAux`) to `SgMoments`;
+`KLBound-resp` to `KLDiv`; `Σ-mono-≤` to `Analysis/SignedOrder` and `Σ-single` to `SgLinAlg`; `isNaturalExp` to `reals/QBS/Reals/SignedInstance`; the order lemmas `≤-diff`, `0≤*`, `≤-*ˡ`, `≤-*` of `Cosh` to
+`Data.Real.Abstract.Field.Properties` in `agda-reals`.  Moving them to modules low in the import graph rechecks most of the library, so they wait for the next such change.
 
 ## How much of the quasi-Borel category is used
 

@@ -9,7 +9,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 229 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS` | 230 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
 | `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
@@ -46,6 +46,9 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.CondIIDCoin` | 172 | lem | The flips of a coin with unknown bias as an instance of `CondIID` and `Exchangeable` (plan 05 items 48–49). |
 | `QBS.Inference.DensityExpectation` | 135 | lem | Expectations under a normalised density on [0,∞) through the expectation API of `Inference/ExpectationInt`. |
 | `QBS.Inference.Domination` | 144 | lem | Integrability by domination. |
+| `QBS.Inference.EmbeddingSize` | 176 | lem | How large an embedding must be (plan 07, items 84 and 85); the statements are in `Inference/EmbeddingSizeStatements`. |
+| `QBS.Inference.EmbeddingSizeAux` | 191 | lem | Sums of signed tests and shifted log-likelihoods (plan 07, items 84 and 85; used by `Inference/EmbeddingSize`): * `FinT-sumT`, `atSg-sumT`: the value of `sumT` is the sum of the values; * `Σ-mono-≤`: finite sums of si... |
+| `QBS.Inference.EmbeddingSizeStatements` | 165 | lem | How large an embedding must be: statements, as types (plan 07, items 83–86, "How large must the embedding be?"). |
 | `QBS.Inference.ExpDistMean` | 74 | lem | The mean of the exponential distribution through the expectation API of `Inference/ExpectationInt`. |
 | `QBS.Inference.ExpDistPair` | 137 | lem | Two independent exponential draws, through the product law `E-atᴵ-⊗` of `Inference/ExpectationIntProduct`. |
 | `QBS.Inference.ExpDistVar` | 88 | lem | The second moment and the variance of the exponential distribution through the expectation API of `Inference/ExpectationInt` (continuing `Inference/ExpDistMean`). |
@@ -312,8 +315,11 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.ExpRateMoment` | 258 | lem | All polynomial moments of the exponential with a rate λ (any rate with a reciprocal): `∫₀^∞ xⁿ e^{−λx} dx = cⁿ⁺¹ n!`, where `c` is the reciprocal of the rate (`l c ≈ 1`, `l ≤ natE (suc μ)`, `c ≤ natE (suc ν)`). |
 | `QBS.Continuous.ExpSieve` | 359 | lem | KL divergence from a sup-norm error in the exponent (plan 07, item 66 (a)). |
 | `QBS.Continuous.ExpSieveAlg` | 43 |  | Ring algebra for the KL divergence from a sup-norm error (plan 07, item 66 (a); used by `Continuous/ExpSieve`). |
+| `QBS.Continuous.ExpSieveQuad` | 304 | lem | Quadratic KL from a sup-norm error (plan 07, item 83): `quadratic-KL : QuadraticKL`. |
+| `QBS.Continuous.ExpSieveQuadAlg` | 164 |  | Semiring algebra for the quadratic KL bound (plan 07, item 83; used by `Continuous/ExpSieveQuad`). |
 | `QBS.Continuous.ExpWeight` | 229 | lem | Exponential weights of signed values and signed tests (used by `Continuous/ExpFamily`). |
 | `QBS.Continuous.ExpWeightAlg` | 79 |  | Multiplicative cancellation and rearrangement identities for exponential weights (used by `Continuous/ExpWeight`), over an abstract commutative monoid. |
+| `QBS.Continuous.ExpWeightLower` | 84 | lem | The lower bound 1 + s ≤ e^{s} for a signed value s (`1+≤expW`), with `posS a` the value of a finite a ∈ [0, ∞], and e^{s} e^{−s} ≈ 1 (`expW-inverse`). |
 | `QBS.Continuous.ExtNatModel` | 23 | lem | The continuous model instantiated at the extended naturals: the hypotheses of the model are satisfiable. |
 | `QBS.Continuous.FTCDyadic` | 139 | lem | The fundamental theorem of calculus on every dyadic interval, from `Deriv` data. |
 | `QBS.Continuous.FTCDyadicPiece` | 125 | lem | The unit piece [j, j+1) of the half-line as a fair-coin integral (helper for `FTCDyadic`). |

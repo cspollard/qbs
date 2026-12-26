@@ -65,7 +65,7 @@ Files live under `src/QBS/`. Roughly, each area builds on those above it in this
 | Information | `Continuous/Entropy`, `KLDiv`, `InfoProduct`, `SignedVar` | Variance, entropy and KL divergence. |
 | Examples | `Example/` | Programs in `do`-notation, conditioning, Bayes' rule, copy-and-paste set-ups (`Recipes`), a counting experiment (`PoissonModel`). |
 
-[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 443 modules; the
+[docs/Architecture.md](docs/Architecture.md) draws the dependencies. The library has 449 modules; the
 one-line index is [docs/Modules.md](docs/Modules.md).
 
 ## Headline results
@@ -123,6 +123,9 @@ Exponential families and sufficiency (plan 07):
 - Nuisance parameters: proportional likelihoods give equal marginal posteriors and equal profile likelihood ratios
   (`Inference.Nuisance`, `NuisanceProfile`).
 - What an embedding is sufficient for, by what its head learns (`Inference.Heads`).
+- How large an embedding must be (`Inference.EmbeddingSize`): if k points cover the parameters, so that every
+  log density is within ε of the one at some point, then k pooled outputs give the posterior of N data within KL (Nε)².
+  The constant is proved in `reals/` (`QBS.Reals.EmbeddingSize`).
 
 Poisson processes:
 

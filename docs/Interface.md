@@ -177,6 +177,7 @@ Modules that use `agda-reals`, checked by `make check-reals`; `qbs` does not dep
 - `QBS.Reals.DyadicWeierstrass`: `dyadic-weierstrass` — Weierstrass' theorem on `[0, 1]` with tolerances `½ⁿ`, over any Archimedean ordered field.
 - `QBS.Reals.Weierstrass`: `weierstrass` — the same at the signed values, stated in terms of `qbs` only.
 - `QBS.Reals.ExpFamilyDensity`: `poly-approx`, `kl-dense`, `kl-dense-moments` (submodule `Density′`) — if `f` is a finite signed test on `[0, 1]`, uniformly continuous, and `e^f` has mass 1 against the uniform law, then for every `m` some member of a polynomial family has `KL (e^f·U ‖ P_η) ≤ ½ᵐ`. In `kl-dense-moments` the member is any one with the first `k` moments of `e^f·U`; that one exists is not claimed.
+- `QBS.Reals.EmbeddingSize`: `isNaturalExp`, `cosh-square` — `e^s` on the signed values is a natural exponential of `agda-reals`, and `cosh²(e) ≤ e^{e²}`; `quadratic-KL-sq`, `separated-posterior-sq`, `cover-sufficient-sq` — the bounds of `QBS.Inference.EmbeddingSize` with `c = e²`: KL at most `e²`, `(Nε)²` and `(2Nε)²`.
 
 ### `QBS.Continuous.Monad`, `QBS.Continuous.ProbInstance`, `QBS.Continuous.SubProb`, `QBS.Continuous.RealModel`
 - `Continuous` (`Monad`) — `module Continuous A lem K` (value semiring, `lem`, measure class such as `Integration.probClass`): the probability monad: `Pre`, `mk`, `∫`, `joinPre`, `∫-join`.
@@ -594,6 +595,14 @@ bounded, such as `x`, `x²` or `log x`. Every module below takes the parameter `
 - `integral-sublinear`, `supE`, `supE-isSup`, `sup-sublinear`, `discrete-continuous`, `discrete-peak` (`HeadsReduce`) — integrals and suprema are sublinear; for the discrete neighbourhoods every likelihood is continuous, and an atom at the unique maximiser gives a peak.
 - `joined`, `exact`, `sufficient`, `nuisance-matters` (`HeadsExample`) — an instance meeting every hypothesis of `posterior-head` and `all-heads`, with a likelihood that depends on the nuisance.
 - `eventually-smaller`, `corner`, `cancel-unit` (`HeadsPeakAlg`); `Split`, `Bounds.upper`, `Bounds.lower` (`HeadsPeakCopies`) — the algebra and the two bounds of the peak argument.
+
+### How large an embedding must be: `QBS.Inference.EmbeddingSizeStatements`, `QBS.Inference.EmbeddingSize`, `QBS.Inference.EmbeddingSizeAux`, `QBS.Continuous.ExpSieveQuad`, `QBS.Continuous.ExpSieveQuadAlg`, `QBS.Continuous.ExpWeightLower`
+- `CoshBound`, `KLWithin`, `Separated`, `IsHead`, `Covers`, `Chooses`, `atPoints`, `loglik` (`EmbeddingSizeStatements`) — `cosh²(e) ≤ e^c`; two log-likelihoods whose normalised measures are within KL `c`, both ways; a log density `s(θ, x)` within `ε` of `a(θ) + b(x) + ⟨w(θ), T(x)⟩`; the head `N a + ⟨w, z⟩`; points that cover the parameters.
+- `quadratic-KL` (`ExpSieveQuad`) — `|f − g| ≤ e` and `CoshBound e c` give `KLWithin h f g c`. The bound is of second order in `e`, where `KL-sup-norm` gives `2e`.
+- `head-exists`, `separated-posterior` (`EmbeddingSize`) — the head applied to the pool of `T` gives a posterior within the bound at `e = Nε`, for every `N` and every prior with an evidence in `(0, ∞)`.
+- `cover-sufficient`, `choice-separated` (`EmbeddingSize`) — `k` points that `ε`-cover the parameters: data sets with equal pools of the log densities at the points have posteriors within the bound at `e = 2Nε`; if a near point can be chosen measurably (a **hypothesis**), these log densities are a separated approximation.
+- `1+≤expW`, `expW-inverse` (`ExpWeightLower`) — `1 + s ≤ e^s` and `e^s e^{−s} ≈ 1` for signed `s`.
+- `FinT-sumT`, `atSg-sumT`, `Σ-mono-≤`, `Σ-single`, `KLBound-resp`, `KLWithin-shift` (`EmbeddingSizeAux`); `cosh-mono`, `am-gm`, `product-bound` (`ExpSieveQuadAlg`) — sums, a constant shift of a log-likelihood, and the algebra of Kantorovich's inequality.
 
 ### Random vectors: `QBS.Continuous.RandomVector`, `QBS.Continuous.RandomVectorAff`, `QBS.Continuous.RandomVectorLaw`
 - `RV n X` — `n` signed tests with finite second moments on a probability `P`; `meanV`, `covM` — the mean vector and the covariance matrix over the signed ring.

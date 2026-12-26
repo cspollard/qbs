@@ -63,7 +63,7 @@ Most important first.
      a compiler repository.
 2. **`agda-reals` < `qbs` is a cost to every user of `qbs`.**  Once `qbs.agda-lib` names `agda-reals`, they all have to
    install it, `agda-hep` included.  So it does not: the modules that need `agda-reals` are in `reals/`, with their own
-   `qbs-reals.agda-lib`, which takes `agda-reals` from the submodule `lib/agda-reals` (pinned at 712c155) by include path.  Nobody has
+   `qbs-reals.agda-lib`, which takes `agda-reals` from the submodule `lib/agda-reals` (pinned at 5d4290e, branch `dev/cosh-square`) by include path.  Nobody has
    to register anything new.  The submodule inside it, `agda-logic`, is not needed: *tested* in `agda-reals`, `Data.Real.Abstract` checks with the submodule `lib/agda-logic` empty.
 3. **One version of each library.**  Two copies of a library in one project fail with "Ambiguous module name".
    - `agda-reals` puts `lib/agda-logic/src` on its own include path, so nobody has to register `agda-logic`.  A project that

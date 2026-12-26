@@ -164,6 +164,7 @@ import QBS.Inference.NuisanceExample as NuisanceExample
 import QBS.Inference.HeadsStatements as HeadsStatements
 import QBS.Inference.Heads as Heads
 import QBS.Inference.HeadsExample as HeadsExample
+import QBS.Inference.EmbeddingSize as EmbeddingSize
 
 ------------------------------------------------------------------------
 -- Poisson processes (continuous model)
