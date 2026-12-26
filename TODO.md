@@ -9,7 +9,8 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 
 ## Next (chosen 2026-12-25)
 
-**In progress, in `agda-nn`: PAIRS for pooling in any commutative monoid** (`plans/ExpFam.md`, "What is left of the paper").
+**In progress, on `dev/nuisance`: marginal posteriors and profile likelihood ratios with nuisance parameters** (`plans/ExpFam.md`, "Nuisance parameters").
+PAIRS for pooling in any commutative monoid: done in `agda-nn` (`UAT.Exchange`).
 Large networks are nearly sufficient: done there for every continuous activation that is no polynomial (`Stats.Pairs.Universal`). In `qbs`, a small step: move the Cauchy completeness of the signed values from `agda-nn` (`Stats.Complete`) to `reals/`.
 
 **First, refresh the upstream dependencies**: they may have changed substantially since these plans were written. What to look at is in `OtherLibrariesPlan.md`, "Refreshing the dependencies".
