@@ -38,7 +38,7 @@ Each library may import only those to its left:
 | `agda-logic` | the internal logic of a category: forcing, formulas, proof language | its own repository (38 modules, 7.6k lines) |
 | `agda-reals` | real numbers objects in a category; Bishop's reals; analysis over an abstract ordered field | its own repository (266 modules, 57k lines) |
 | `qbs` | quasi-Borel spaces, measures, probability, statistics | this repository |
-| `agda-nn` | networks as functions over an ordered field: universal approximation, embedders | its own repository (106 modules, and 14 in `stats/`, 25.1k lines on 2026-12-26) |
+| `agda-nn` | networks as functions over an ordered field: universal approximation, embedders | its own repository (106 modules, and 14 in `stats/`, 25.1k lines on 2026-12-26; 20 in `stats/` with the branch `dev/pairs-corollaries`) |
 | `agda-mlir` | the language, its emitter, AD, and the network programs `NN.*` | `agda-MLIR` |
 
 **The chain is a sound choice.**  No import in the five repositories points against it.  Two of its links should stay confined

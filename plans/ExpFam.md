@@ -60,19 +60,20 @@ It maps small intervals onto intervals, by an exact intermediate value theorem f
 ### What is left of the paper
 
 Checked against the Agda on 2026-12-26.  "Done" names the theorem; modules `Stats.*` and `UAT.*` are in `agda-nn`, the others here.
+`Stats.Pairs.Corollaries`, `NetworkCorollaries` and `ProperPriors` are on the branch `dev/pairs-corollaries` of `agda-nn`, not yet on `main`.
 
 | Part of the paper | State |
 |---|---|
 | Theorem 1: sufficient at 2 ⇒ sufficient at every N | done, for exponential families (`pairs-theorem`, `joined-pairs-theorem`); *sufficient* means equal posteriors under every prior |
-| Theorem 1, t* affine in the embedding | done if the differences η(θ₀) − η(θ₁) separate vectors (`joined-statistic-affine`).  For networks the embedder half has it (`UAT.Pairs.Network`: `continuous-affine` and others), but `Stats.Pairs.Network` concludes only sufficiency |
+| Theorem 1, t* affine in the embedding | done if the differences η(θ₀) − η(θ₁) separate vectors (`joined-statistic-affine`).  For networks too: every network with a `PairsBox` meets the hypotheses (`network-regular` in `Stats.Pairs.NetworkCorollaries`) |
 | the same with no exponential family, for independent data with positive likelihoods and any pool | done, if equal pools are linked by exchanges (`Stats.Join`) |
 | (A3), the image has interior | done for networks, under conditions on the weights |
 | connected data (step 3(d)) | a hypothesis; holds if the data are a box of inputs |
 | (A1), the embedders include every continuous map | no class of finite networks has this; replaced by approximation, (a) below |
-| one fixed prior | done in general: equal posteriors under one prior that sees every point (`Seen`) give equal likelihood ratios (`full-head` in `Inference/HeadsPrior`), used in `Stats.Join`.  Proved to hold for priors with an atom at every point; that full support and continuous likelihoods give `Seen` is by hand.  Not specialised to `pairs-theorem`, which asks for every prior, or all two-point priors |
+| one fixed prior | done: sufficient at N under one proper prior is sufficient at N under every prior (`one-prior`, `one-size-one-prior` in `Stats.Pairs.Corollaries`).  The general step: equal posteriors under one prior that sees every point (`Seen`) give equal likelihood ratios (`full-head` in `Inference/HeadsPrior`), used in `Stats.Join`.  `Seen` holds for priors with an atom at every point, and in exponential families for priors that charge every neighbourhood (`charges-seen`).  Open: that a named continuous prior, such as a Gaussian, does |
 | (A2), (A4): a global optimum of the loss gives the true posterior | open; needs the equality case of Gibbs' inequality and a model of the loss |
-| Corollary 3: sizes 1 and M in place of 1 and 2 | not stated for exponential families; short: add M − 2 copies of one datum to both sets, and cancel in the contrasts.  In general form it is `one-size` (`UAT.Exchange.SizeCriterion`): where common data can be removed, size M gives every smaller size |
-| Corollary 3: two optimal embedders are in one affine class | not stated |
+| Corollary 3: sizes 1 and M in place of 1 and 2 | done: one size M ≥ 2 is enough, and size 1 is not needed (`smaller-size`, `one-size` in `Stats.Pairs.Corollaries`).  In general form it is `one-size` (`UAT.Exchange.SizeCriterion`): where common data can be removed, size M gives every smaller size |
+| Corollary 3: two optimal embedders are in one affine class | done for a minimal family: t* is affine in each, and the first embedder is affine in the second if its matrix has a left inverse (`same-class`) |
 | Corollary 2, "only if" (Koopman–Pitman–Darmois) | out of reach, see below |
 | Remark 4, approximate sufficiency | open, (b) below |
 | nuisance parameters integrated out, or profiled | done: for two data sets (`Nuisance*`), for updatable embeddings such as pools (`Heads`), and from one training size of the joint posterior (`Stats.Join`) |
@@ -333,7 +334,7 @@ and `qbs` has no notion of a continuous function on its signed values.
   the image are closer than the radius, then y − y′ = c₂ − c₁ for points of the ball, and the pair condition gives
   g(y) − g(y′) = A(y − y′).  So t* − A t_ω is constant along a chain of small steps in 𝒳, as in `bounded` of
   `UAT.Poly.Bernstein`.
-- Sets of size 1 and M instead of 1 and 2 (Corollary 3) reduce to the pair condition by fixing M − 2 elements (not yet stated in Agda).
+- Sets of size 1 and M instead of 1 and 2 (Corollary 3) reduce to the pair condition by fixing M − 2 elements (`smaller-size`).
 
 **What must be assumed.**  An earlier version of this plan claimed that the pair condition alone gives every N, by
 algebra.  That is false, since it only constrains g on the image of t_ω.  With 𝒳 = {0, 1, 3}, t_ω = id and t* = 0, 0, 1,
