@@ -63,16 +63,16 @@ Checked against the Agda on 2026-12-26.  "Done" names the theorem; modules `Stat
 
 | Part of the paper | State |
 |---|---|
-| Theorem 1: sufficient at 2 ⇒ sufficient at every N | done, for exponential families (`pairs-theorem`, `joined-pairs-theorem`); *sufficient* means equal posteriors under every prior |
+| Theorem 1: sufficient at 2 ⇒ sufficient at every N | done, for independent data from an exponential family, with no nuisance integrated out (`pairs-theorem`, `joined-pairs-theorem`); *sufficient* means equal posteriors under every prior.  To be weakened: items 90–92 below |
 | Theorem 1, t* affine in the embedding | done if the differences η(θ₀) − η(θ₁) separate vectors (`joined-statistic-affine`).  For networks too: every network with a `PairsBox` meets the hypotheses (`network-regular` in `Stats.Pairs.NetworkCorollaries`) |
 | the same with no exponential family, for independent data with positive likelihoods and any pool | done, if equal pools are linked by exchanges (`Stats.Join`) |
-| (A3), the image has interior | done for networks, under conditions on the weights |
+| (A3), the image has interior | done for networks, under conditions on the weights, which need at most as many outputs as inputs; otherwise item 92 |
 | connected data (step 3(d)) | a hypothesis; holds if the data are a box of inputs |
 | (A1), the embedders include every continuous map | no class of finite networks has this; replaced by approximation, (a) below |
 | one fixed prior | done: sufficient at N under one proper prior is sufficient at N under every prior (`one-prior`, `one-size-one-prior` in `Stats.Pairs.Corollaries`).  The general step: equal posteriors under one prior that sees every point (`Seen`) give equal likelihood ratios (`full-head` in `Inference/HeadsPrior`), used in `Stats.Join`.  `Seen` holds for priors with an atom at every point, and in exponential families for priors that charge every neighbourhood (`charges-seen`).  Open: that a named continuous prior, such as a Gaussian, does |
 | (A2), (A4): a global optimum of the loss gives the true posterior | open; needs the equality case of Gibbs' inequality and a model of the loss |
 | Corollary 3: sizes 1 and M in place of 1 and 2 | done: one size M ≥ 2 is enough, and size 1 is not needed (`smaller-size`, `one-size` in `Stats.Pairs.Corollaries`).  In general form it is `one-size` (`UAT.Exchange.SizeCriterion`): where common data can be removed, size M gives every smaller size |
-| Corollary 3: two optimal embedders are in one affine class | done for a minimal family: t* is affine in each, and the first embedder is affine in the second if its matrix has a left inverse (`same-class`) |
+| Corollary 3: two optimal embedders are in one affine class | done for a minimal family: t* is affine in each, and the first embedder is affine in the second if its matrix has a left inverse (`same-class`), so only if it has at most as many outputs as t* |
 | Corollary 2, "only if" (Koopman–Pitman–Darmois) | out of reach, see below |
 | Remark 4, approximate sufficiency | open, (b) below |
 | nuisance parameters integrated out, or profiled | done: for two data sets (`Nuisance*`), for updatable embeddings such as pools (`Heads`), and from one training size of the joint posterior (`Stats.Join`) |
@@ -87,6 +87,14 @@ two elements.  That holds if the embeddings form a submonoid, for every maximum,
 joined to it.  Possible next there: the character theorem (for independent data the likelihood ratios are characters of the monoid), and that a mean pool cannot learn a maximum.
 
 **Nuisance parameters: done in `qbs`**, 2026-12-26, next section.
+
+**The hypotheses of the PAIRS theorem, weakened** (planned 2026-12-26, all in `agda-nn`; details in its `UAT.md`, "Next steps", 0 (e)–(g)).
+
+| Item | Theorem | State |
+|---|---|---|
+| 90 | *No continuity.*  Sufficient at 2 ⇒ sufficient at every N, from a box in the embeddings and joined data only (`box-sufficient`).  Now `ContinuousOn` asks t_ω to determine every coordinate of t*, also one the likelihood does not depend on, so families that are not minimal are covered only in part.  The affine form keeps the hypothesis | the abstract version type-checks, in a scratch file; to do: `src/`, then `Stats.Pairs.Theorem` and the corollaries |
+| 91 | *A nuisance integrated out.*  The same for every posterior with a minimal sufficient sum, so for the marginal posterior of θ.  `Stats.Pairs.Theorem` has independent data and no nuisance; `Stats.Join` needs the joint posterior | the abstract version type-checks too; to do: the statement for the marginal posteriors of `Inference/NuisanceStatements`, and an example |
+| 92 | *More outputs than the data have dimensions.*  If the sums of m embeddings contain a box, sufficiency at 2m gives every N.  For l outputs and data of dimension p this needs l ≤ m p, for a smooth or ReLU embedder.  So it says how large the training sets must be: for a Gaussian in the plane with unknown mean and covariance l = 5, p = 2, m = 3, sets of 6 | by hand; to do: `box-sufficient` for m-tuples as data |
 
 **After that: (b) nearly sufficient at 2 ⇒ nearly sufficient at N.**  Needs a stability version of Cauchy's equation on a box (Hyers–Ulam), for `agda-reals`.
 

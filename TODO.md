@@ -11,6 +11,7 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 
 **Next: a grid of parameter points for Lipschitz log densities, item 87** (`plans/ExpFam.md`, "How large must the embedding be?"): an explicit embedding size k, from the smoothness in the parameters.
 Then a deep set with k outputs, item 88, in `agda-nn`.
+Proposed to come first: weaker hypotheses for the PAIRS theorem, items 90–92, in `agda-nn` (`plans/ExpFam.md`, "What is left of the paper"): no continuity, a nuisance integrated out, and embeddings of larger dimension than the data.
 After that, or in between: an unknown function as the nuisance, `Inference/HeadsFunction` (`plans/ExpFam.md`, "How much of the quasi-Borel category is used").
 What an embedding is sufficient for, by what its head learns: done (`Inference/Heads*`). Which training sizes are enough: done in `agda-nn` (`UAT.Exchange.Size*`) and the two halves are joined there (`Stats.Join`).
 How large the embedding must be for a given tolerance: items 83–86 are done (`Inference/EmbeddingSize`, `reals/QBS/Reals/EmbeddingSize`).
