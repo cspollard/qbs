@@ -90,7 +90,7 @@ covariance matrices and Gaussian vectors.  Item numbers continue plan 03 (last: 
   matrix Cov(Xᵢ, Xⱼ) = E XᵢXⱼ − E Xᵢ E Xⱼ (products integrable by 2|xy| ≤ x² + y²); symmetry, Cov(Xᵢ, Xᵢ) = Var Xᵢ;
   Var(Σ Xᵢ) ≃ Σᵢⱼ Cov(Xᵢ, Xⱼ); independent coordinates ⇒ diagonal covariance; the affine rule
   mean(AX + b) ≃ A mean + b and Cov(AX + b) ≃ A Cov(X) Aᵀ.
-- 53 `Inference/GaussVector` [done] (needs 43, 52): N(0, Iₙ) as `gaussR^{⊗n}` on RQⁿ with coordinates `idT ∘ projᵢ`; mean 0,
+- 53 `Inference/GaussVector` [done; the statements for any iid coordinates are in `Inference/IIDVector`] (needs 43, 52): N(0, Iₙ) as `gaussR^{⊗n}` on RQⁿ with coordinates `idT ∘ projᵢ`; mean 0,
   covariance I, E‖X‖² ≃ n; N(μ, AAᵀ) as the random vector AZ + μ, mean μ and covariance AAᵀ.
 - 54 `Inference/MultiSample` [done] (needs 46, 52): iid random vectors; the sample mean vector is unbiased and the sample
   covariance matrix (division-free, as in `Estimator`) is unbiased.

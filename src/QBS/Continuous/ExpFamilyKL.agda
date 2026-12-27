@@ -319,6 +319,11 @@ module ExpFamilyKL (lem₁ : LEM₁) where
       KL-expFam i = ≃∞-trans {KL P₂ density i} {ι∞ (Ex P₁ exponent Int-exponent)}
         (KL-exponent i Int-exponent) (ι∞-cong Ex-exponent)
 
+      -- the same for a computed value v: users of this need not compare signed values that come out of this module with
+      -- ones they write, which is expensive (`ExpFamilyKLOne`)
+      KL-value : (v : Sg) → (A₂ +S (-S A₁)) +S (-S D) ≃ v → (i : KLInt P₂ density) → KL P₂ density i ≃∞ ι∞ v
+      KL-value v e i = ≃∞-trans {KL P₂ density i} {ι∞ ((A₂ +S (-S A₁)) +S (-S D))} {ι∞ v} (KL-expFam i) (ι∞-cong e)
+
       convex-A : A₁ +S D ≤S A₂
       convex-A = 0≤-sub (A₁ +S D) A₂ (≤S-resp {0S} {0S} {(A₂ +S (-S A₁)) +S (-S D)} {A₂ +S (-S (A₁ +S D))}
           (Bounded.≃-refl A {0S}) (sub-sub A₂ A₁ D) nonneg)

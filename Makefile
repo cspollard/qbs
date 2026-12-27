@@ -33,11 +33,17 @@
 #   make -j N ...      runs N modules at once.  Modules whose interfaces are missing are checked by
 #                      their dependents' agda runs too, so run `make all-interfaces` once first if
 #                      parallel runs race on a cold _build.
+# Every Agda process is limited to 2 GB of heap (RAMLIMIT).  The modules are checked leaves of the import graph
+# first (scripts/deporder.py), so that a cold run builds one module per process.
 # Needs Agda 2.7.0.1 with the libraries `standard-library` (v2.3) and `agda-categories`
 # (v0.3.0, 02be9337) registered in ~/.agda/libraries (qbs.agda-lib depends on them).
 # Agda finds qbs.agda-lib in this directory.
 
 AGDA    ?= agda
+# No Agda process may use more than 2 GB of heap.  Every call to agda below passes the limit, and -c: the compacting
+# collector needs no second copy of the live data, which the modules that load most of the library have no room for.
+RAMLIMIT ?= 2G
+AGDA_RTS := +RTS -M$(RAMLIMIT) -c -RTS
 HOLES   ?= scripts/holes.py
 PROGDIR := _build/progress
 SRC     := src
@@ -45,7 +51,9 @@ LOGDIR  := _build/logs
 PROFDIR := profile
 FILES   := $(sort $(shell find $(SRC) -name '*.agda' -o -name '*.lagda.md'))
 MODULES := $(patsubst $(SRC)/%.lagda.md,%,$(FILES:$(SRC)/%.agda=%))
-LOGS    := $(MODULES:%=$(LOGDIR)/%.log)
+# leaves of the import graph first: a cold run then builds one module per process
+ORDERED := $(shell python3 $(dir $(HOLES))deporder.py $(SRC))
+LOGS    := $(patsubst $(SRC)/%.lagda.md,$(LOGDIR)/%.log,$(ORDERED:$(SRC)/%.agda=$(LOGDIR)/%.log))
 # the landing page of the HTML docs: a literate module, rendered by pandoc to html/index.html
 INDEX   := QBS.Index
 PANDOC  ?= pandoc
@@ -66,7 +74,7 @@ import-check:
 check:
 	@$(MAKE) --no-print-directory report MODE=strict
 check-reals:
-	@AGDA="$(AGDA)" sh scripts/check-reals.sh
+	@AGDA="$(AGDA)" AGDA_RTS="$(AGDA_RTS)" sh scripts/check-reals.sh
 progress:
 	@python3 scripts/progress-overlay.py $(SRC) $(PROGDIR)
 	@$(MAKE) --no-print-directory -C $(PROGDIR) -f $(CURDIR)/Makefile report MODE=progress SRC=src HOLES=$(CURDIR)/scripts/holes.py
@@ -79,7 +87,8 @@ html:
 	@{ echo '{-# OPTIONS --without-K #-}'; echo 'module Everything where'; \
 	   for m in $(MODULES); do echo "import $$(echo $$m | tr / .)"; done; } > build/Everything.agda
 	@cp build/Everything.agda $(PROGDIR)/build/Everything.agda
-	@cd $(PROGDIR) && $(AGDA) -i build --html --html-highlight=auto --html-dir=$(CURDIR)/html build/Everything.agda
+	@cd $(PROGDIR) && for f in $$(python3 $(CURDIR)/scripts/deporder.py src); do $(AGDA) $(AGDA_RTS) $$f >/dev/null || exit 1; done
+	@cd $(PROGDIR) && $(AGDA) $(AGDA_RTS) -i build --html --html-highlight=auto --html-dir=$(CURDIR)/html build/Everything.agda
 	@mv html/$(INDEX).md build/$(INDEX).md
 	@$(PANDOC) --standalone -f markdown -t html5 --metadata pagetitle="Quasi-Borel spaces in Agda" \
 	  --css Agda.css --css index.css -o html/$(INDEX).html build/$(INDEX).md
@@ -96,7 +105,7 @@ serve:
 define check-module
 @mkdir -p $(dir $@)
 @echo "agda $<"
-@$(AGDA) $< 2>&1 | grep -v Checking > $@ || true
+@$(AGDA) $(AGDA_RTS) $< 2>&1 | grep -v Checking > $@ || true
 endef
 
 $(LOGDIR)/%.log: $(SRC)/%.agda $(FILES)
@@ -106,7 +115,7 @@ $(LOGDIR)/%.log: $(SRC)/%.lagda.md $(FILES)
 	$(check-module)
 
 all-interfaces:
-	@for f in $(FILES); do $(AGDA) $$f >/dev/null 2>&1 || true; done
+	@for f in $(ORDERED); do $(AGDA) $(AGDA_RTS) $$f >/dev/null 2>&1 || true; done
 
 # Read the logs and apply the strict/progress policy.
 report: $(LOGS)
@@ -143,14 +152,14 @@ PROFMODES := modules definitions internal
 # killed after LIMIT seconds (then SLOW; its dependents are skipped).  Resumable; see the script.
 LIMIT ?= 120
 profile-tree:
-	python3 scripts/profile-tree.py --limit $(LIMIT) --agda $(AGDA) --out $(PROFDIR) --jobs $(or $(JOBS),1)
+	python3 scripts/profile-tree.py --limit $(LIMIT) --agda $(AGDA) --heap $(RAMLIMIT) --out $(PROFDIR) --jobs $(or $(JOBS),1)
 
 profile: clean
 	@mkdir -p $(PROFDIR)
-	@for f in $(FILES); do \
+	@for f in $(ORDERED); do \
 	  m=$${f#$(SRC)/}; m=$${m%.agda}; m=$${m%.lagda.md}; mkdir -p $(PROFDIR)/$$(dirname $$m); \
 	  echo "profile $$m"; \
-	  /usr/bin/time -p $(AGDA) --profile=modules $$f +RTS -s -RTS \
+	  /usr/bin/time -p $(AGDA) --profile=modules $$f +RTS -M$(RAMLIMIT) -c -s -RTS \
 	    > $(PROFDIR)/$$m.modules.txt 2>&1 || echo "FAILED: $$m"; \
 	done
 	@echo "slowest first: grep -H '^real' -r $(PROFDIR) | sort -k2 -n -r | head"
@@ -161,6 +170,6 @@ profile-%:
 	for mode in $(PROFMODES); do \
 	  find _build -path "*/$$p.agdai" -delete; \
 	  echo "== $$mode"; \
-	  /usr/bin/time -p $(AGDA) --profile=$$mode $$f +RTS -s -RTS 2>&1 \
+	  /usr/bin/time -p $(AGDA) --profile=$$mode $$f +RTS -M$(RAMLIMIT) -c -s -RTS 2>&1 \
 	    | tee $(PROFDIR)/$$p.$$mode.txt; \
 	done

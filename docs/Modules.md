@@ -9,7 +9,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
-| `QBS` | 230 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
+| `QBS` | 233 |  | Quasi-Borel spaces in Agda: an overview of the library, one section per area. |
 | `QBS.Index` | 149 | lem | The landing page of the HTML documentation: what the library is, how to read it, and the headline results. |
 
 ## Abstract layer
@@ -56,7 +56,8 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.ExpMomentN` | 78 | lem | Every moment of the exponential distribution through the expectation API: `E[Xⁿ] ≃ n!` under `densDist negExpH`. |
 | `QBS.Inference.ExpPushforward` | 154 | lem | The exponential distribution with scale `c` as a pushforward of Exp(1), with no new integral (item B of `plans/03`). |
 | `QBS.Inference.ExpPushforwardAgree` | 96 | lem | Validation of the dyadic scaling (`Continuous/HalfLineScale`): the pushforward Exp(c = ½) of `Inference/ExpPushforward` and the density distribution of `2 e^{−2x}` have the same integral for every non-negative test `f... |
-| `QBS.Inference.ExpRateDist` | 145 | lem | The exponential distribution with a rate λ, through the expectation API (in the style of `Inference/ExpMomentN`). |
+| `QBS.Inference.ExpRateDist` | 139 | lem | The exponential distribution with a rate λ, through the expectation API (in the style of `Inference/ExpMomentN`). |
+| `QBS.Inference.ExpRateDistRat` | 23 | lem | The exponential distribution with a positive rational rate: `Inference/ExpRateDist` at (a+1)/(b+1). |
 | `QBS.Inference.ExpRateOne` | 57 | lem | Rate 1 consistency: `ExpRateDist.expDistλ` at `l = c = 1#` agrees with the exponential distribution `ExpDist.expDist`. |
 | `QBS.Inference.Expectation` | 220 | lem | Calculating with the expectation `E-at` of a bounded signed statistic (`Inference/ExpectationResp`): * the algebra of signed tests: sum `_+T_`, negation `-T_`, scaling by a signed constant `scaleT c`, constants `const... |
 | `QBS.Inference.ExpectationExamples` | 226 | lem | Worked examples for the calculus of `E-at` (`Inference/Expectation`, `Inference/ExpectationProduct`). |
@@ -74,9 +75,9 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.GaussVar` | 93 | lem | The variance of N(μ, s²) under the measure itself (plan 03 "Information quantities"). |
 | `QBS.Inference.GaussVarAux` | 140 | lem | Generic helpers for `GaussVar` (plan 03 "Information quantities"): signed tests with a vanishing part, and push-forward of expectations. |
 | `QBS.Inference.GaussVarPt` | 188 | lem | Pointwise and N(0, s²) facts behind the variance of N(μ, s²) in `GaussVar` (plan 03 "Information quantities"), for finite s, l (s l ≈ 1) and finite μ ≥ 0. |
-| `QBS.Inference.GaussVector` | 208 | lem | Gaussian vectors: mean and covariance of iid coordinates, and their affine images (plan 05 item 53 in `plans/`). |
+| `QBS.Inference.GaussVector` | 146 | lem | Gaussian vectors: mean and covariance of iid N(0, 1) coordinates, and their affine images (plan 05 item 53 in `plans/`). |
 | `QBS.Inference.GaussVectorAlg` | 64 |  | Ring-level lemmas on the identity matrix and matrix congruences (helper for `GaussVector`; plan 05 item 53). |
-| `QBS.Inference.GaussVectorLaw` | 157 | lem | The law of a Gaussian vector as a measure on RQᵐ, with the affine rule Cov(AZ+b) = A Cov Z Aᵀ (plan 05 item 55). |
+| `QBS.Inference.GaussVectorLaw` | 159 | lem | The law of a Gaussian vector as a measure on RQᵐ, with the affine rule Cov(AZ+b) = A Cov Z Aᵀ (plan 05 item 55). |
 | `QBS.Inference.HalfNormal` | 119 | lem | The half-normal distribution, normalised by an abstract inverse of `Z = ∫₀^∞ e^{−x²/2} dλ` (so `√(π/2)` is not used). |
 | `QBS.Inference.HalfNormalMean` | 77 | lem | The mean of the half-normal distribution: `E[X] ≃ n` where `n = proj₁ Z-inv` is the normaliser (`Z · n ≈ 1`). |
 | `QBS.Inference.Heads` | 327 | lem | What an embedding is sufficient for, by what its head learns: data sets (plan 07, "What the head learns"). |
@@ -88,6 +89,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.HeadsReduce` | 148 | lem | The two ways of removing a nuisance, and the discrete neighbourhoods (plan 07, "What the head learns"). |
 | `QBS.Inference.HeadsStatements` | 258 | lem | What an embedding is sufficient for, by what its head learns: statements, as types (plan 07, "What the head learns"). |
 | `QBS.Inference.IIDLaw` | 126 | lem | Moments of sums of iid draws: E Sₙ = n m, Var Sₙ = n s (plan 05 item 46b in `plans/`). |
+| `QBS.Inference.IIDVector` | 112 | lem | The random vector of iid coordinates and its affine images (plan 05 item 53 in `plans/`; used by `Inference/GaussVector`). |
 | `QBS.Inference.MultiSample` | 116 | lem | Samples of random vectors: sample mean and covariance estimators (plan 05 item 54 in `plans/`). |
 | `QBS.Inference.MultiSampleAlg` | 148 | lem | Observations of iid random vectors, transported along their law (helper for `MultiSample`; plan 05 item 54). |
 | `QBS.Inference.MultiSampleRing` | 94 |  | Ring identities for samples of random vectors (helper for `MultiSample`; plan 05 item 54), over an abstract commutative ring (instantiated at the signed values), with the finite sums of `Analysis/SgLinAlg`. |
@@ -297,10 +299,13 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.ExpFamilyDenseAlg` | 21 |  | The ring identity of `Continuous/ExpFamilyDense`, over an abstract commutative ring. |
 | `QBS.Continuous.ExpFamilyGauss` | 484 | lem | The Gaussian exponential family at every natural parameter (plan 07, item 79): `ExpFamily.gaussFam`, T = x on the real line, base h = e^{−x²/2} dλ (`gaussBase`), for EVERY signed η. |
 | `QBS.Continuous.ExpFamilyGaussAlg` | 96 |  | The ring identities of `Continuous/ExpFamilyGauss`, over an abstract commutative ring with h + h ≈ 1. |
-| `QBS.Continuous.ExpFamilyGaussKL` | 305 | lem | KL divergences in the Gaussian exponential family (`Continuous/ExpFamilyGauss`; plan 07, item 79): KL(P_{η₁} ‖ P_{η₂}) = (η₂ − η₁)²/2 (`KL-gauss`, with its density `density-gauss`), for every pair of signed η. |
+| `QBS.Continuous.ExpFamilyGaussFin` | 195 | lem | The Gaussian exponential family with a statistic that is finite at every point (for `Continuous/ExpFamilyGaussKL`). |
+| `QBS.Continuous.ExpFamilyGaussKL` | 100 | lem | KL divergences in the Gaussian exponential family (`Continuous/ExpFamilyGauss`; plan 07, item 79): KL(P_{η₁} ‖ P_{η₂}) = (η₂ − η₁)²/2 (`KL-gauss`, with its density `density-gauss`), for every pair of signed η. |
 | `QBS.Continuous.ExpFamilyGaussTr` | 251 | lem | Translations of the real line `RQ` by a signed value (helper for `Continuous/ExpFamilyGauss`). |
-| `QBS.Continuous.ExpFamilyKL` | 331 | lem | KL divergence inside an exponential family, and convexity of the log-partition (plan 07, item 61). |
+| `QBS.Continuous.ExpFamilyKL` | 336 | lem | KL divergence inside an exponential family, and convexity of the log-partition (plan 07, item 61). |
 | `QBS.Continuous.ExpFamilyKLAlg` | 120 |  | Ring algebra for the KL divergence inside an exponential family (plan 07, item 61; used by `Continuous/ExpFamilyKL`). |
+| `QBS.Continuous.ExpFamilyKLOne` | 69 | lem | KL divergences in an exponential family with one statistic and A(η) = η²/2 + z (for `Continuous/ExpFamilyGaussKL`). |
+| `QBS.Continuous.ExpFamilyKLOneAlg` | 79 | lem | The algebra of `Continuous/ExpFamilyKLOne`, over variable signed values: for A(η) = η²/2 + z and a mean e ≃ η₁, A(η₂) − A(η₁) − (η₂ − η₁) e = (η₂ − η₁)²/2 (`Half.one-alg`; the right side is `half-square`). |
 | `QBS.Continuous.ExpFamilyPoly` | 142 | lem | Polynomial exponential families on [0,1] (plan 07, item 66 (b), first half): p_η ∝ exp(η₁x + … + η_k x^k) against the uniform law. |
 | `QBS.Continuous.ExpFamilyPost` | 251 | lem | Continuous conjugate updating and Bayesian sufficiency: a conjugate prior times an exponential-family likelihood is again conjugate. |
 | `QBS.Continuous.ExpFamilyPostAlg` | 73 |  | Ring algebra of conjugate exponents (used by `Continuous/ExpFamilyPost`), over any commutative ring R (used at `Signed.signedRing`, the values of the natural-parameter and log-partition tests at a point): * `·-cong`, ... |

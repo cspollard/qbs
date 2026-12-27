@@ -450,7 +450,7 @@ densities, not moved code.
 | 66 (a) | `Continuous/ExpSieve` | KL ≤ ε for normalised densities e^{f}, e^{g} with f − g ≤ ε; \|log Z_f − log Z_g\| ≤ ε; KL ≤ 2ε before normalisation |
 | 66 (b) | `Continuous/ExpFamilyBdd`, `ExpFamilyPoly` | every η has a member when the statistics are bounded; x, …, x^k against the uniform law, its moments 1/(j+2), and 62 with no side conditions |
 | 66 (b) | `Continuous/ExpFamilyDense` | \|f − p\| ≤ ε gives KL(q·h ‖ P_η) ≤ 2ε; KL limits of members, assuming `PolyApprox f` |
-| 79 | `Continuous/ExpFamilyGauss`, `ExpFamilyGaussKL`, `Inference/GaussExpFamily` | at every η: Z(η) = e^{η²/2} Z(0), P_η = N(η, 1), E_η[x] = η, KL(P_{η₁} ‖ P_{η₂}) = (η₂ − η₁)²/2 |
+| 79 | `Continuous/ExpFamilyGauss`, `ExpFamilyGaussFin`, `ExpFamilyKLOne`, `ExpFamilyGaussKL`, `Inference/GaussExpFamily` | at every η: Z(η) = e^{η²/2} Z(0), P_η = N(η, 1), E_η[x] = η, KL(P_{η₁} ‖ P_{η₂}) = (η₂ − η₁)²/2 |
 | 66 (b) | `reals/QBS/Reals/ExpFamilyDensity`, `Weierstrass`, `DyadicWeierstrass`, `Continuous/UnitPoint`, `UniformTest` | `PolyApprox f` for uniformly continuous f, so for every m some member has KL(e^{f}·U ‖ P_η) ≤ ½ᵐ |
 | 81, `reals/QBS/Reals/SignedInstance` and | `Continuous/SignedOrderTotal`, `SignedLattice`, `SignedField`, `Analysis/StrictFromTotal` | `Sg` has a total order, a strict order as in a Heyting field, maxima and minima, inverses, and the Archimedean property |
 | 80 | `Continuous/ExpFamilyRate` | for every cut 0 < λ < ∞: Z(−λ) = 1/λ, and P_{−λ} has density λ e^{−λx} |

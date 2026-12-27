@@ -8,12 +8,19 @@ if [ ! -f lib/agda-reals/agda-reals.agda-lib ]; then
   exit 1
 fi
 cd reals || exit 1
+# No Agda process may use more than 2 GB of heap.
+AGDA_RTS=${AGDA_RTS:-+RTS -M2G -c -RTS}
+order() { python3 ../scripts/deporder.py --for . ../src ../lib/agda-reals/src; }
+# What reals/ imports from agda-reals and src/, leaves first, so that no process builds more than one module.
+for f in $(order | grep '^\.\./'); do
+  "${AGDA:-agda}" $AGDA_RTS "$f" >/dev/null || { echo "failed: $f" >&2; exit 1; }
+done
 fails=0
 count=0
-for f in $(find QBS -name '*.agda' | sort); do
+for f in $(order | grep '^\./' | sed 's|^\./||'); do
   echo "agda reals/$f"
   count=$((count + 1))
-  out=$("${AGDA:-agda}" "$f" 2>&1)
+  out=$("${AGDA:-agda}" $AGDA_RTS "$f" 2>&1)
   status=$?
   out=$(printf '%s\n' "$out" | grep -v Checking)
   if [ "$status" -ne 0 ] || [ -n "$out" ]; then

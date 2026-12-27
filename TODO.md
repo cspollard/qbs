@@ -121,7 +121,7 @@ cold in 55 s.
 - *Implicit arguments left to unification* for rationals and signed values: give them explicitly. Fields written as `lemma _ f` unify metas against the unfolded field type (GBs of memory): write one bridge lemma per field at the unfolded form (`SFiniteStat`: 404 s → 126 s).
 - *Local names for large terms* (`wmOf p`, `g (wmOf p)` in `SFinite.∫ᴹ-join`) took over five minutes; give each local a type signature or split into named lemmas. `scripts/longdecls.baseline` lists 38 known long declarations; `make longcheck` fails on any new one.
 - *Ring identities over concrete cut semirings* are slow; solve them over an abstract semiring and relate by `refl` lemmas (`SignedVarAlg`: 82 s → 9.6 s).
-- Wall time under load misleads: use user time and `+RTS -M3G`. Method for a slow module: truncate the file and time each prefix, replace a body by `?`, then compare the same statement at an opaque object vs the real one.
+- Wall time under load misleads: use user time and `+RTS -M2G`. Method for a slow module: truncate the file and time each prefix, replace a body by `?`, then compare the same statement at an opaque object vs the real one.
 
 **Baseline (2026-10-25, cold `_build`, `make profile-tree`).** 117 modules, 998 s summed. The ten slowest were `SFiniteCommute` (never finished, now 16 s), `SFiniteMonad`, `SFiniteStrong`, `JParam`, `JSum`, `Continuous.ProbInstance`, `Model.StatInstance`, `Lebesgue`, `Tonelli`, `Model.ProbInstance`; everything else was under 25 s. Raw output is not committed; `profile/summary.md` has the table.
 

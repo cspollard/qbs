@@ -92,7 +92,8 @@ continuous stack) > `Continuous.SFinite` (s-finite files) > leaf `Example/*`, `C
 
 What is on record:
 
-- A cold `make check` on 2026-11-05 took 29 minutes (322 modules, 1.9 GB peak). The library now has 449 modules.
+- A cold `make check` on 2026-11-05 took 29 minutes (322 modules, 1.9 GB peak). The library now has 454 modules;
+  cold on 2026-12-26 it took 49 minutes (449 modules), one process per module, each under a 2 GB heap cap.
   `make -j N` helps, and warm rebuilds only recheck what changed.
 - The last per-module baseline is from 2026-10-25 (`make profile-tree`, see `TODO.md`, "Compile time"): 117 modules,
   about 17 minutes of summed cold time.

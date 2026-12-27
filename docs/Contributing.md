@@ -162,8 +162,15 @@ unfolding is never needed) rather than repeating it.
 | `make check-reals` | after changes to `reals/`, or to anything in `src/` that it imports |
 | `make check` | rarely; a cold run of every module takes a long time |
 
+No Agda process may use more than 2 GB of heap.  The Makefile, `scripts/check-reals.sh`, `scripts/profile-tree.py` and
+`scripts/agda-locked` pass the limit; pass `+RTS -M2G -c -RTS` whenever you call `agda` yourself.  A module that runs out
+must be restructured or split, not given more.  `-c` is the compacting collector, which needs no second copy of the live
+data.  A frequent cause is a written signed value (such as `(A₂ +S (-S A₁)) +S (-S D)`) compared
+with one that comes out of a parameterised module: state a lemma inside that module for a variable `v` with
+`… ≃ v` as a premise (`ExpFamilyKL.Members.KL-value`), and use that.
+
 Work module by module: check the modules you touched, not the whole library.  To time a module, delete its
-interface (`_build/2.7.0.1/agda/src/QBS/…/X.agdai`) and run `/usr/bin/time -l agda +RTS -M3G -RTS src/QBS/…/X.agda`
+interface (`_build/2.7.0.1/agda/src/QBS/…/X.agdai`) and run `/usr/bin/time -l agda +RTS -M2G -c -RTS src/QBS/…/X.agda`
 with its dependencies already built; `make profile-QBS.X.Y` gives a per-definition profile.  Record the time and memory
 of new modules in the plan's outcome paragraph.  A change to a widely imported module (`Core`, `Omega`, `LowerReals`,
 `SFinite`) rebuilds much of the library, even for a comment; batch such edits ([Architecture.md](Architecture.md),

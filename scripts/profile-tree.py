@@ -5,7 +5,7 @@ A module that exceeds the limit is killed and recorded as SLOW; everything that 
 skipped (its interface cannot be built).  Dependencies are always checked before their dependents, so
 each run checks exactly one module against cached interfaces.
 
-  scripts/profile-tree.py [--limit SECONDS] [--agda CMD] [--out DIR] [--jobs N]
+  scripts/profile-tree.py [--limit SECONDS] [--agda CMD] [--heap SIZE] [--out DIR] [--jobs N]
 
 Writes DIR/tree.tsv (module, depth, status, seconds) and DIR/<Module>.txt (Agda `--profile=modules` output).
 Resumable: modules already `ok` in tree.tsv are not re-run.  Delete tree.tsv / _build for a cold run.
@@ -19,6 +19,7 @@ import literate
 ap = argparse.ArgumentParser()
 ap.add_argument('--limit', type=int, default=120)
 ap.add_argument('--agda', default='agda')
+ap.add_argument('--heap', default='2G')
 ap.add_argument('--out', default='profile')
 ap.add_argument('--jobs', type=int, default=1)
 a = ap.parse_args()
@@ -59,7 +60,7 @@ def run(m):
     out = os.path.join(a.out, m + '.txt')
     t0 = time.time()
     with open(out, 'w') as fh:
-        pr = subprocess.Popen([a.agda, '--profile=modules', mods[m], '+RTS', '-s', '-RTS'],
+        pr = subprocess.Popen([a.agda, '--profile=modules', mods[m], '+RTS', '-M' + a.heap, '-c', '-s', '-RTS'],
                               stdout=fh, stderr=subprocess.STDOUT, start_new_session=True)
         try:
             rc = pr.wait(timeout=a.limit)

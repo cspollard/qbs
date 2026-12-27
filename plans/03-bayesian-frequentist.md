@@ -749,7 +749,8 @@ Density item 7, scaling part: the exponential with a rate (2026-11-02, done for 
   - `Inference/ExpRateDist`: `expDistλ`, `rate-moment n : E[Xⁿ]·λⁿ ≃ n!`, `mean-rate`, `second-rate`, and
     `var-rate : Var·λ² ≃ 1`.
 - **Timings** (mine, at load ≈ 6): ExpRate 4.9 s, ExpRateSigned 3.0 s, HalfLineRate 6.4 s, ExpRateInt 8.6 s,
-  ExpRateMoment 11.0 s (1.3 GB), ExpRateDist 13.9 s (2.1 GB, the largest memory of any recent module).
+  ExpRateMoment 11.0 s (1.3 GB), ExpRateDist 13.9 s (2.1 GB, the largest memory of any recent module; since split, with `DistRat` in
+  `Inference/ExpRateDistRat`, to stay under the 2 GB cap).
 - **Performance lessons:** a single `refl` first took 33 s.  It was fixed by making the scaled functions plain
   definitions (`AlgRate.Fn`) that the tests use syntactically, and by passing the implicit arguments of `P-*`
   explicitly.  Proving the variance algebra on concrete cuts exhausted a 3 GB heap, so it moved to an abstract module.

@@ -8,8 +8,7 @@
 --   * `E-atᴵ-powλD n : E[Xⁿ] ≃ cⁿ n!`, and rescaled `rate-moment n : E[Xⁿ] · λⁿ ≃ n!`;
 --   * the mean `E[X] · λ ≃ 1`, the second moment `E[X²] · λ² ≃ 2` and the variance `Var · λ² ≃ 1`
 --     (`mean-rate`, `second-rate`, `var-rate`, with `Var = E[X²] − (E X)²` as in `Inference/ExpDistVar`).
--- Positive rationals: `Continuous/ExpRateMoment.Rat` gives the data `(l, c, μ, ν)` for (a+1)/(b+1), with no relation between
--- a and b (`DistRat`); in particular every positive integer a+1 = (a+1)/1 is covered (`DistRat a 0`).
+-- The rates (a+1)/(b+1) are in `Inference/ExpRateDistRat`.
 module QBS.Inference.ExpRateDist where
 
 open import Data.Nat.Base using (ℕ; zero; suc)
@@ -42,12 +41,12 @@ import QBS.Inference.ExpectationInt as EI
 
 module ExpRateDist (lem₁ : LEM₁) where
   open TailFTC lem₁ using (A; R)
-  open OmegaSemiring A using (_≈_; _≤_; 0#; 1#; _+_; _*_; refl; sym; trans; +-cong; *-cong; *-comm; *-assoc; *-identityʳ; +-identityˡ; +-identityʳ; ≤-trans; ≤-reflexive)
+  open OmegaSemiring A using (_≈_; _≤_; 0#; 1#; _+_; _*_; refl; sym; trans; +-cong; *-cong; *-comm; *-assoc; *-identityʳ; +-identityˡ; ≤-trans)
   open OmegaSemiring A using () renaming (Carrier to ∣A∣)
   open Exp A using (natE)
   open AlgP A R using (pw)
   open NegExp (lemOf lem₁) using (negExp)
-  open Bounded A using (Bnd; finite; _≃_; mk≃; _−_[_,_]; ≃-trans; _+S_; _*S_; -S_; ι; +S-cong; -S-cong; *S-cong; *S-congˡ)
+  open Bounded A using (Bnd; finite; _≃_; mk≃; _−_[_,_]; ≃-trans; _+S_; _*S_; -S_; ι; *S-congˡ)
   open SubSemiring using (Is-resp; Is-0; Is-1; Is-+; Is-*)
   open AlgRate A R using (module Sc)
   open Weights (lemOf lem₁) using (WQ; constW)
@@ -57,7 +56,7 @@ module ExpRateDist (lem₁ : LEM₁) where
   open DensityDist lem₁ using (densDist)
   open HalfLineMomentFact lem₁ using (fact; fact-1)
   open HalfLineRate lem₁ using (negExpRH; pwRH; scaleH; ∫-scaleH)
-  open ExpRateMoment lem₁ using (module Mom; module Rat)
+  open ExpRateMoment lem₁ using (module Mom)
   open DensityExpectation lem₁ using (E-atᴵ-dens; densI; zero-integral)
   open ExpMomentN lem₁ using (powH; natB; factB)
   open EI.ExpectationInt lem₁ using (ITest; E-atᴵ)
@@ -66,7 +65,7 @@ module ExpRateDist (lem₁ : LEM₁) where
 
   module Dist (l c : ∣A∣) (μ ν : ℕ) (lc : l * c ≈ 1#) (lμ : l ≤ natE (suc μ)) (cν : c ≤ natE (suc ν)) where
     module M = Mom l c μ ν lc lμ cν
-    open Sc l c lc using (l-step; pw-lc; rate-eq)
+    open Sc l c lc using (l-step; rate-eq)
     open AlgSigned A R l c lc using (var-gen)
 
     -- the density `λ e^{−λx}`
@@ -137,8 +136,3 @@ module ExpRateDist (lem₁ : LEM₁) where
       ≃ (1# − 0# [ Is-1 finite , Is-0 finite ])
     var-rate = var-gen (fact 1) (fact 2) (vB 1) (vB 2) (plB 2) (E-atᴵ expDistλ (powλD 1)) (E-atᴵ expDistλ (powλD 2))
       (E-atᴵ-powλD 1) (E-atᴵ-powλD 2) fact-1 fact-2
-
-  -- the rate (a+1)/(b+1), for all a and b
-  module DistRat (a b : ℕ) where
-    open Rat a b using (ratL; ratC; ratLC; ratLμ; ratCν)
-    open Dist ratL ratC a b ratLC ratLμ ratCν public

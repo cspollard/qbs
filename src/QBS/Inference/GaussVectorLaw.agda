@@ -37,6 +37,7 @@ open import QBS.Continuous.ProdBridge using (module ProdBridge)
 open import QBS.Continuous.RandomVector using (module RandomVector)
 open import QBS.Continuous.RealAffine using (module RealAffine)
 open import QBS.Inference.GaussVector using (module GaussVector)
+open import QBS.Inference.IIDVector using (module IIDVector)
 open import QBS.Inference.GaussVectorAlg using (module GaussVectorAlg)
 open import QBS.Inference.IIDLaw using (module IIDLaw)
 open import QBS.Continuous.RandomVectorLaw using (module RandomVectorLaw)
@@ -59,7 +60,8 @@ module GaussVectorLaw (lem₁ : LEM₁) where
   open RandomVectorLaw lem₁ using (RV-≐; mean-≐; cov-≐; RV-law; mean-law; cov-law)
   open RealAffine lem₁ using (RQⁿ; affRH; idT-affRH; zero-id)
   open IIDLaw lem₁ using (obs)
-  open GaussVector lem₁ using (Nⁿ; std-iid; std-mean; std-cov; RV-iid; gaussV-mean; gaussV-cov; γ; γ-mass; γ-i; γ-j; γ-em; γ-es)
+  open IIDVector lem₁ using (RV-iid)
+  open GaussVector lem₁ using (Nⁿ; std-iid; std-mean; std-cov; gaussV-mean; gaussV-cov; γ; γ-mass; γ-i; γ-j; γ-em; γ-es)
   open QBS
   open Hom
 
