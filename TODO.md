@@ -11,11 +11,12 @@ Build targets in brief: `make check` (strict, every module), `make progress` (sk
 
 **Next: a grid of parameter points for Lipschitz log densities, item 87** (`plans/ExpFam.md`, "How large must the embedding be?"): an explicit embedding size k, from the smoothness in the parameters.
 Then a deep set with k outputs, item 88, in `agda-nn`.
-Proposed to come first: the PAIRS theorem in more generality, items 90–95, in `agda-nn` (`plans/ExpFam.md`, "What is left of the paper"), in this order: no continuity (90, done), embeddings of larger dimension than the data (92, done), a nuisance integrated out (91, done on a branch), a nuisance profiled out (93), both for pools in any commutative monoid (94), and which monoids can occur (95).
+With it, on the same grid: histograms of independent data as an approximating exponential family, items 96–98 (`plans/ExpFam.md`, "Histograms"): KL ≤ N² L² k^{−2/d} for k bins, N L² k^{−2/d} on average, and how fast that is next to Barron–Sheu bases and learned (PAIRS) embeddings.
+Proposed to come first: the PAIRS theorem in more generality, items 90–95, in `agda-nn` (`plans/ExpFam.md`, "What is left of the paper"), in this order: no continuity (90, done), embeddings of larger dimension than the data (92, done), a nuisance integrated out (91, done), a nuisance profiled out (93, done), both for pools in any commutative monoid (94, done), and which monoids can occur (95).
 After that, or in between: an unknown function as the nuisance, `Inference/HeadsFunction` (`plans/ExpFam.md`, "How much of the quasi-Borel category is used").
 What an embedding is sufficient for, by what its head learns: done (`Inference/Heads*`). Which training sizes are enough: done in `agda-nn` (`UAT.Exchange.Size*`) and the two halves are joined there (`Stats.Join`).
 How large the embedding must be for a given tolerance: items 83–86 are done (`Inference/EmbeddingSize`, `reals/QBS/Reals/EmbeddingSize`).
-PAIRS for pooling in any commutative monoid: done in `agda-nn` (`UAT.Exchange`) for a posterior that respects adding data; with a nuisance, item 94.
+PAIRS for pooling in any commutative monoid: done in `agda-nn` (`UAT.Exchange`) for a posterior that respects adding data; with a nuisance, `Stats.NuisanceHead` there.
 Large networks are nearly sufficient: done there for every continuous activation that is no polynomial (`Stats.Pairs.Universal`). In `qbs`, a small step: move the Cauchy completeness of the signed values from `agda-nn` (`Stats.Complete`) to `reals/`.
 
 **First, refresh the upstream dependencies**: they may have changed substantially since these plans were written. What to look at is in `OtherLibrariesPlan.md`, "Refreshing the dependencies".
