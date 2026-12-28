@@ -178,6 +178,7 @@ Modules that use `agda-reals`, checked by `make check-reals`; `qbs` does not dep
 - `QBS.Reals.Weierstrass`: `weierstrass` — the same at the signed values, stated in terms of `qbs` only.
 - `QBS.Reals.ExpFamilyDensity`: `poly-approx`, `kl-dense`, `kl-dense-moments` (submodule `Density′`) — if `f` is a finite signed test on `[0, 1]`, uniformly continuous, and `e^f` has mass 1 against the uniform law, then for every `m` some member of a polynomial family has `KL (e^f·U ‖ P_η) ≤ ½ᵐ`. In `kl-dense-moments` the member is any one with the first `k` moments of `e^f·U`; that one exists is not claimed.
 - `QBS.Reals.EmbeddingSize`: `isNaturalExp`, `cosh-square` — `e^s` on the signed values is a natural exponential of `agda-reals`, and `cosh²(e) ≤ e^{e²}`; `quadratic-KL-sq`, `separated-posterior-sq`, `cover-sufficient-sq` — the bounds of `QBS.Inference.EmbeddingSize` with `c = e²`: KL at most `e²`, `(Nε)²` and `(2Nε)²`.
+- `QBS.Reals.Grid`: `HeadKL`, `head-kl`, `grid-posterior-sq`, `histogram-posterior-sq` — with `(1 + m)ᵈ` outputs and `h = 1/(1 + m)`, KL at most `(N L h)²` for every `N`, for log densities `L`-Lipschitz in `d` coordinates of the parameters, or of the data.
 
 ### `QBS.Continuous.Monad`, `QBS.Continuous.ProbInstance`, `QBS.Continuous.SubProb`, `QBS.Continuous.RealModel`
 - `Continuous` (`Monad`) — `module Continuous A lem K` (value semiring, `lem`, measure class such as `Integration.probClass`): the probability monad: `Pre`, `mk`, `∫`, `joinPre`, `∫-join`.
@@ -606,6 +607,15 @@ bounded, such as `x`, `x²` or `log x`. Every module below takes the parameter `
 - `cover-sufficient`, `choice-separated` (`EmbeddingSize`) — `k` points that `ε`-cover the parameters: data sets with equal pools of the log densities at the points have posteriors within the bound at `e = 2Nε`; if a near point can be chosen measurably (a **hypothesis**), these log densities are a separated approximation.
 - `1+≤expW`, `expW-inverse` (`ExpWeightLower`) — `1 + s ≤ e^s` and `e^s e^{−s} ≈ 1` for signed `s`.
 - `FinT-sumT`, `atSg-sumT`, `Σ-mono-≤`, `Σ-single`, `KLBound-resp`, `KLWithin-shift` (`EmbeddingSizeAux`); `cosh-mono`, `am-gm`, `product-bound` (`ExpSieveQuadAlg`) — sums, a constant shift of a log-likelihood, and the algebra of Kantorovich's inequality.
+
+### Embeddings from a grid: `QBS.Inference.GridStatements`, `QBS.Inference.GridCells`, `QBS.Inference.GridMeasurable`, `QBS.Inference.Grid`
+- `Represents`, `Indicators`, `FlatΘ`, `FlatD`, `Mesh`, `InCube`, `Fine`, `LipschitzΘ`, `LipschitzD`, `SeparatedWith` (`GridStatements`) — cells and their points, indicators, log densities that vary little in a cell; the grid of the cube; `k` outputs with error `ε`.
+- `has-points`, `idx`, `idx-spec`, `idx-close`, `mesh-nonneg`, `grid-cells` (`GridCells`) — a point in each cell that is not empty; the index of a value in `[0, 1]`; the `(1 + m)ᵈ` cells of the cube, in which all coordinates are within `h`.
+- `idx-borel`, `indicator`, `indicators`, `grid-measurable` (`GridMeasurable`) — for measurable coordinates the cells have measurable indicators.
+- `cell-separated`, `grid-separated` (`Grid`) — the log densities at one parameter in each cell; on the grid, `(1 + m)ᵈ` outputs have error `L h`, for `d` the number of coordinates of the parameters.
+- `histogram-separated`, `grid-histogram` (`Grid`) — the indicator of the cell of the datum, whose pool is a histogram; the same error, for `d` the number of coordinates of the data.
+- `fine-enough` (`Grid`) — every `ε > 0` is reached by some `m`.
+- `le-borel`, `any-borel`, `all-borel` (`GridBorelAux`) — the points where one measurable value is at most another; finite unions and intersections.
 
 ### Random vectors: `QBS.Continuous.RandomVector`, `QBS.Continuous.RandomVectorAff`, `QBS.Continuous.RandomVectorLaw`
 - `RV n X` — `n` signed tests with finite second moments on a probability `P`; `meanV`, `covM` — the mean vector and the covariance matrix over the signed ring.

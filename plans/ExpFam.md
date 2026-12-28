@@ -6,7 +6,7 @@ split off from `agda-MLIR` on 2026-12-24.  [OtherLibrariesPlan.md](../OtherLibra
 has the planned chain of libraries, `agda-logic` < `agda-reals` < `qbs` < `agda-nn` < `agda-mlir`, and what moves where.
 
 **Status (2026-12-26):** every numbered item of this plan that belongs in `qbs` is done: 56–62, 65, 66 and 79–82.  So are nuisance parameters and what a head learns (sections below);
-Of "How large must the embedding be?", items 83–86 are done, 87 (the grid) is next, and 88 and 89 are planned.  `Inference/HeadsFunction` is planned.  The density theorem of 66 (b)
+Of "How large must the embedding be?", items 83–86 are done, so are 87 (the grid) and the worst-case bound of 96 (histograms), on 2026-12-27; 88 and 89 are planned.  `Inference/HeadsFunction` is planned.  The density theorem of 66 (b)
 no longer assumes polynomial approximation: `agda-reals` 712c155 has Bernstein's theorem ([request](request-agda-reals.md), implemented there), and the library `reals/` applies it.
 Item 63 is done in `agda-reals`.  Item 64 and the PAIRS theorem are done in `agda-nn`.  Item numbers are fixed, since headers and other plans cite them.
 Numbers 67–78 are plan 08's, so new items here start at 79.
@@ -270,7 +270,7 @@ For given N and δ: choose k from ε_k, then the embedder with H ε_φ ≈ ε_k,
 
 These are the predicted rates: 1/k, 1/k², exponential.  For KL ≤ 0.01 the worst-case bound asks for ε ≤ 0.14/N; at N = 1000 that is met at k = 24 with Chebyshev points, and k = 16 just fails it.
 
-**Order of work.**  (Items 83–86 were done on 2026-12-26; 87 is next.)
+**Order of work.**  (Items 83–86 were done on 2026-12-26, 87 and the bound of 96 on 2026-12-27; next are 88, 97 and the family of 96.)
 
 | Item | Theorem | Where | State |
 |---|---|---|---|
@@ -278,10 +278,10 @@ These are the predicted rates: 1/k, 1/k², exponential.  For KL ≤ 0.01 the wor
 | 84 | *Separated approximation.*  If s(θ, x) is within ε of a(θ) + b(x) + Σ_{j ≤ k} w_j(θ) T_j(x), the head N a + ⟨w, pool of T⟩ gives a posterior within the bound of 83 at e = Nε, for every N and every prior with an evidence in (0, ∞) | `qbs`, `Inference/EmbeddingSize` | done, `separated-posterior`, `head-exists` |
 | 85 | *Covering number.*  k points that ε-cover Θ: T_j(x) = s(θ_j, x) is such an embedding, if the nearest point can be chosen measurably.  Without a choice: data sets with equal pools have posteriors within the bound at e = 2Nε | the same | done, `cover-sufficient`, `choice-separated` |
 | 86 | cosh²(e) ≤ e^{e²}, so that the bounds are (Nε)² and (2Nε)² | `agda-reals`, `Data.Real.Abstract.Exp.Cosh`, then `reals/QBS/Reals/EmbeddingSize` | done, `cosh-square`; the bounds with it are `quadratic-KL-sq`, `separated-posterior-sq`, `cover-sufficient-sq` |
-| 87 | *Lipschitz in θ*: the points of a grid on a cube, k = ⌈LD/2ε⌉ᵖ, with the measurable choice; then piecewise linear weights for two derivatives | `qbs`, `reals/` | planned |
+| 87 | *Lipschitz in θ*: the points of a grid on a cube, k = ⌈LD/2ε⌉ᵖ, with the measurable choice; then piecewise linear weights for two derivatives | `qbs`, `reals/` | the grid is done (2026-12-27), `grid-separated`, `grid-posterior-sq`: k = (1 + m)ᵈ and ε = L/(1 + m); piecewise linear weights are planned |
 | 88 | *A named architecture*: a deep set with k outputs, a pool by sums and the head of 84, from `Stats.Pairs.Universal` applied to T.  The error is N(ε + H ε_φ).  k is explicit from 87; the width exists but has no explicit bound, unless the approximation theorems of `agda-nn` get rates | `agda-nn`, `stats/` | planned, needs 84 and a new pin of `qbs` |
 | 89 | *The converse*, after (b): ε_k ≤ C_k δ / N | `agda-nn` | planned |
-| 96 | *A histogram is an exponential family*, and approximates independent data with a log-density Lipschitz in x: "Histograms" below | `qbs`, `reals/` | planned (2026-12-27); needs only 83–86, and shares its grid with 87 |
+| 96 | *A histogram is an exponential family*, and approximates independent data with a log-density Lipschitz in x: "Histograms" below | `qbs`, `reals/` | the bound is done (2026-12-27), `grid-histogram`, `histogram-posterior-sq`, with the value of log p at a point of each cell; that the normalised version is an exponential family (`histogram-family`) is planned |
 | 97 | *Histograms, on average*: the expected KL is at most N ε², not (N ε)² | `qbs` | planned, after 96 |
 | 98 | *The comparison* of histograms, Barron–Sheu bases and embeddings as in PAIRS, by rates and in one numerical example | `qbs`, `plans/` first | planned, after 96 and 87 |
 | – | rates r/p and analytic families, Barron's width^{−1/2}, the average case | – | later |
@@ -311,7 +311,13 @@ bin counts.  Replace p(· | θ) by its mean over each cell: q(x | θ) = k P_θ(B
 - *Pairs are not even needed for a histogram.*  If the bin of x is sufficient for one datum, independence makes the counts sufficient for every N.  The box theorems of `agda-nn` do not apply, as the embeddings are finitely
   many points; `UAT.Exchange` does.
 - *Done means*: `histogram-family` (q is an exponential family with the counts as statistic), `histogram-posterior` (the bound of 96, with k explicit for a given tolerance), then `histogram-average` (97) and the table with proofs or
-  references for each row.  Missing: the grid of [0, 1]ᵈ with measurable cells (shared with 87), the chain rule for KL in the form of 97 (see `InfoProduct`), and Taylor's theorem with a remainder for piecewise polynomials.
+  references for each row.  Missing: integrals over the cells, the chain rule for KL in the form of 97 (see `InfoProduct`), and Taylor's theorem with a remainder for piecewise polynomials.
+
+**Outcome, items 87 and 96 (2026-12-27).**  Statements in `Inference/GridStatements`, proofs in `Inference/Grid` and `reals/QBS/Reals/Grid`.  One argument gives both: cut Θ, or the data space, into cells on which s varies by at most ε,
+and let excluded middle pick a point in each cell that is not empty.  For the parameters the embedding is s at the k points, and the weights are the indicators of the cells, which must be measurable (`GridMeasurable`).  For the data the
+embedding is the indicator of the cell of x, so its pool is a histogram, and the weights are s at the k points; the cells need not be measurable.  With d coordinates in [0, 1], s L-Lipschitz in the sup norm and h = 1/(1 + m), k = (1 + m)ᵈ
+outputs give ε = L h, and KL ≤ (N L h)² for every N.  `fine-enough`: every ε > 0 is reached.  The index of a value t is found by deciding i h ≤ t for i = m, …, 1 (`GridCells.idx`), and the set where it is k is Borel by induction.
+Not shown: that the embedding is measurable in x, any lower bound on k, or a better rate for smooth s.  The modules check in 3–17 s, under 1.6 GB.
 
 *Route of 83.*  Let P, Q be the normalised measures of e^f and e^g, u = f − g ∈ [−e, e], and p = dP/dQ.  Then if E_P p ≤ e^c then KL(P ‖ Q) = E_P log p ≤ c, since log p ≤ c − 1 + p e^{−c}.  And
 E_P p = E_P e^u · E_P e^{−u}, since the normalisers of p cancel.  With a = e^e, every value t = e^u is in [1/a, a], so t + 1/t ≤ a + 1/a, and by the inequality of the means the product is at
@@ -329,7 +335,7 @@ wanted.  Doubling keeps K: cosh(2x) = 2 cosh²(x) − 1 ≤ cosh⁴(x), as (z �
 | `expW` of `qbs` as an `IsNaturalExp` of `agda-reals`.  (`agda-nn` uses the exponential from the power series of `agda-reals` instead, not known to be the same function) | `qbs`, `reals/` | done, `isNaturalExp` in `reals/QBS/Reals/EmbeddingSize` |
 | a KL bound of second order in the sup norm (`ExpSieve` has 2e) | `qbs` | done (item 83) |
 | posteriors for a general log-likelihood s(θ, x), outside exponential families; `KLBound` and `PosteriorsWithin` are in `agda-nn`, for exponential families only | `qbs` | done, `KLWithin` and `loglik` in `Inference/EmbeddingSizeStatements`.  `Stats.Pairs.Approximate` could use them |
-| a measurable choice of the nearest of k points | `qbs` | a hypothesis of 85; for a grid, item 87 |
+| a measurable choice of the nearest of k points | `qbs` | a hypothesis of 85; done for a grid, `grid-measurable` (item 87) |
 | rates in the approximation theorems (width for a given error) | `agda-nn` | for explicit widths in 88, later |
 | Kolmogorov widths, Jackson-type bounds, Sobolev or Barron norms | `agda-reals` | later, not needed for 83–88 |
 | asymptotic normality of posteriors | `qbs` | needed only for the average case |

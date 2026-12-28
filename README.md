@@ -126,6 +126,9 @@ Exponential families and sufficiency (plan 07):
 - How large an embedding must be (`Inference.EmbeddingSize`): if k points cover the parameters, so that every
   log density is within ε of the one at some point, then k pooled outputs give the posterior of N data within KL (Nε)².
   The constant is proved in `reals/` (`QBS.Reals.EmbeddingSize`).
+- An explicit number of outputs (`Inference.Grid`): if the log density is L-Lipschitz in d coordinates in [0, 1] of the
+  parameters, (1 + m)ᵈ outputs give ε = L/(1 + m). If it is Lipschitz in d coordinates of the data, a histogram with
+  as many cells does (`reals/`, `QBS.Reals.Grid`, has the bounds on the posteriors).
 
 Poisson processes:
 

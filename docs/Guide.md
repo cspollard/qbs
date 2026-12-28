@@ -252,7 +252,8 @@ marginal posteriors and equal profile likelihood ratios. `Inference.Heads` says 
 exact for the posterior of all parameters, for that of θ alone, or for the profile likelihood ratio; the statements are types in
 `Inference.NuisanceStatements` and `Inference.HeadsStatements`. `Inference.EmbeddingSize` bounds the error of the posterior from an embedding
 with k outputs, for any model whose log density is close to a sum of k products of a function of θ and a function of x; the statements
-are in `Inference.EmbeddingSizeStatements`. `Continuous.RandomVector` gives mean vectors
+are in `Inference.EmbeddingSizeStatements`. `Inference.Grid` gives such embeddings with an explicit k, from a grid on the parameters or a
+histogram of the data. `Continuous.RandomVector` gives mean vectors
 and covariance matrices of square-integrable signed tests, with `Cov (A X + b) = A Cov(X) Aᵀ`, and `Continuous.SgSample`
 proves that the sample mean and the sample variance are unbiased. See `Interface.md` for the names.
 

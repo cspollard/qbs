@@ -78,6 +78,12 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Inference.GaussVector` | 146 | lem | Gaussian vectors: mean and covariance of iid N(0, 1) coordinates, and their affine images (plan 05 item 53 in `plans/`). |
 | `QBS.Inference.GaussVectorAlg` | 64 |  | Ring-level lemmas on the identity matrix and matrix congruences (helper for `GaussVector`; plan 05 item 53). |
 | `QBS.Inference.GaussVectorLaw` | 159 | lem | The law of a Gaussian vector as a measure on RQᵐ, with the affine rule Cov(AZ+b) = A Cov Z Aᵀ (plan 05 item 55). |
+| `QBS.Inference.Grid` | 201 | lem | Embeddings with an explicit number of outputs, from cells (plan 07, items 87 and 96; the statements are in `Inference/GridStatements`): * `cell-separated`: the log-likelihoods at one point of Θ in each cell are `Separ... |
+| `QBS.Inference.GridAlg` | 45 |  | Ring identities for the grid (plan 07, items 87 and 96; used by `Inference/Grid`), over any commutative ring: * `scaleA-×`: n copies of h added up are (n × 1) h; * `scaleA-scale`: n copies of l h add up to l if n copi... |
+| `QBS.Inference.GridBorelAux` | 63 | lem | Borel sets used by the indicators of the grid cells (plan 07, items 87 and 96; used by `Inference/GridMeasurable`): * `le-borel`: {c \| every rational of f c is in g c}, that is f c ≤ g c, is Borel for threshold-measur... |
+| `QBS.Inference.GridCells` | 146 | lem | Points of cells and the cells of the grid on the cube (plan 07, items 87 and 96; the statements are in `Inference/GridStatements`): * `has-points : HasPoints`: one point in each cell that is not empty; * `idx h t n`: ... |
+| `QBS.Inference.GridMeasurable` | 187 | lem | The grid cells on a space, for measurable coordinates, with measurable indicators (plan 07, items 87 and 96; the statements are in `Inference/GridStatements`): * `idx-borel`: the points where `GridCells.idx` of a meas... |
+| `QBS.Inference.GridStatements` | 145 | lem | Embeddings with an explicit number of outputs, from cells: statements, as types (plan 07, items 87 and 96). |
 | `QBS.Inference.HalfNormal` | 119 | lem | The half-normal distribution, normalised by an abstract inverse of `Z = ∫₀^∞ e^{−x²/2} dλ` (so `√(π/2)` is not used). |
 | `QBS.Inference.HalfNormalMean` | 77 | lem | The mean of the half-normal distribution: `E[X] ≃ n` where `n = proj₁ Z-inv` is the normaliser (`Z · n ≈ 1`). |
 | `QBS.Inference.Heads` | 327 | lem | What an embedding is sufficient for, by what its head learns: data sets (plan 07, "What the head learns"). |
