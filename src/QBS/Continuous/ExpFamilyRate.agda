@@ -15,12 +15,10 @@
 -- with `dλ-norm` from `ExpRateInt.Int.∫-negExpR`, and `expFam-Exp-irr` from `DensityDist.∫-dens`.  Plan 07, item 80.
 module QBS.Continuous.ExpFamilyRate where
 
-open import Data.Empty using (⊥-elim)
 open import Data.Nat.Base using (ℕ; suc)
 open import Data.Nat.Properties using (n≤1+n)
 open import Data.Product.Base using (_,_; proj₁; proj₂)
-open import Data.Rational.Unnormalised.Base using (_<_; _≃_) renaming (_*_ to _*ℚ_)
-open import Data.Sum.Base using (inj₁; inj₂)
+open import Data.Rational.Unnormalised.Base using () renaming (_*_ to _*ℚ_)
 
 open import QBS.Core
 open import QBS.Classical using (LEM₁; lemOf)
@@ -29,9 +27,8 @@ open import QBS.Analysis.Omega using (module OmegaSemiring)
 open import QBS.Analysis.LowerReals using (Cut)
 open import QBS.Analysis.LowerRealsNear using (BndQ)
 open import QBS.Analysis.Exp using (module Exp)
-open import QBS.Analysis.RationalLemmas using (ℚᵘ; 0ℚᵘ; 1ℚᵘ; inv; ≤-or->; <-≤; <-trans; ≤-<-trans; ≤-trans; ≤-≃; ≃-sym;
-  ≃-refl; <-irrefl; *-mono-≤-nnʳ)
-open import QBS.Continuous.LogRecip using (recC; module LogRecip)
+open import QBS.Analysis.RationalLemmas using (≤-trans)
+open import QBS.Continuous.LogRecip using (recC; recC-bndQ; module LogRecip)
 open import QBS.Continuous.Weights using (module Weights)
 open import QBS.Continuous.SignedTest using (module SignedTest)
 open import QBS.Continuous.SignedLog using (module SignedLog)
@@ -72,17 +69,8 @@ module ExpFamilyRate (lem₁ : LEM₁) where
   open ExpFamily lem₁ using (partition; module ExpRate)
 
   -- p · s₀ < 1 puts p below 1/s₀
-  private
-    below-inv : ∀ {s₀ t p : ℚᵘ} → 0ℚᵘ < s₀ → t *ℚ s₀ ≃ 1ℚᵘ → p *ℚ s₀ < 1ℚᵘ → p < t
-    below-inv {s₀} {t} {p} 0<s₀ ht ps<1 with ≤-or-> t p
-    ... | inj₁ t≤p = ⊥-elim (<-irrefl ≃-refl
-      (≤-<-trans (≤-trans (≤-≃ (≃-sym ht)) (*-mono-≤-nnʳ (<-≤ 0<s₀) t≤p)) ps<1))
-    ... | inj₂ p<t = p<t
-
   recC-bnd : ∀ {l} → PosQ l → BndQ (recC l)
-  recC-bnd (s₀ , 0<s₀ , m₀) = t , λ q (p , q<p , f) → <-trans q<p (below-inv 0<s₀ (proj₂ (inv 0<s₀)) (f s₀ m₀))
-    where
-      t = proj₁ (inv 0<s₀)
+  recC-bnd = recC-bndQ
 
   mul-recC : ∀ {l} → PosQ l → BndQ l → l * recC l ≈ 1#
   mul-recC {l} (s₀ , 0<s₀ , m₀) (M , bd) = trans (*-comm l (recC l)) (recC-mul l M bd 0<s₀ m₀)

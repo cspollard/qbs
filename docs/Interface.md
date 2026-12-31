@@ -249,6 +249,13 @@ Two layers with the same shape: the probability monad (`Monad`, `Strong`) and th
 - `Indep₂`, `Indep`, `∫-indep`, `Ex-indep`, `Var-indep` (`Independence`) — independence: the law of the tuple is the product of the laws.
 - `IID`, `IIDSeq`, `IID-law`, `IID-map`, `IID-moments` (`IID`) — iid families; functions preserve iid.
 - `Exch`, `prodⁿ-exch`, `Exch-mix`, `condIID-exch` (`Exchangeable`) — invariance under adjacent transpositions; product laws and mixtures of them are exchangeable.
+- `recip-mul`, `recip-bnd` (`Reciprocal`) — `a · (1/a) ≈ 1` for nonzero finite `a`, the reciprocal being a morphism.
+- `∫-sym-coord`, `∫-sym-sum`, `Ex-sym` (`SymmetricInt`) — against a product law and a symmetric weight, all coordinates integrate alike.
+- `∫-cs`, `sum-cs`, `am-hm` (`CauchySchwarz`) — Cauchy–Schwarz for integrals and finite sums; `(a + b)⁻¹` against `a⁻¹ + b⁻¹`.
+- `∫-mix`, `total-var`, `condVar` (`TotalVar`) — conditional mean and variance along a kernel, and the law of total variance.
+- `radon-nikodym` (`RadonNikodym`) — on Cantor space: `q ≤ p` with `p` of finite mass has a density with respect to `p`.
+- `cond-exp`, `cond-expⁿ` (`CondExp`) — `E[w | T] = g(T)` for `T` valued in a retract of Cantor space (`BorelRetract`: `WQ`, `WQⁿ`).
+- `uniq-cyl` (`CantorUnique`) — measures on Cantor space agreeing on all cylinders are equal.
 - `coins-iid`, `coins-iidSeq`, `draws-iid` (`CoinCoordsJoint`) — the coordinates of the fair coin are mutually iid (`CoinCoords`: pairwise only).
 
 ### `QBS.Poisson`

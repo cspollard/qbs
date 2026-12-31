@@ -183,6 +183,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Analysis.BoundedCancel` | 63 |  | Cancellation of elements bounded by a natural number: `a ≤ n`, `a + x = a + y` give `x = y`. |
 | `QBS.Analysis.BoundedRing` | 168 | lem | The commutative ring of bounded signed random variables on a probability space, with its expectation. |
 | `QBS.Analysis.Cauchy` | 134 |  | The Cauchy product of series in an `OmegaSemiring`: for every `a b : ℕ → A`, `(∑ᶠ a) * (∑ᶠ b) ≈ ∑ᶠ n. |
+| `QBS.Analysis.CauchySchwarzAlg` | 77 |  | Cauchy–Schwarz for finite weighted sums in an ordered semiring (helper for `Continuous/CauchySchwarz`). |
 | `QBS.Analysis.Clopen` | 262 | lem | Clopen subsets of Cantor space as finite binary trees, with Boolean semantics, and the fan theorem (compactness of Cantor space): a decreasing sequence of clopen sets with empty intersection is eventually empty. |
 | `QBS.Analysis.ClopenMeasure` | 100 |  | The dyadic premeasure on clopen sets (finite trees), with values in an `OmegaSemiring` that has a half: μ0 (leaf true) = 1, μ0 (leaf false) = 0, μ0 (split a b) = ½ (μ0 a + μ0 b). |
 | `QBS.Analysis.CoinIntegral` | 424 | lem | The Daniell integral of an arbitrary measurable `h` against any Borel probability measure `B` (generic in `B`; the fair coin `BorelMeasure.coinBM` is the instance used by `Continuous.FairCoin`): the supremum of the in... |
@@ -273,16 +274,22 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 
 | module | lines | hyp | purpose |
 |---|---|---|---|
+| `QBS.Continuous.AlmostFinite` | 243 | lem | A test with a finite integral is finite almost everywhere (helper for `Continuous/TotalVar` and `RadonNikodym`). |
 | `QBS.Continuous.BetaIntegral` | 192 | lem | The Beta integral for integer parameters under the uniform distribution: B(k,m) = ∫ uᵏ (1−u)ᵐ du,   (k+m+1)! · B(k,m) = k! · m!   (`beta-closed`, multiplied out, no division), and the conjugacy step (k+m+2) · B(k+1,m)... |
+| `QBS.Continuous.BorelRetract` | 67 | lem | Retracts of Cantor space (helper for `Continuous/CondExp`): * `Retract Y`: maps code : Y ⇒ ℛ and decode : ℛ ⇒ Y with decode ∘ code = id; * `WQ`, the one-point space, products and finite products of retracts are retracts. |
 | `QBS.Continuous.BoundedSignedTests` | 85 | lem | Bounded signed test functions on a QBS, and their pull-back along a random element to the ring of bounded signed random variables (`Analysis/BoundedRing`). |
 | `QBS.Continuous.Campbell` | 231 | lem | Campbell's formulas for a Poisson process: the mean and covariance of Σᵢ f(xᵢ) for signed tests (plan 08, item 77). |
 | `QBS.Continuous.CampbellAlg` | 55 |  | Semiring identities for Campbell's formulas (plan 08, item 77), over any `OmegaSemiring`: * `cov-alg`, the cross-added form of E[ΣfΣg] − E Σf · E Σg = ∫ f g, from the values of the two parts of E[ΣfΣg], and `cov-sg`, ... |
+| `QBS.Continuous.CantorCyl` | 167 | lem | Cylinder tests and step functions on Cantor space (`plans/09-bh-weight.md`, item M1). |
+| `QBS.Continuous.CantorUnique` | 108 | lem | Two measures of finite mass on Cantor space that agree on every cylinder are equal (`plans/09-bh-weight.md`, M1). |
+| `QBS.Continuous.CauchySchwarz` | 142 | lem | Cauchy–Schwarz in [0, ∞], for integrals and for finite sums (`plans/09-bh-weight.md`, item M4). |
 | `QBS.Continuous.ChangeOfVariables` | 172 | lem | Monotone change of variables on the half-line with a derivative certificate. |
 | `QBS.Continuous.ChangeOfVariablesAlg` | 98 | lem | Pointwise facts for the change of variables (helper for `ChangeOfVariables`). |
 | `QBS.Continuous.ChangeOfVariablesFn` | 71 | lem | Change of variables from functions alone. |
 | `QBS.Continuous.CoinCoords` | 197 | lem | Independent coordinates of the fair coin (pairwise independence only; `CoinCoordsJoint.coins-iid` gives mutual independence and supersedes this for most uses).`x ↦ (evens x, odds x)` splits the coin into two independe... |
 | `QBS.Continuous.CoinCoordsJoint` | 175 | lem | The coin coordinates are mutually independent and identically distributed (mutual independence; `CoinCoords` only has the pairwise version). |
 | `QBS.Continuous.CoinIndep` | 124 | lem | Independence of the even and odd bits of the fair coin: the product of two fair coins, interleaved by `mergeC`, is the fair coin (`tensor₁ fairCoin fairCoin ≈ fairCoin` on every measurable function). |
+| `QBS.Continuous.CondExp` | 231 | lem | Conditional expectation along a map into a retract of Cantor space (`plans/09-bh-weight.md`, item M1). |
 | `QBS.Continuous.ConvEps` | 201 | lem | Convergence with explicit tolerances, and convergence of differences (helper for `DominatedSigned`). |
 | `QBS.Continuous.DensityDist` | 64 | lem | Any normalised density on [0,∞) as a probability `Pre` (the general recipe of which `Continuous/ExpDist` is the hand-spelled instance `d = negExpH`; `ExpDist` does not import this module). |
 | `QBS.Continuous.DerivBridge` | 150 | lem | The certificate calculus (`Analysis/Deriv`) feeds the tail FTC: from `Deriv` data to integration by parts. |
@@ -318,7 +325,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.ExpFamilyPostAux` | 151 | lem | Finite signed tests, their values, and reweighting (used by `Continuous/ExpFamilyPost`). |
 | `QBS.Continuous.ExpFamilyProj` | 273 | lem | The moment-matching member of an exponential family is the closest one (plan 07, item 62). |
 | `QBS.Continuous.ExpFamilyProjAux` | 140 | lem | The logarithm of a product with an exponential weight, with no condition on the other factor (plan 07, item 62; used by `Continuous/ExpFamilyProj`). |
-| `QBS.Continuous.ExpFamilyRate` | 138 | lem | Exp(λ) is a member of the natural exponential family for every rate 0 < λ < ∞ (`ExpFamily.ExpRate` with no side data). |
+| `QBS.Continuous.ExpFamilyRate` | 126 | lem | Exp(λ) is a member of the natural exponential family for every rate 0 < λ < ∞ (`ExpFamily.ExpRate` with no side data). |
 | `QBS.Continuous.ExpFirst` | 96 | lem | Taking off the first point of the exponential measure (plan 08, item 76; item 73 uses the same step). |
 | `QBS.Continuous.ExpFirstProd` | 142 | lem | Taking off the first point under a product, and finite sums over an antidiagonal of tests (plan 08, item 73): * `∫-layer-zero-pt`: ∫ H d(layer μ 0) ≈ H(nil); * `layer-cons-⊗`: (n+1) · ∫ F d(layer μ (n+1) ⊗ τ) ≈ ∫ F(x ... |
 | `QBS.Continuous.ExpMeasure` | 194 | lem | The exponential `ExpM μ = Σₙ (1/n!) μⁿ` of an s-finite measure μ on X, a measure on the finite sequences `ListQ X` (plan 08, item 68): * `layer μ n`, the term (1/n!) μⁿ pushed to sequences, with its integrals `layer-∫... |
@@ -340,6 +347,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.FinProd` | 125 | lem | Finite products of quasi-Borel spaces and of s-finite measures (n-fold products and their marginals). |
 | `QBS.Continuous.FinProdPair` | 97 | lem | Two-coordinate marginals of the n-fold product measure (helper for `Independence.Indep-pair`). |
 | `QBS.Continuous.FinProdProb` | 87 | lem | Finite products of probability measures (the probability-monad counterpart of `FinProd.prodⁿ`; enabler for `Inference/GaussVector`). |
+| `QBS.Continuous.FinSum` | 49 | lem | Finite sums of tests (helper for `Continuous/SymmetricInt`). |
 | `QBS.Continuous.FirstBit` | 153 | lem | First-bit decomposition of the fair coin: for every measurable function h, ∫ h dμ = ½ ∫ h(true :: s) dμ(s) + ½ ∫ h(false :: s) dμ(s), by uniqueness of measures (both sides are probability measures with the same values... |
 | `QBS.Continuous.FirstBitInf` | 60 | lem | The first-bit split of the fair coin for unbounded measurable tests (`Continuous/FirstBit` has it for bounded `Fun`s): J fairCoin φ ≈ ½ J fairCoin (φ ∘ (true ::)) + ½ J fairCoin (φ ∘ (false ::)) for every `Meas φ`. |
 | `QBS.Continuous.GaussFinite` | 85 | lem | The Gaussian normaliser is finite: `Z = ∫₀^∞ e^{−x²/2} dλ ≤ 4` (its value `√(π/2) ≈ 1.25` is not used). |
@@ -384,7 +392,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.LogCore` | 280 | lem | The positive part of the logarithm, `logP x = log (x ⊔ 1)` as a lower real (used by `SignedLog`):  q ∈ logP x  iff  q < 0, or some p > q and s ∈ x have e^p ≤ s (`Le p s`, from `LogRat`). |
 | `QBS.Continuous.LogNeg` | 155 | lem | The negative part of the logarithm, `logN x = log (1 / (x ⊓ 1))` (used by `SignedLog`): logN x = logP (recC (x ⊓ 1)), the positive logarithm of the reciprocal of the part of x below 1. |
 | `QBS.Continuous.LogRat` | 163 | lem | The exponential of a rational, as a cut (used by `SignedLog`). |
-| `QBS.Continuous.LogRecip` | 130 | lem | The reciprocal of a lower real, as a cut (used by `SignedLog`): q ∈ recC w  iff  ∃ p > q, ∀ s ∈ w, p · s < 1      (so recC (expC x) = negExp x by definition). |
+| `QBS.Continuous.LogRecip` | 144 | lem | The reciprocal of a lower real, as a cut (used by `SignedLog`): q ∈ recC w  iff  ∃ p > q, ∀ s ∈ w, p · s < 1      (so recC (expC x) = negExp x by definition). |
 | `QBS.Continuous.Monad` | 422 | lem | The probability monad on quasi-Borel spaces over Cantor space (HKSV, §V): a measure on X is a pair [α, m] of a random element α : R → X and a probability measure m on R, identified when all integrals of [0,1]-valued t... |
 | `QBS.Continuous.MonoTest` | 64 | lem | Monotone functions are tests. |
 | `QBS.Continuous.MonoTestAlg` | 115 | lem | Helper for `MonoTest`: an up-set V of [0,∞] (respecting ≈) pulls threshold-measurable maps back to Borel sets. |
@@ -405,6 +413,9 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.ProdMap` | 84 | lem | Push-forward of s-finite measures along maps and products (helper for `Independence` and `FinProdPair`). |
 | `QBS.Continuous.ProdReweight` | 114 | lem | Densities and scalings of product measures (helper for `Continuous/ExpFamilyAux`). |
 | `QBS.Continuous.Product` | 117 | lem | Product measures and Fubini for tests on X × Y (the double strength of the s-finite monad, at the integral level). |
+| `QBS.Continuous.RadonNikodym` | 234 | lem | Radon–Nikodym on Cantor space (`plans/09-bh-weight.md`, item M1). |
+| `QBS.Continuous.RadonNikodymLim` | 288 | lem | A limit of the cylinder densities `RadonNikodymStep.g` (`plans/09-bh-weight.md`, item M1). |
+| `QBS.Continuous.RadonNikodymStep` | 152 | lem | The densities of q with respect to p on the cylinders of depth n (`plans/09-bh-weight.md`, item M1). |
 | `QBS.Continuous.RandomVector` | 96 | lem | Random vectors, mean vectors and covariance matrices. |
 | `QBS.Continuous.RandomVectorAff` | 132 | lem | Sums and affine images of random vectors (used by `RandomVector`; the definitions `RV`, `meanV`, `covM`, `affT` are in `RandomVectorDefs`). |
 | `QBS.Continuous.RandomVectorAlg` | 94 | lem | Pointwise facts for products of signed tests (used by `RandomVector`). |
@@ -424,6 +435,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.RealShift` | 220 | lem | Translation of the whole real line `RQ = WQ +Q WQ` by a finite t ≥ 0, and translation invariance of `lebR` (the choice machinery `Dec`/`pick`/`flg`/`pieces` below serves a one-line invariance statement). |
 | `QBS.Continuous.RealShiftNull` | 266 | lem | Helpers for `RealShift`: null points of Lebesgue measure on the half-line, and splitting at a point. |
 | `QBS.Continuous.RealShiftRefl` | 223 | lem | Reflection of the interval [0, t) (helper for `RealShift.∫-reflIv`). |
+| `QBS.Continuous.Reciprocal` | 75 | lem | The reciprocal on [0, ∞] as a test (`plans/09-bh-weight.md`, item M3; used for weights n / Σᵢ r(xᵢ)). |
 | `QBS.Continuous.SFinite` | 334 | lem | The s-finite measure monad of the continuous model. |
 | `QBS.Continuous.SFiniteCommute` | 233 | lem | Commutativity of the s-finite measure monad: Fubini for unbounded integrands (`Analysis/JFubini`). |
 | `QBS.Continuous.SFiniteDecomp` | 437 | lem | Every s-finite measure is a countable sum of scaled laws of probability measures: the `scaled-laws` field of `StatisticalInterface`. |
@@ -462,6 +474,7 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.SubProb` | 67 | lem | The sub-probability monad of the continuous model: the generic construction of `Continuous/Monad` instantiated with the class of all (mass ≤ 1) measures, with its strength and commutativity (Fubini), the failure measu... |
 | `QBS.Continuous.SumMeasure` | 169 | lem | The coproduct of two s-finite measures, and two facts on product measures (plan 08, item 73). |
 | `QBS.Continuous.SupTest` | 97 | lem | Pointwise suprema, infima, lim inf and lim sup of sequences of tests on any X, and monotone convergence for `∫ᴹ` (the base of `Fatou` and `Dominated`). |
+| `QBS.Continuous.SymmetricInt` | 113 | lem | Symmetric integrands against exchangeable laws (`plans/09-bh-weight.md`, item M2). |
 | `QBS.Continuous.TailFTC` | 173 | lem | A derivative-free fundamental theorem of calculus in tail form, on the unit interval (part 2: the measure side). |
 | `QBS.Continuous.TailFTCExp` | 81 | lem | Validation of `Continuous/TailFTC`: `∫₀¹ e^{−u} du + e^{−1} = 1` (as `HalfLineUnit.I-negExp-unit`), with h = G = e^{−·}. |
 | `QBS.Continuous.TailFTCExpHalf` | 84 | lem | Validation of `Continuous/TailFTCHalfLine`: `∫₀^∞ e^{−x} dλ = 1` from the certificate for h = G = e^{−·} on each [n, n+1] (the same pointwise exp algebra as `TailFTCExp`, at the shifted points) and the tail `e^{−N} ≤ ... |
@@ -469,6 +482,8 @@ through imports (see `Classical.md`).  The first sentence of the header is shown
 | `QBS.Continuous.TailFTCLip` | 223 | lem | The tail-form fundamental theorem of calculus with Lipschitz errors and integration by parts, on the unit interval (part 2: the measure side; the algebra is `Analysis/TailFTCLip`). |
 | `QBS.Continuous.TailFTCLipHalf` | 91 | lem | Integration by parts on the half-line, from the unit-interval identities (`Continuous/TailFTCLipJ`). |
 | `QBS.Continuous.TailFTCLipJ` | 136 | lem | The Lipschitz tail-form fundamental theorem (`Continuous/TailFTCLip`) for integrands of any size, in the unbounded integral `J`. |
+| `QBS.Continuous.TestSeries` | 58 | lem | Series of tests (`plans/09-bh-weight.md`, item M1). |
+| `QBS.Continuous.TotalVar` | 225 | lem | The law of total variance for a probability kernel (`plans/09-bh-weight.md`, item M5). |
 | `QBS.Continuous.Uniform` | 57 | lem | The uniform distribution on [0,1] as an element of the continuous probability monad: the fair coin pushed forward along the binary expansion map. |
 | `QBS.Continuous.UniformCDF` | 192 | lem | The cumulative distribution function of the uniform distribution on [0,1]: `P(u ≤ t) = t`, the integral of the indicator of `[0,t]`, for every t ≤ 1. |
 | `QBS.Continuous.UniformInterval` | 113 | lem | Estimation from independent draws uniform on an interval: `Yᵢ = a + c · Xᵢ` with `Xᵢ` the uniform draws of `UniformSample` (`c = b − a` for the interval [a, b]; `a` and `c` are any signed values). |

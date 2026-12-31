@@ -8,6 +8,7 @@
 --     as parameters (a near-maximal element by LEM, via the chain lemmas `climb` and `bump` of `NegExp`), and `reachG`
 --     is `NegExp.reach`;
 --   * `recC-lt1` : if oneC ⊑ w and every q ∈ recC w ... gives `recC w ⊑ 1` (from `NegExp.bound1`);
+--   * `recC-bndQ` : recC w is bounded by a rational when w has a positive member.
 --   * `Meas-recC` : r ↦ recC (h r) is threshold-measurable when h is.
 module QBS.Continuous.LogRecip where
 
@@ -22,6 +23,7 @@ open import QBS.Analysis.LowerReals
 open Cut
 open _⊑_
 open import QBS.Analysis.ExpLower using (pos-inv; P-id)
+open import QBS.Analysis.LowerRealsNear using (BndQ)
 open import QBS.Analysis.NegExp using (module NegExp)
 open import QBS.Analysis.Meas using (module Meas)
 open import QBS.Analysis.LevelSets using (module LevelSets)
@@ -40,6 +42,18 @@ recC-anti ww = mk⊑ (λ q (p , lt , f) → p , lt , λ s m → f s (ap ww s m))
 
 recC-cong : ∀ {w w′} → w ≋ w′ → recC w ≋ recC w′
 recC-cong (a , b) = recC-anti b , recC-anti a
+
+-- the reciprocal of a cut with a positive member is bounded
+private
+  below-inv : ∀ {s₀ t p : ℚᵘ} → 0ℚᵘ < s₀ → t * s₀ ≃ 1ℚᵘ → p * s₀ < 1ℚᵘ → p < t
+  below-inv {s₀} {t} {p} 0<s₀ ht ps<1 with ≤-or-> t p
+  ... | inj₁ t≤p = ⊥-elim (<-irrefl ≃-refl (≤-<-trans (≤-trans (≤-≃ (≃-sym ht)) (*-mono-≤-nnʳ (<-≤ 0<s₀) t≤p)) ps<1))
+  ... | inj₂ p<t = p<t
+
+recC-bndQ : ∀ {l} → Σ ℚᵘ (λ s₀ → 0ℚᵘ < s₀ × mem l s₀) → BndQ (recC l)
+recC-bndQ (s₀ , 0<s₀ , m₀) = t , λ q (p , q<p , f) → <-trans q<p (below-inv 0<s₀ (proj₂ (inv 0<s₀)) (f s₀ m₀))
+  where
+    t = proj₁ (inv 0<s₀)
 
 module LogRecip (lem : LEM₀) where
   open NegExp lem using (pos-step; scale-lt; chain-base; climb; bump; bound1; borel-imp)
