@@ -11,8 +11,9 @@
 #                      error or a postulate still fails; files with holes are listed with their counts
 #                      (scripts/holes.py counts the `?` and `{! !}` holes, since Agda prints nothing for them).
 #   make html          generate build/Everything.agda (imports every module) and the Agda HTML documentation in
-#                      html/ (from the progress overlay, so skeleton modules with holes are included).  The literate
-#                      module src/QBS/Index.lagda.md, the landing page, is rendered with pandoc (required; PANDOC=...)
+#                      html/.  It builds from the root, reusing the interfaces of `make check` (and leaving them for it),
+#                      unless some file has holes: then from the progress overlay, so that skeleton modules are
+#                      included.  The literate module src/QBS/Index.lagda.md, the landing page, is rendered with pandoc (required; PANDOC=...)
 #                      and scripts/index.css to html/index.html (also html/QBS.Index.html, the target of the Agda
 #                      links); html/Everything.html lists every module.  Does not serve.  Used by the Pages workflow
 #                      (.github/workflows/pages.yml), which publishes html/.
@@ -80,15 +81,17 @@ progress:
 	@$(MAKE) --no-print-directory -C $(PROGDIR) -f $(CURDIR)/Makefile report MODE=progress SRC=src HOLES=$(CURDIR)/scripts/holes.py
 
 PORT ?= 8081
+# Where html builds: the root, sharing _build/ with `check`, unless a file has holes.
+HTMLDIR = $(if $(shell python3 $(HOLES) $(FILES)),$(PROGDIR),.)
 html:
 	@command -v $(PANDOC) >/dev/null || { echo "make html: pandoc not found (it renders $(INDEX) to html/index.html); install it or set PANDOC=..." >&2; exit 1; }
-	@python3 scripts/progress-overlay.py $(SRC) $(PROGDIR)
-	@mkdir -p build $(PROGDIR)/build html
+	@if [ $(HTMLDIR) != . ]; then python3 scripts/progress-overlay.py $(SRC) $(PROGDIR); fi
+	@mkdir -p build html
 	@{ echo '{-# OPTIONS --without-K #-}'; echo 'module Everything where'; \
 	   for m in $(MODULES); do echo "import $$(echo $$m | tr / .)"; done; } > build/Everything.agda
-	@cp build/Everything.agda $(PROGDIR)/build/Everything.agda
-	@cd $(PROGDIR) && for f in $$(python3 $(CURDIR)/scripts/deporder.py src); do $(AGDA) $(AGDA_RTS) $$f >/dev/null || exit 1; done
-	@cd $(PROGDIR) && $(AGDA) $(AGDA_RTS) -i build --html --html-highlight=auto --html-dir=$(CURDIR)/html build/Everything.agda
+	@if [ $(HTMLDIR) != . ]; then mkdir -p $(PROGDIR)/build && cp build/Everything.agda $(PROGDIR)/build/; fi
+	@cd $(HTMLDIR) && for f in $$(python3 $(CURDIR)/scripts/deporder.py src); do $(AGDA) $(AGDA_RTS) $$f >/dev/null || exit 1; done
+	@cd $(HTMLDIR) && $(AGDA) $(AGDA_RTS) -i build --html --html-highlight=auto --html-dir=$(CURDIR)/html build/Everything.agda
 	@mv html/$(INDEX).md build/$(INDEX).md
 	@$(PANDOC) --standalone -f markdown -t html5 --metadata pagetitle="Quasi-Borel spaces in Agda" \
 	  --css Agda.css --css index.css -o html/$(INDEX).html build/$(INDEX).md
